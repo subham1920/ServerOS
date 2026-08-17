@@ -1,0 +1,37 @@
+name: ServerOS
+version: '${version}'
+main: net.serveros.ServerOSPlugin
+api-version: '26.2'
+author: Subham
+description: '${description}'
+website: https://modrinth.com/plugin/serveros
+softdepend:
+  - LuckPerms
+  - Vault
+commands:
+  serveros:
+    description: Main command for ServerOS administration and diagnostics.
+    aliases: [sos]
+    permission: serveros.admin
+    usage: /serveros <help|reload|version|modules|info|debug>
+permissions:
+  serveros.admin:
+    description: Full administrative access to ServerOS.
+    default: op
+    children:
+      serveros.reload: true
+      serveros.modules.manage: true
+      serveros.debug: true
+      serveros.info: true
+  serveros.reload:
+    description: Allows reloading ServerOS configuration.
+    default: op
+  serveros.modules.manage:
+    description: Allows viewing and managing ServerOS modules.
+    default: op
+  serveros.debug:
+    description: Allows toggling debug mode and viewing diagnostic dumps.
+    default: op
+  serveros.info:
+    description: Allows viewing ServerOS system information.
+    default: op

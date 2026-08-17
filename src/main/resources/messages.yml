@@ -1,0 +1,36 @@
+# ==============================================================================
+# ServerOS - Messages Configuration (Adventure MiniMessage Format)
+# Supports full MiniMessage formatting: <gradient:#33ccff:#ff99cc>, <color:#ff5555>, <bold>, etc.
+# ==============================================================================
+
+prefix: "<dark_gray>[<gradient:#00c6ff:#0072ff><bold>ServerOS</bold></gradient>]</dark_gray> "
+
+general:
+  no-permission: "<red>You do not have permission to execute this command.</red>"
+  player-only: "<red>This command can only be executed by a player.</red>"
+  console-only: "<red>This command can only be executed from the server console.</red>"
+  player-not-found: "<red>Player <yellow><target></yellow> was not found or is offline.</red>"
+  invalid-arguments: "<red>Invalid arguments. Usage: <yellow><usage></yellow></red>"
+  command-cooldown: "<red>Please wait <yellow><seconds></yellow>s before using this command again.</red>"
+  unknown-subcommand: "<red>Unknown subcommand. Use <yellow>/serveros help</yellow> for a list of commands.</red>"
+
+core:
+  reload-started: "<yellow>Reloading ServerOS configuration...</yellow>"
+  reload-success: "<green>ServerOS configuration reloaded successfully in <yellow><time></yellow>ms!</green>"
+  reload-failed: "<red>Failed to reload configuration: <error></red>"
+  version: "<gray>Running <aqua>ServerOS</aqua> version <white><version></white> on <gold><platform></gold> (<white><server_version></white>).</gray>"
+  debug-toggled: "<gray>Debug logging is now <status>.</gray>"
+  status-enabled: "<green>ENABLED</green>"
+  status-disabled: "<red>DISABLED</red>"
+  module-list-header: "<dark_gray>========== [ <gradient:#00c6ff:#0072ff><bold>ServerOS Modules</bold></gradient> <white>(<count>)</white> ] ==========</dark_gray>"
+  module-entry: "<gray>• <name> <dark_gray>(<id>)</dark_gray>: <status></gray>"
+  system-info:
+    - "<dark_gray>==================== [ <gradient:#00c6ff:#0072ff><bold>ServerOS Diagnostic Info</bold></gradient> ] ====================</dark_gray>"
+    - "<gray>• Version: <white><version></white></gray>"
+    - "<gray>• Platform: <white><platform></white> (<server_version>)</gray>"
+    - "<gray>• Java Version: <white><java_version></white></gray>"
+    - "<gray>• Storage Backend: <white><storage_backend></white></gray>"
+    - "<gray>• Active Modules: <white><enabled_modules>/<total_modules></white></gray>"
+    - "<gray>• LuckPerms Integration: <luckperms_status></gray>"
+    - "<gray>• Vault Integration: <vault_status></gray>"
+    - "<dark_gray>========================================================================</dark_gray>"

@@ -1,0 +1,72 @@
+ServerOS Technical Engineering Report — Phase 0: Core Architecture
+===================================================================
+Date: 2026-08-17
+Lead Architect & Senior Engineer: Antigravity Assistant
+
+1. ARCHITECTURAL DECISIONS
+--------------------------
+• Modular Monolith: ServerOS is packaged as a single plugin JAR containing fully decoupled internal modules.
+• Dynamic Module Lifecycle: Modules implement ServerOSModule and extend AbstractModule, providing distinct lifecycle states (UNLOADED, LOADED, ENABLED, DISABLED, FAILED).
+• Dependency Graph Resolution (DAG): ModuleManager uses a topological sort to resolve both hard dependencies and optional dependencies before enabling modules.
+• Standard Plugin Descriptor: Used standard src/main/resources/plugin.yml with api-version '26.2' instead of paper-plugin.yml to ensure identical bootstrap across Paper and Spigot.
+• Pure Adventure 5 Messaging: Replaced all legacy section (§) color formatting with Adventure MiniMessage format (<gradient>, <color>, <bold>, etc.).
+• Non-Blocking Asynchronous Storage: StorageProvider interface exposes CompletableFuture<T> operations. Disk I/O is dispatched on Java Virtual Threads to keep the Minecraft server tick loop completely unblocked.
+
+2. API & TOOLCHAIN SELECTION
+----------------------------
+• Java Version: Java 25 (OpenJDK Temurin 25.0.4+7 LTS) with toolchain enforcement.
+• Paper API Build: Pinned to exact stable release io.papermc.paper:paper-api:26.2.build.112-stable to prevent uncontrolled dependency drift.
+• Build System: Gradle 9.6.1 with Kotlin DSL (build.gradle.kts, settings.gradle.kts) and Shadow Plugin 9.6.1.
+• LuckPerms API: Version 5.5 (net.luckperms:api:5.5) in compileOnly scope.
+• Vault API: Version 1.7 (com.github.MilkBowl:VaultAPI:1.7) in compileOnly scope, excluding legacy transitive Bukkit 1.13.1 dependency to avoid capability conflicts with modern Paper API.
+• Metrics: bStats Bukkit 3.2.1 shaded and relocated to net.serveros.libs.bstats.
+• Testing: JUnit 5 (5.11.4), AssertJ (3.27.3), Mockito (5.15.2) with -Dnet.bytebuddy.experimental=true for Java 25 bytecode compatibility.
+
+3. DEPENDENCY RATIONALE
+-----------------------
+• io.papermc.paper:paper-api (compileOnly): Essential server API for Paper 26.2.
+• net.luckperms:api (compileOnly): Provides native LuckPerms 5.5 permission metadata lookup without reflection.
+• com.github.MilkBowl:VaultAPI (compileOnly): Provides Vault economy, permission, and chat service access without hard dependency.
+• org.bstats:bstats-bukkit (implementation, shaded): Anonymous aggregate telemetry, opt-out compliant.
+• Excluded in Phase 0: Caffeine and HikariCP were deliberately omitted in Phase 0 to maintain a lean footprint until required by complex caching or network database modules.
+
+4. PLATFORM COMPATIBILITY STRATEGY (PAPER & SPIGOT)
+---------------------------------------------------
+• Core abstractions are built upon shared Bukkit/Spigot APIs.
+• Platform detection is performed via ServerOSPlugin.isPaper().
+• Messaging natively targets Adventure Audiences on Paper and falls back to stripped/formatted messages on Spigot without runtime errors.
+• SchedulerService wraps BukkitScheduler, offering asynchronous CompletableFuture dispatching that runs reliably on both platforms.
+
+5. SECURITY & DEFENSIVE PROGRAMMING
+-----------------------------------
+• Path Traversal Defense: ValidationUtils.isValidStorageKey() and YamlStorageProvider/JsonStorageProvider canonical path verification reject attempts to access files outside the plugin data directory (e.g. "../secret").
+• Safe File Replacement: ConfigFile and StorageProvider instances write data to a temporary file (.tmp) before performing an atomic move (StandardCopyOption.ATOMIC_MOVE), preventing file corruption during unexpected server shutdowns.
+• GUI Exploit Prevention: GuiListener cancels top-inventory clicks, shift-clicks from player inventory, hotbar number swaps, double-click collect events, and drag events across GUI slots.
+
+6. BUGS DISCOVERED & RESOLVED DURING DEVELOPMENT
+------------------------------------------------
+• Bug 1: Capability conflict between VaultAPI's transitive Bukkit 1.13.1 and Paper 26.2 API.
+  Resolution: Excluded org.bukkit:bukkit from VaultAPI dependency in build.gradle.kts.
+• Bug 2: Java 25 Bytecode (major version 69) rejected by Shadow Plugin 9.0.0-beta10 and ByteBuddy.
+  Resolution: Upgraded Shadow plugin to 9.6.1 and added -Dnet.bytebuddy.experimental=true to test JVM arguments.
+• Bug 3: LuckPerms queryOptions compilation error when calling player.getQueryOptions().
+  Resolution: Corrected API usage to luckPerms.getContextManager().getQueryOptions(player).
+• Bug 4: TextUtils.formatDurationSeconds produced "1h 0m" for 3600 seconds.
+  Resolution: Refactored string concatenation to only append non-zero time components.
+• Bug 5: StorageProvider test assertions failed because asynchronous futures were not joined before assertion.
+  Resolution: Added .join() to async future calls in unit tests.
+
+7. AUTOMATED TESTING RESULTS
+----------------------------
+All 24 automated unit tests passed with 100% success rate:
+• ConfigurationServiceTest: 1 test passed
+• CooldownServiceTest: 3 tests passed
+• MessageServiceTest: 1 test passed
+• ModuleManagerTest: 3 tests passed
+• PermissionServiceTest: 3 tests passed
+• YamlStorageProviderTest: 3 tests passed
+• JsonStorageProviderTest: 3 tests passed
+• TextUtilsTest: 2 tests passed
+• ValidationUtilsTest: 5 tests passed
+Total: 24 tests, 0 failures, 0 skipped.
+Build Status: SUCCESSFUL.

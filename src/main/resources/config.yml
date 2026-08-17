@@ -1,0 +1,24 @@
+# ==============================================================================
+# ServerOS - Core Configuration
+# Target: Paper 26.2 / Spigot 26.2 | Java 25
+# ==============================================================================
+
+serveros:
+  # Debug mode enables verbose diagnostic logging in console
+  debug: false
+  
+  # Storage backend configuration
+  # Supported types in Phase 0: yaml, json
+  storage:
+    type: yaml
+    # Directory relative to plugins/ServerOS/data
+    data-folder: "data"
+
+  # Metrics (bStats)
+  # ServerOS collects anonymous aggregate metrics to help improve the project.
+  # No personally identifiable information or player data is collected.
+  metrics:
+    enabled: true
+
+  # Default language template
+  locale: "en"

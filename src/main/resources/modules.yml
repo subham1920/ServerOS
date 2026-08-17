@@ -1,0 +1,34 @@
+# ==============================================================================
+# ServerOS - Module Activation Configuration
+# Enable or disable individual modules independently.
+# When a module is disabled, its listeners, commands, and tasks are not registered.
+# ==============================================================================
+
+modules:
+  # Feature modules (strictly Phase 1-13)
+  homes:
+    enabled: false
+  tpa:
+    enabled: false
+  warps:
+    enabled: false
+  player-management:
+    enabled: false
+  inventory:
+    enabled: false
+  staff:
+    enabled: false
+  ranks:
+    enabled: false
+  tablist:
+    enabled: false
+  scoreboard:
+    enabled: false
+  chat:
+    enabled: false
+  spawn:
+    enabled: false
+  player-gui:
+    enabled: false
+  utilities:
+    enabled: false
