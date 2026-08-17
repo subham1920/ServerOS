@@ -428,8 +428,29 @@ spawn:
     min-authority: 0
 ```
 
+### `modules/player-gui.yml`
+Controls the centralized Player Hub module:
+```yaml
+player-gui:
+  hub-title: "<gradient:#00c6ff:#0072ff><bold>ServerOS Player Hub</bold></gradient>"
+  hub-rows: 5
+  disabled-feature-behavior: GRAY_OUT # HIDE, GRAY_OUT
+  titles:
+    profile: "<gold><bold>My Profile & Vitals</bold></gold>"
+    rank-info: "<aqua><bold>Rank & Permission Details</bold></aqua>"
+    preferences: "<light_purple><bold>Player Preferences</bold></light_purple>"
+    server-info: "<green><bold>Server Information</bold></green>"
+    tpa-hub: "<dark_purple><bold>Teleport Requests (TPA)</bold></dark_purple>"
+  sounds:
+    open-menu: "BLOCK_NOTE_BLOCK_PLING"
+    click-button: "UI_BUTTON_CLICK"
+    disabled-action: "ENTITY_VILLAGER_NO"
+    toggle-preference: "UI_BUTTON_CLICK"
+    navigate-back: "ITEM_ARMOR_EQUIP_GENERIC"
+```
+
 ---
 
 ## 3. Hot Reloading
 
-Run `/serveros reload` or `/spawn reload` to hot-reload configuration files and refresh active module states.
+Run `/serveros reload`, `/spawn reload`, or `/menu reload` to hot-reload configuration files and refresh active module states.

@@ -29,6 +29,6 @@ modules:
   spawn:
     enabled: true
   player-gui:
-    enabled: false
+    enabled: true
   utilities:
     enabled: false

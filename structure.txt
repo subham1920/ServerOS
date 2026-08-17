@@ -33,7 +33,9 @@ ServerOS/
 │   │   ├── ranks.md
 │   │   ├── tablist.md
 │   │   ├── scoreboard.md
-│   │   └── chat.md
+│   │   ├── chat.md
+│   │   ├── spawn.md
+│   │   └── player-gui.md
 │   ├── integrations/
 │   │   └── vault-and-luckperms.md
 │   └── development/
@@ -212,13 +214,19 @@ ServerOS/
 │   │   │       │   ├── listener/ (SpawnSpawnLocationListener, SpawnRespawnListener, SpawnTeleportListener, SpawnVoidListener, SpawnProtectionListener)
 │   │   │       │   ├── model/ (SpawnPoint, SpawnType, SpawnRoutingMode, SpawnResult, SpawnStatus)
 │   │   │       │   └── service/ (SpawnService, SpawnTeleportService, SpawnProtectionService, SpawnAuthorizationService)
-│   │   │       └── chat/
-│   │   │           ├── ChatModule.java
-│   │   │           ├── command/ (ChatCommand, ChannelCommand, GlobalChatCommand, LocalChatCommand, IgnoreCommand, UnignoreCommand, IgnoreListCommand)
-│   │   │           ├── gui/ (ChatSettingsGui)
-│   │   │           ├── listener/ (ChatPipelineListener)
-│   │   │           ├── model/ (ChatConfig, ChatChannel, ChatCapsAction, ChatPreferences, ChatSpamRecord)
-│   │   │           └── service/ (ChatService, ChatPipeline, ServerOSChatRenderer, MentionService, ChatMessageSanitizer, ChatAntiSpamService, ChatChannelService, ChatIgnoreService, ChatPreferencesService)
+│   │   │       ├── chat/
+│   │   │       │   ├── ChatModule.java
+│   │   │       │   ├── command/ (ChatCommand, ChannelCommand, GlobalChatCommand, LocalChatCommand, IgnoreCommand, UnignoreCommand, IgnoreListCommand)
+│   │   │       │   ├── gui/ (ChatSettingsGui)
+│   │   │       │   ├── listener/ (ChatPipelineListener)
+│   │   │       │   ├── model/ (ChatConfig, ChatChannel, ChatCapsAction, ChatPreferences, ChatSpamRecord)
+│   │   │       │   └── service/ (ChatService, ChatPipeline, ServerOSChatRenderer, MentionService, ChatMessageSanitizer, ChatAntiSpamService, ChatChannelService, ChatIgnoreService, ChatPreferencesService)
+│   │   │       └── playergui/
+│   │   │           ├── PlayerGuiModule.java
+│   │   │           ├── command/ (MenuCommand)
+│   │   │           ├── gui/ (PlayerHubGui, PlayerInfoGui, PlayerRankInfoGui, PlayerPreferencesGui, ServerInfoGui, TpaHubGui)
+│   │   │           ├── model/ (PlayerHubConfig, PlayerHubSection, DisabledFeatureBehavior)
+│   │   │           └── service/ (PlayerHubIntegrationService, PlayerPreferencesFacadeService, PlayerHubSectionRegistry)
 │   │   └── resources/
 │   │       ├── plugin.yml
 │   │       ├── config.yml
@@ -235,7 +243,8 @@ ServerOS/
 │   │           ├── tablist.yml
 │   │           ├── scoreboard.yml
 │   │           ├── chat.yml
-│   │           └── spawn.yml
+│   │           ├── spawn.yml
+│   │           └── player-gui.yml
 │   └── test/java/net/serveros/
 │       ├── config/ConfigurationServiceTest.java
 │       ├── cooldown/CooldownServiceTest.java
@@ -255,4 +264,5 @@ ServerOS/
 │           ├── tablist/ (10 test suites)
 │           ├── scoreboard/ (15 test suites)
 │           ├── chat/ (16 test suites)
-│           └── spawn/ (18 test suites)
+│           ├── spawn/ (18 test suites)
+│           └── playergui/ (14 test suites)

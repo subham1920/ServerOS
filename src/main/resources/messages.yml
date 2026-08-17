@@ -393,3 +393,14 @@ spawn:
     rescued: "<aqua>Rescued from the void and teleported safely back to spawn!</aqua>"
   reload:
     success: "<green>Spawn configuration and cache reloaded successfully.</green>"
+
+# ==============================================================================
+# PLAYER GUI MESSAGES
+# ==============================================================================
+player-gui:
+  opened: "<gray>Opened the ServerOS Player Hub.</gray>"
+  feature-disabled: "<red>That feature is currently unavailable or disabled.</red>"
+  no-permission: "<red>You do not have permission to access that feature.</red>"
+  preference-toggled: "<gray>Updated <yellow><preference></yellow>: <status></gray>"
+  debug:
+    header: "<gradient:#00c6ff:#0072ff><bold>ServerOS Player Hub Diagnostics</bold></gradient>"

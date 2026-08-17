@@ -220,3 +220,12 @@
 | `serveros.spawn.teleport.bypass-cooldown` | `false` | Bypasses the spawn teleport arrival cooldown. |
 | `serveros.spawn.protection.bypass` | `op` | Bypasses spawn radius build/place/PvP restrictions. |
 | `serveros.spawn.admin` | `op` | Master administration permission for all Spawn features. |
+
+---
+
+## 13. Player GUI Permissions (Phase 12)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.playergui.use` | `true` | Allows opening the main ServerOS Player Hub menu (`/menu`). |
+| `serveros.playergui.admin` | `op` | Master administration permission for debugging and reloading the Player GUI module (`/menu debug`, `/menu reload`). |

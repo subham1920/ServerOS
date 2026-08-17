@@ -107,6 +107,13 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Radius-based spawn protection against block breaking, block placing, PvP combat, and interaction.
   - Automatic void rescue engine with 3-second debounce cooldown.
   - 36-slot administrative management GUI (`SpawnSettingsGui`), 27-slot player info GUI (`SpawnInfoGui`), and `/spawn`, `/setspawn`, `/delspawn`, `/firstspawn` commands.
+- **Phase 12: Player GUI Module**:
+  - Unified, centralized, user-friendly player hub GUI platform ("ServerOS Player Hub") accessible via `/menu`, `/server`, `/servermenu`, `/playergui`, `/hub`.
+  - Strict non-admin security boundary: guarantees zero leakage of moderation tools, ban/freeze/kick actions, staff mode toggles, or private IP addresses to ordinary players.
+  - Zero schema duplication: stateless facade delegating preference mutations directly to `ScoreboardPreferenceService`, `TpaService`, and `ChatPreferencesService`.
+  - Dynamic discovery and graceful degradation (`HIDE` or `GRAY_OUT` with audio/visual feedback) when optional modules are absent or disabled.
+  - Rich 45-slot player hub (`PlayerHubGui`), 27-slot self profile inspection (`PlayerInfoGui`), 27-slot read-only rank inspection (`PlayerRankInfoGui`), 36-slot preference switcher (`PlayerPreferencesGui`), 27-slot server stats monitor (`ServerInfoGui`), and 27-slot TPA launcher (`TpaHubGui`).
+  - Extensible section registry (`PlayerHubSectionRegistry`) for third-party plugins.
 
 ---
 

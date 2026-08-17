@@ -5,6 +5,22 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0-SNAPSHOT] - 2026-08-17 (Phase 12)
+
+### Added
+- **Player GUI Module (ServerOS Player Hub)**:
+  - Unified, centralized, user-friendly player hub GUI platform ("ServerOS Player Hub") accessible via `/menu`, `/server`, `/servermenu`, `/playergui`, `/hub`.
+  - Strict non-admin security boundary: guarantees zero leakage of moderation tools, ban/freeze/kick actions, staff mode toggles, or private IP addresses to ordinary players.
+  - Zero schema duplication: stateless facade delegating preference mutations directly to `ScoreboardPreferenceService`, `TpaService`, and `ChatPreferencesService`.
+  - Dynamic discovery and graceful degradation (`HIDE` or `GRAY_OUT` with audio/visual feedback) when optional modules are absent or disabled.
+  - Rich 45-slot player hub (`PlayerHubGui`), 27-slot self profile inspection (`PlayerInfoGui`), 27-slot read-only rank inspection (`PlayerRankInfoGui`), 36-slot preference switcher (`PlayerPreferencesGui`), 27-slot server stats monitor (`ServerInfoGui`), and 27-slot TPA launcher (`TpaHubGui`).
+  - Extensible section registry (`PlayerHubSectionRegistry`) for third-party plugins.
+  - Commands: `/menu`, `/menu debug`, `/menu reload`.
+  - 23 new automated unit and integration tests (total 333 tests passing).
+  - Module documentation in `docs/modules/player-gui.md`.
+
+---
+
 ## [0.12.0-SNAPSHOT] - 2026-08-17 (Phase 11)
 
 ### Added

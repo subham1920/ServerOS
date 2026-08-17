@@ -2,41 +2,34 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-MILESTONE: PHASE 11 (SPAWN MODULE) COMPLETED
+MILESTONE: PHASE 12 (PLAYER GUI MODULE) COMPLETED
 
 1. Subsystem Decomposition & Domain Models
-   - `net.serveros.modules.spawn.model`:
-     - `SpawnType`: GLOBAL, FIRST_JOIN, WORLD, GROUP.
-     - `SpawnRoutingMode`: GLOBAL_FIRST, WORLD_FIRST.
-     - `SpawnResult`: Comprehensive outcome status enum.
-     - `SpawnStatus`: Hazard and availability classification enum.
-     - `SpawnPoint`: Immutable domain record with YAML serialization and authoritative world UUID binding.
-   - `net.serveros.modules.spawn.service`:
-     - `SpawnService`: Central spawn manager supporting discrete logical key persistence (`global`, `first-join`, `world_<uuid>`, `group_<rankId>`), in-memory caching, ordered async mutations, and deterministic multi-tier resolution.
-     - `SpawnTeleportService`: 5-second warmup scheduler, rotation-invariant movement cancellation, damage cancellation, and async `player.teleportAsync()` future handling.
-     - `SpawnProtectionService`: Radius-based protection against block break/place/PvP/interact and automatic void rescue with 3-second debounce.
-     - `SpawnAuthorizationService`: Centralized permission and authority evaluation without magic numbers.
-   - `net.serveros.modules.spawn.listener`:
-     - `SpawnSpawnLocationListener`: Paper 26.2 `AsyncPlayerSpawnLocationEvent` first-join and forced join routing; `PlayerJoinEvent` for welcome notices.
-     - `SpawnRespawnListener`: `PlayerRespawnEvent` bed/anchor preservation and spawn routing; `PlayerPostRespawnEvent` for post-respawn effects.
-     - `SpawnTeleportListener`: Player movement, damage, and quit listener for warmup tracking.
-     - `SpawnVoidListener`: Falling below Y threshold void rescue listener.
-     - `SpawnProtectionListener`: Radius protection listener.
-   - `net.serveros.modules.spawn.gui`:
-     - `SpawnSettingsGui`: 36-slot administrative management GUI.
-     - `SpawnInfoGui`: 27-slot player info GUI.
-     - `SpawnConfirmResetGui`: 27-slot modal delete confirmation GUI.
-   - `net.serveros.modules.spawn.command`:
-     - `/spawn`, `/setspawn`, `/delspawn`, `/firstspawn`, `/setfirstspawn`.
+   - `net.serveros.modules.playergui.model`:
+     - `DisabledFeatureBehavior`: HIDE, GRAY_OUT.
+     - `PlayerHubSection`: Immutable extensible section record for custom hub integrations.
+     - `PlayerHubConfig`: Configuration loader and validator.
+   - `net.serveros.modules.playergui.service`:
+     - `PlayerPreferencesFacadeService`: Stateless zero-storage facade delegating preference toggles directly to `ScoreboardPreferenceService`, `TpaService`, and `ChatPreferencesService`.
+     - `PlayerHubIntegrationService`: Central null-safe inter-module bridge querying Homes, Warps, Spawn, TPA, Chat, Ranks, Players, and Vault without data duplication.
+     - `PlayerHubSectionRegistry`: Thread-safe extensible section registry for dynamic category extension.
+   - `net.serveros.modules.playergui.gui`:
+     - `PlayerHubGui`: 45-slot main player hub with profile skull header, feature tiles, and custom section slots.
+     - `PlayerInfoGui`: 27-slot self-facing vitals/stats viewer with 0 administrative leakage.
+     - `PlayerRankInfoGui`: 27-slot read-only rank inspection window.
+     - `PlayerPreferencesGui`: 36-slot preference dashboard for scoreboard, TPA, mention chimes, and channel cycling.
+     - `ServerInfoGui`: 27-slot public server metrics viewer (TPS, JVM RAM, Paper version, module count).
+     - `TpaHubGui`: 27-slot TPA launcher and request inspector.
+   - `net.serveros.modules.playergui.command`:
+     - `/menu` (aliases: `/server`, `/servermenu`, `/playergui`, `/hub`, `/menu debug`, `/menu reload`).
 
 2. Key Architectural Decisions & Safeguards
-   - Paper 26.2 Initial Spawn Contract: Exclusively uses `AsyncPlayerSpawnLocationEvent#setSpawnLocation(Location)`. Zero teleports in `PlayerJoinEvent`.
-   - Paper 26.2 Respawn Contract: Sets destination via `PlayerRespawnEvent#setRespawnLocation(Location)` before player state reset; handles effects in `PlayerPostRespawnEvent`.
-   - Discrete Key Storage: Each spawn type is stored as an independent file under `data/spawns/`, eliminating aggregate rewrites.
-   - Deterministic Fallback Matrix: Resolves `Rank Group` -> `World Spawn` -> `Global Spawn` -> `Vanilla Fallback`.
-   - Unloaded World Safety: Spawn records are preserved during world unloads, marked `WORLD_UNAVAILABLE`, and automatically restored when the dimension reloads.
+   - Strict Separation of Concerns: Player Hub is 100% self-facing; no staff mode toggles, ban/freeze/kick tools, or player inventory viewing controls are exposed to ordinary players.
+   - Stateless Facade Architecture: Zero persistent storage models in Player GUI module; all mutations are delegated to domain module services.
+   - Dynamic Degradation: Fully supports servers running a subset of ServerOS modules; missing modules either disappear or render grayed-out with audio/visual feedback.
+   - Exploit-Proof GUI Framework: Shift-clicks, hotbar number swaps, double-clicks, and inventory dragging are strictly cancelled inside all menus.
 
 3. Automated Verification
-   - 310 / 310 automated unit and integration tests passing (45 spawn test cases).
+   - 333 / 333 automated unit and integration tests passing (23 new Phase 12 tests).
    - Clean compilation on Java 25 targeting Paper 26.2 and Spigot 26.2.
-   - Full regression test pass across all 12 modules (Core, Homes, TPA, Warps, Players, Inventory, Staff, Ranks, Tablist, Scoreboard, Chat, Spawn).
+   - Full regression test pass across all 13 modules (Core, Homes, TPA, Warps, Players, Inventory, Staff, Ranks, Tablist, Scoreboard, Chat, Spawn, Player-GUI).

@@ -174,3 +174,13 @@ Permission: `serveros.admin`
 | `/delspawn [type] [rank]` | `resetspawn` | `serveros.spawn.reset` | Direct command to delete a spawn point. |
 | `/firstspawn` | — | `serveros.spawn.use` | Teleports directly to the first-join spawn. |
 | `/setfirstspawn` | — | `serveros.spawn.set` | Sets first-join spawn at current location. |
+
+---
+
+## 12. Player GUI Commands (Phase 12)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/menu` | `/server`, `/servermenu`, `/playergui`, `/hub` | `serveros.playergui.use` | Opens the 45-slot ServerOS Player Hub GUI. |
+| `/menu debug` | — | `serveros.playergui.admin` | Dumps active module states and registered section counts. |
+| `/menu reload` | — | `serveros.playergui.admin` | Hot-reloads `modules/player-gui.yml` from disk. |

@@ -1,0 +1,49 @@
+# ==============================================================================
+# ServerOS - Player GUI (Player Hub) Configuration
+# ==============================================================================
+
+player-gui:
+  enabled: true
+
+  # Main Player Hub (/menu) Settings
+  hub:
+    title: "<gradient:#00c6ff:#0072ff><bold>ServerOS Player Hub</bold></gradient>"
+    rows: 5
+    # Behavior when an associated feature module is disabled:
+    # HIDE:     Completely hides the button slot
+    # GRAY_OUT: Displays a disabled icon with tooltip explaining unavailability
+    disabled-feature-behavior: "GRAY_OUT"
+
+  # Sub-GUI Titles
+  profile:
+    title: "<gradient:#00c6ff:#0072ff><bold>My Profile</bold></gradient>"
+
+  rank-info:
+    title: "<gradient:#00c6ff:#0072ff><bold>My Rank & Permissions</bold></gradient>"
+
+  preferences:
+    title: "<gradient:#00c6ff:#0072ff><bold>Player Preferences</bold></gradient>"
+
+  server-info:
+    title: "<gradient:#00c6ff:#0072ff><bold>Server Information</bold></gradient>"
+
+  tpa-hub:
+    title: "<gradient:#00c6ff:#0072ff><bold>Teleport Requests</bold></gradient>"
+
+  # Audio Feedback Settings
+  sounds:
+    open-menu:
+      enabled: true
+      sound: "UI_BUTTON_CLICK"
+    click:
+      enabled: true
+      sound: "UI_BUTTON_CLICK"
+    toggle-success:
+      enabled: true
+      sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    feature-disabled:
+      enabled: true
+      sound: "ENTITY_VILLAGER_NO"
+    back:
+      enabled: true
+      sound: "UI_BUTTON_CLICK"
