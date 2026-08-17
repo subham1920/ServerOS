@@ -1,33 +1,85 @@
-# Gradle
+# ==============================================================================
+# ServerOS — .gitignore
+# ==============================================================================
+
+# ── Gradle ─────────────────────────────────────────────────────────────────────
 .gradle/
 build/
+out/
 !gradle/wrapper/gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.properties
 
-# IDE files
+# ── Java ───────────────────────────────────────────────────────────────────────
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# ── IDE — IntelliJ IDEA ────────────────────────────────────────────────────────
 .idea/
 *.iml
 *.iws
 *.ipr
+*.xml
+!.idea/modules.xml
+!.idea/vcs.xml
+
+# ── IDE — VS Code ──────────────────────────────────────────────────────────────
 .vscode/
+
+# ── IDE — Eclipse ──────────────────────────────────────────────────────────────
 .settings/
 .classpath
 .project
+bin/
 
-# OS Metadata
+# ── OS Metadata ────────────────────────────────────────────────────────────────
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+Desktop.ini
 
-# Test server runtime & logs
+# ── Test / Dev Server Runtime ──────────────────────────────────────────────────
 run/
 server/
+test-server/
+plugins/
 *.log
 logs/
 crash-reports/
+world/
+world_nether/
+world_the_end/
+ops.json
+whitelist.json
+banned-players.json
+banned-ips.json
+usercache.json
+eula.txt
+server.properties
+server-icon.png
+bundler/
 
-# Temporary / Local data
-*.tmp
-*.bak
-local/
+# ── ServerOS Runtime Data ──────────────────────────────────────────────────────
+# These are server-side player data files — do NOT commit
+data/
+plugins/ServerOS/
+
+# ── Credentials & Secrets ──────────────────────────────────────────────────────
 credentials.yml
 secrets.properties
+*.env
+.env
+.env.*
+!.env.example
+
+# ── Temporary / Cache Files ────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+local/
