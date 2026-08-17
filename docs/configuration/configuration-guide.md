@@ -35,6 +35,8 @@ modules:
     enabled: true
   warps:
     enabled: true
+  player-management:
+    enabled: true
 ```
 
 ---
@@ -127,6 +129,60 @@ warps:
       unsafe-destination:
         enabled: true
         sound: "ENTITY_VILLAGER_NO"
+```
+
+### `modules/player-management.yml`
+Controls Player Management, Moderation, and Freeze settings:
+```yaml
+player-management:
+  warnings:
+    auto-punish:
+      enabled: true
+      thresholds:
+        3:
+          action: "MUTE"
+          duration: "1h"
+          reason: "Exceeded 3 warning threshold"
+        5:
+          action: "BAN"
+          duration: "1d"
+          reason: "Exceeded 5 warning threshold"
+
+  preset-reasons:
+    - "Spamming in public chat"
+    - "Harassment or inappropriate behavior"
+    - "Cheating, X-Ray, or Unfair Advantage"
+    - "Griefing or unauthorized modifications"
+    - "Exploiting bugs or glitches"
+
+  freeze:
+    allow-head-rotation: true
+    block-commands: true
+    allowed-commands:
+      - "/helpop"
+      - "/msg"
+      - "/r"
+      - "/reply"
+      - "/w"
+      - "/tell"
+
+  notifications:
+    sounds:
+      punish-issued:
+        enabled: true
+        sound: "ENTITY_ENDER_DRAGON_GROWL"
+      punish-revoked:
+        enabled: true
+        sound: "ENTITY_PLAYER_LEVELUP"
+      player-healed:
+        enabled: true
+        sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      player-frozen:
+        enabled: true
+        sound: "BLOCK_GLASS_BREAK"
+      utility-toggled:
+        enabled: true
+        sound: "UI_BUTTON_CLICK"
 ```
 
 ---

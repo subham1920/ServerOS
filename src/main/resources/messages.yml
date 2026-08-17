@@ -143,3 +143,62 @@ warps:
     unsafe-suffocation: "<red>Teleport cancelled. The destination would suffocate you!</red>"
     unsafe-void: "<red>Teleport cancelled. The destination is in the void!</red>"
     unsafe-location: "<red>Teleport cancelled. The destination is hazardous or has no safe ground!</red>"
+
+players:
+  not-found: "<red>Player <yellow><target></yellow> was not found or has never joined the server.</red>"
+  authority-error: "<red>You cannot moderate a player with equal or higher staff authority.</red>"
+  action-failed: "<red>Failed to execute moderation action.</red>"
+  invalid-duration: "<red>Invalid duration format '<yellow><duration></yellow>'. Examples: 15m, 1h, 1d, 7d, perm.</red>"
+  prompt:
+    enter-reason: "<yellow>Enter the punishment reason in chat (or type <red>cancel</red> to abort):</yellow>"
+    cancelled: "<gray>Action cancelled.</gray>"
+  ban:
+    success: "<green>Permanently banned player <yellow><player></yellow>.</green>"
+  tempban:
+    success: "<green>Temporarily banned player <yellow><player></yellow> for <gold><duration></gold>.</green>"
+  unban:
+    success: "<green>Pardoned and unbanned player <yellow><player></yellow>.</green>"
+  not-banned: "<red>Player <yellow><player></yellow> is not currently banned.</red>"
+  mute:
+    success: "<green>Permanently muted player <yellow><player></yellow>.</green>"
+    chat-blocked: "<red>You are muted from public chat for: <yellow><reason></yellow> (<gold><duration></gold> remaining).</red>"
+  tempmute:
+    success: "<green>Temporarily muted player <yellow><player></yellow> for <gold><duration></gold>.</green>"
+  unmute:
+    success: "<green>Unmuted player <yellow><player></yellow>.</green>"
+  not-muted: "<red>Player <yellow><player></yellow> is not currently muted.</red>"
+  kick:
+    success: "<green>Kicked player <yellow><player></yellow> from the server.</green>"
+  warn:
+    success: "<green>Recorded official warning for player <yellow><player></yellow>.</green>"
+  revoke:
+    success: "<green>Revoked active <gold><type></gold> for player <yellow><player></yellow>.</green>"
+  freeze:
+    success: "<aqua>Frozen player <yellow><player></yellow> in place.</aqua>"
+    unfrozen-success: "<green>Unfrozen player <yellow><player></yellow>.</green>"
+    not-frozen: "<red>Player <yellow><player></yellow> is not currently frozen.</red>"
+    bypass-error: "<red>Player <yellow><player></yellow> is immune to being frozen.</red>"
+    target-notice: "<aqua><bold>YOU HAVE BEEN FROZEN BY STAFF</bold></aqua>\n<gray>Do not disconnect. Cooperate with staff instructions.</gray>"
+    unfrozen-notice: "<green>You have been unfrozen by staff. Thank you for your cooperation.</green>"
+    chat-blocked: "<red>You cannot send public chat messages while frozen.</red>"
+    command-blocked: "<red>You cannot use this command while frozen. Allowed commands: /helpop, /msg, /r.</red>"
+  heal:
+    success-self: "<green>You have been fully healed and fed.</green>"
+    success-other: "<green>Healed and fed player <yellow><player></yellow>.</green>"
+  feed:
+    success-self: "<green>Your hunger has been fully restored.</green>"
+    success-other: "<green>Restored hunger for player <yellow><player></yellow>.</green>"
+  fly:
+    enabled-self: "<green>Flight mode <bold>ENABLED</bold>.</green>"
+    disabled-self: "<red>Flight mode <bold>DISABLED</bold>.</red>"
+    enabled-other: "<green>Flight mode <bold>ENABLED</bold> for <yellow><player></yellow>.</green>"
+    disabled-other: "<red>Flight mode <bold>DISABLED</bold> for <yellow><player></yellow>.</red>"
+  god:
+    enabled-self: "<gold>Godmode <bold>ENABLED</bold>.</gold>"
+    disabled-self: "<gray>Godmode <bold>DISABLED</bold>.</gray>"
+    enabled-other: "<gold>Godmode <bold>ENABLED</bold> for <yellow><player></yellow>.</gold>"
+    disabled-other: "<gray>Godmode <bold>DISABLED</bold> for <yellow><player></yellow>.</gray>"
+  speed:
+    invalid-value: "<red>Invalid speed value. Please specify a number between 1 and 10.</red>"
+    success-self: "<green>Set your <type> speed to <yellow><speed></yellow>.</green>"
+    success-other: "<green>Set <type> speed for <yellow><player></yellow> to <yellow><speed></yellow>.</green>"

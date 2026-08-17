@@ -91,6 +91,98 @@ commands:
     aliases: [winfo]
     permission: serveros.warps.info
     usage: /warpinfo <name>
+  players:
+    description: Open the graphical player browser.
+    aliases: [plist, playerlist]
+    permission: serveros.players.list
+    usage: /players
+  player:
+    description: View player profile and diagnostics.
+    aliases: [pinfo, playerinfo]
+    permission: serveros.players.use
+    usage: /player [name]
+  punish:
+    description: Open the visual punishment wizard.
+    aliases: [p]
+    permission: serveros.players.punish
+    usage: /punish [name]
+  ban:
+    description: Permanently ban a player from the server.
+    permission: serveros.players.ban
+    usage: /ban <player> [reason]
+  tempban:
+    description: Temporarily ban a player from the server.
+    aliases: [tban]
+    permission: serveros.players.tempban
+    usage: /tempban <player> <duration> [reason]
+  unban:
+    description: Pardon and unban a player.
+    aliases: [pardon]
+    permission: serveros.players.unban
+    usage: /unban <player>
+  mute:
+    description: Permanently mute a player in chat.
+    permission: serveros.players.mute
+    usage: /mute <player> [reason]
+  tempmute:
+    description: Temporarily mute a player in chat.
+    aliases: [tmute]
+    permission: serveros.players.tempmute
+    usage: /tempmute <player> <duration> [reason]
+  unmute:
+    description: Unmute a player in chat.
+    permission: serveros.players.unmute
+    usage: /unmute <player>
+  kick:
+    description: Disconnect an online player from the server.
+    permission: serveros.players.kick
+    usage: /kick <player> [reason]
+  warn:
+    description: Issue an official warning to a player.
+    permission: serveros.players.warn
+    usage: /warn <player> [reason]
+  warnings:
+    description: View official warning records for a player.
+    aliases: [warns]
+    permission: serveros.players.warn
+    usage: /warnings [player]
+  history:
+    description: View complete punishment history for a player.
+    aliases: [phistory]
+    permission: serveros.players.history
+    usage: /history [player]
+  freeze:
+    description: Freeze a player in place for investigation.
+    aliases: [ss]
+    permission: serveros.players.freeze
+    usage: /freeze <player>
+  unfreeze:
+    description: Unfreeze a player.
+    aliases: [unss]
+    permission: serveros.players.freeze
+    usage: /unfreeze <player>
+  heal:
+    description: Restore full health and food.
+    permission: serveros.players.heal
+    usage: /heal [player]
+  feed:
+    description: Restore hunger and saturation.
+    aliases: [eat]
+    permission: serveros.players.feed
+    usage: /feed [player]
+  fly:
+    description: Toggle player flight capability.
+    permission: serveros.players.fly
+    usage: /fly [player]
+  god:
+    description: Toggle complete invulnerability.
+    aliases: [godmode]
+    permission: serveros.players.god
+    usage: /god [player]
+  speed:
+    description: Adjust walking or flying speed (1-10).
+    permission: serveros.players.speed
+    usage: /speed [walk|fly] <1-10> [player]
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -103,6 +195,7 @@ permissions:
       serveros.homes.admin: true
       serveros.tpa.admin: true
       serveros.warps.admin: true
+      serveros.players.admin: true
   serveros.reload:
     description: Allows reloading ServerOS configuration.
     default: op
@@ -252,3 +345,95 @@ permissions:
       serveros.warps.edit: true
       serveros.warps.teleport.bypass-warmup: true
       serveros.warps.teleport.bypass-cooldown: true
+  serveros.players.use:
+    description: Allows viewing own profile info.
+    default: true
+  serveros.players.list:
+    description: Allows viewing player list GUI.
+    default: op
+  serveros.players.info:
+    description: Allows viewing other players' profiles.
+    default: op
+  serveros.players.info.ip:
+    description: Allows viewing IP addresses in profile views.
+    default: op
+  serveros.players.punish:
+    description: Allows opening the visual punishment wizard.
+    default: op
+  serveros.players.ban:
+    description: Allows permanently banning players.
+    default: op
+  serveros.players.tempban:
+    description: Allows temporarily banning players.
+    default: op
+  serveros.players.unban:
+    description: Allows unbanning players.
+    default: op
+  serveros.players.mute:
+    description: Allows permanently muting players.
+    default: op
+  serveros.players.tempmute:
+    description: Allows temporarily muting players.
+    default: op
+  serveros.players.unmute:
+    description: Allows unmuting players.
+    default: op
+  serveros.players.kick:
+    description: Allows kicking players.
+    default: op
+  serveros.players.warn:
+    description: Allows issuing and viewing warnings.
+    default: op
+  serveros.players.history:
+    description: Allows viewing punishment history.
+    default: op
+  serveros.players.freeze:
+    description: Allows freezing and unfreezing players.
+    default: op
+  serveros.players.heal:
+    description: Allows healing players.
+    default: op
+  serveros.players.feed:
+    description: Allows feeding players.
+    default: op
+  serveros.players.fly:
+    description: Allows flight toggling.
+    default: op
+  serveros.players.god:
+    description: Allows godmode toggling.
+    default: op
+  serveros.players.speed:
+    description: Allows setting walk/fly speed.
+    default: op
+  serveros.players.bypass.freeze:
+    description: Immune to being frozen.
+    default: op
+  serveros.players.bypass.mute:
+    description: Immune to being muted.
+    default: op
+  serveros.players.bypass.ban:
+    description: Immune to being banned.
+    default: op
+  serveros.players.admin:
+    description: Master administration permission for all player operations.
+    default: op
+    children:
+      serveros.players.list: true
+      serveros.players.info: true
+      serveros.players.info.ip: true
+      serveros.players.punish: true
+      serveros.players.ban: true
+      serveros.players.tempban: true
+      serveros.players.unban: true
+      serveros.players.mute: true
+      serveros.players.tempmute: true
+      serveros.players.unmute: true
+      serveros.players.kick: true
+      serveros.players.warn: true
+      serveros.players.history: true
+      serveros.players.freeze: true
+      serveros.players.heal: true
+      serveros.players.feed: true
+      serveros.players.fly: true
+      serveros.players.god: true
+      serveros.players.speed: true

@@ -40,6 +40,15 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Access control modes (`PUBLIC`, `PERMISSION_RESTRICTED`, `ADMIN_ONLY`).
   - Authoritative world UUID identity with safe `WORLD_UNAVAILABLE` persistence and recovery.
   - Shared destination hazard checks and warmup countdown.
+- **Phase 4: Player Management Module**:
+  - GUI-first player administration hub (`PlayerListGui`, `PlayerProfileGui`).
+  - Unified moderation wizard (`PunishModalGui`, `ReasonSelectorGui`, `DurationSelectorGui`, `ConfirmActionGui`).
+  - Staff authority hierarchy (`StaffAuthorityService`) with LuckPerms group weights and numeric permissions.
+  - Safe asynchronous pre-login ban enforcement with fail-open storage resilience.
+  - Real-time player freeze system with head-look rotation preservation and interaction locks.
+  - Core player utilities (`/heal`, `/feed`, `/fly`, `/god`, `/speed`).
+  - Historical audit log browser (`PunishmentHistoryGui`) with right-click pardon/revocation.
+  - Automatic non-retriggering warning threshold escalation.
 
 ---
 

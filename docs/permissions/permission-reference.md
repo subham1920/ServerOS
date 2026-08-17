@@ -60,9 +60,39 @@
 | `serveros.warps.create` | `op` | Allows creating new warps. |
 | `serveros.warps.delete` | `op` | Allows deleting warps. |
 | `serveros.warps.edit` | `op` | Allows editing warp properties in the GUI. |
-| `serveros.warps.teleport.bypass-warmup` | `false` | Bypasses the warp teleport warmup countdown. |
+| `serveros.warps.teleport.bypass-warmup` | `false` | Bypasses warp teleport warmup countdown. |
 | `serveros.warps.teleport.bypass-cooldown` | `false` | Bypasses warp arrival cooldowns. |
-| `serveros.warps.limit.<N>` | `false` | Grants maximum creation of N warps (1..100). |
 | `serveros.warps.unlimited` | `false` | Grants unlimited warp creation. |
 | `serveros.warps.admin` | `op` | Administrative permission for full warp management. |
-| `serveros.warps.warp.<name>` | `false` | Access permission for permission-restricted warps. |
+
+---
+
+## 5. Player Management Permissions (Phase 4)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.players.use` | `true` | Allows viewing own profile info. |
+| `serveros.players.list` | `op` | Allows viewing player list GUI. |
+| `serveros.players.info` | `op` | Allows viewing other players' profiles. |
+| `serveros.players.info.ip` | `op` | Allows viewing IP addresses in profile views. |
+| `serveros.players.punish` | `op` | Allows opening the visual punishment wizard. |
+| `serveros.players.ban` | `op` | Allows permanently banning players. |
+| `serveros.players.tempban` | `op` | Allows temporarily banning players. |
+| `serveros.players.unban` | `op` | Allows unbanning players. |
+| `serveros.players.mute` | `op` | Allows permanently muting players. |
+| `serveros.players.tempmute` | `op` | Allows temporarily muting players. |
+| `serveros.players.unmute` | `op` | Allows unmuting players. |
+| `serveros.players.kick` | `op` | Allows kicking players. |
+| `serveros.players.warn` | `op` | Allows issuing and viewing warnings. |
+| `serveros.players.history` | `op` | Allows viewing punishment history. |
+| `serveros.players.freeze` | `op` | Allows freezing and unfreezing players. |
+| `serveros.players.heal` | `op` | Allows healing players. |
+| `serveros.players.feed` | `op` | Allows feeding players. |
+| `serveros.players.fly` | `op` | Allows flight toggling. |
+| `serveros.players.god` | `op` | Allows godmode toggling. |
+| `serveros.players.speed` | `op` | Allows setting walk/fly speed. |
+| `serveros.players.bypass.freeze` | `op` | Immune to being frozen. |
+| `serveros.players.bypass.mute` | `op` | Immune to being muted. |
+| `serveros.players.bypass.ban` | `op` | Immune to being banned. |
+| `serveros.authority.<N>` | `false` | Fallback numeric staff authority level (1..1000). |
+| `serveros.players.admin` | `op` | Master administration permission for all player operations. |

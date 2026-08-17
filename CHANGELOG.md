@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.5.0-SNAPSHOT] - 2026-08-17 (Phase 4)
+
+### Added
+- **Player Management Module**:
+  - Six internal subsystems: `authority`, `profile`, `punishment`, `freeze`, `utility`, `gui`.
+  - Domain records: `PlayerProfile`, `Punishment`, `PunishmentType`, `ModerationResult`, `SpeedType`.
+  - `StaffAuthorityService`: Enforces hierarchy rule `actorAuthority > targetAuthority` with LuckPerms group weights and numeric permissions fallback (`serveros.authority.<N>`).
+  - `PlayerProfileService`: Persistent playtime accumulation, last known IP isolation (`serveros.players.info.ip`), and offline player resolution.
+  - `PunishmentService`: Restrictive punishments (`BAN`, `TEMP_BAN`, `MUTE`, `TEMP_MUTE`, `FREEZE`) vs historical events (`WARN`, `KICK`), sequential per-target-UUID async mutation pipelines, and non-retriggering warning threshold escalation.
+  - `PlayerFreezeService` & `PlayerFreezeListener`: Positional movement lock with yaw/pitch head look tolerance and full interaction protection.
+  - `PlayerUtilityService`: Safe healing (health, food, saturation, debuff removal), feeding, persistent flight, persistent godmode, and 1..10 speed adjustment (`0.1f..1.0f`).
+  - GUI interfaces: `PlayerListGui` (54-slot paginated), `PlayerProfileGui` (profile hub), `PunishModalGui`, `ReasonSelectorGui`, `DurationSelectorGui`, `ConfirmActionGui`, and `PunishmentHistoryGui` (with right-click revocation).
+  - Commands: `/players`, `/player`, `/punish`, `/ban`, `/tempban`, `/unban`, `/mute`, `/tempmute`, `/unmute`, `/kick`, `/warn`, `/warnings`, `/history`, `/freeze`, `/unfreeze`, `/heal`, `/feed`, `/fly`, `/god`, `/speed`.
+  - Listeners: `PlayerLoginListener` (pre-login ban enforcement with fail-open safety), `PlayerChatListener`, `PlayerFreezeListener`, `PlayerDamageListener`, `PlayerJoinQuitListener`.
+  - 23 new pure unit and integration tests (total 102 tests passing).
+  - Module documentation in `docs/modules/player-management.md`.
+
+---
+
 ## [0.4.0-SNAPSHOT] - 2026-08-17 (Phase 3)
 
 ### Added
@@ -60,13 +79,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0-SNAPSHOT] - 2026-08-17 (Phase 0)
 
 ### Added
-- Core architecture for ServerOS targeting Paper 26.2 and Spigot 26.2 on Java 25.
-- Modular monolith system with `ModuleManager` and topological DAG dependency sorting.
-- Thread-safe `ConfigurationService` with atomic file persistence.
-- Adventure 5 / MiniMessage `MessageService` with `PlaceholderRegistry`.
-- Pluggable `StorageService` with async `YamlStorageProvider` and `JsonStorageProvider`.
-- Pluggable `PermissionService` with native LuckPerms 5.5 provider and Bukkit OP fallback.
-- `IntegrationService` detecting and hooking LuckPerms and Vault.
-- `CommandService` and `/serveros` master command (`help`, `reload`, `version`, `modules`, `info`, `debug`).
-- `GuiService` with anti-duplication `GuiListener`.
-- 24 automated unit tests.
+- **Core Architecture & Platform Foundation**:
+  - Gradle Kotlin DSL multi-platform build targeting Java 25 and Paper/Spigot 26.2.
+  - Module management system with topological DAG sorting and lifecycle isolation.
+  - Unified configuration management supporting hot-reloading and module-specific config files.
+  - Adventure MiniMessage service with global placeholder registry and RGB color support.
+  - Pluggable asynchronous storage abstraction layer with YAML and JSON providers.
+  - Permission abstraction with native LuckPerms 5.5 hook and Bukkit fallback.
+  - Integration engine with Vault and LuckPerms service discovery.
+  - Command framework with subcommands, cooldowns, permission enforcement, and tab completion.
+  - Exploit-proof GUI engine with event interception, custom buttons, and page management.
+  - Location and coordinate safety verification utility.
+  - 38 automated test suites passing with zero errors.

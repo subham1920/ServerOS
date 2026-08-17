@@ -2,32 +2,32 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-PHASE 3: WARPS MODULE COMPLETED
+PHASE 4: PLAYER MANAGEMENT MODULE COMPLETED
 
-1. Domain Architecture & Persistence
-   - Model: `net.serveros.modules.warps.model.Warp` (Immutable record).
-   - Authoritative World UUID: `worldUuid` uniquely identifies destination worlds. Unloaded/missing worlds are classified as `WORLD_UNAVAILABLE` and displayed with a `BARRIER` icon in GUI, blocking teleportation while preserving the warp coordinates.
-   - Storage Model: Persisted via `StorageService` under category `"warps"` as `data/warps/<normalizedName>.yml` (or JSON/database).
-   - In-Memory Cache: `ConcurrentHashMap<String, Warp>` providing zero disk I/O on GUI open and command execution.
-   - Sequential Mutation Pipeline: `CompletableFuture<Void>` mutation pipeline in `WarpService` to eliminate concurrent write races during rapid admin edits and creations.
+1. Subsystem Decomposition & Domain Models
+   - `net.serveros.modules.players.authority`: `StaffAuthorityService` implementing staff hierarchy rule `actorAuthority > targetAuthority` with LuckPerms group weights and numeric permissions fallback (`serveros.authority.<N>`).
+   - `net.serveros.modules.players.profile`: `PlayerProfile` immutable domain record storing UUID, username, last IP, first/last seen timestamps, playtime accumulation, and persistent fly/god flags.
+   - `net.serveros.modules.players.punishment`: `Punishment` record, `PunishmentType` (restrictive vs instantaneous/historical), `ModerationResult`.
+   - `net.serveros.modules.players.freeze`: `PlayerFreezeService` managing in-memory active freezes and interaction locking.
+   - `net.serveros.modules.players.utility`: `PlayerUtilityService` providing safe healing, feeding, flight toggling, godmode toggling, and 1..10 speed adjustment.
 
-2. GUI-First Workflows & Context Separation
-   - Warps Browser (`WarpsGui`): 54-slot paginated GUI displaying accessible warps with custom icons, display names, descriptions, world/coordinates, access indicators, and safety status. Left-Click initiates teleport warmup; Right-Click opens `WarpEditGui`.
-   - Admin Editor (`WarpEditGui`): Management modal allowing authorized players to update warp location to current position, cycle or select held item icon, toggle access mode (`PUBLIC` -> `PERMISSION_RESTRICTED` -> `ADMIN_ONLY`), or delete.
-   - Deletion Modal (`WarpConfirmDeleteGui`): Modal confirmation protecting against accidental deletion.
-   - Creation Session (`WarpCreationPrompt`): Interactive chat-driven creation session with timeout and cancellation protection.
+2. GUI-First Moderation Workflows
+   - Player Browser (`PlayerListGui`): 54-slot paginated online player browser with heads, gamemode, health, ping, and active flags.
+   - Player Profile Hub (`PlayerProfileGui`): Centralized diagnostic and moderation console displaying player metadata (with masked/unmasked IP depending on permission) and moderation actions.
+   - Moderation Wizard (`PunishModalGui`, `ReasonSelectorGui`, `DurationSelectorGui`, `ConfirmActionGui`): Intuitive multi-step sanctioning wizard supporting preset reasons, custom chat prompts, and preset durations.
+   - History & Pardon Browser (`PunishmentHistoryGui`): Paginated audit trail of all historical actions with right-click instant pardon/revocation for active punishments.
 
-3. Teleportation Warmup, Safety & Cooldowns
-   - Warmup Countdown (`WarpTeleportService`): Configurable 5s countdown with live notices. Bypassed by `serveros.warps.teleport.bypass-warmup`.
-   - Positional Movement Cancellation (`WarpTeleportListener`): Positional displacement tracking ($\Delta x^2 + \Delta y^2 + \Delta z^2 > \text{threshold}^2$), completely ignoring yaw/pitch head rotations.
-   - Damage / Death / Disconnect Cancellation: Immediately cleans up active warmup tasks on damage, death, or quit.
-   - Collision Clearance Validator: Reuses `LocationService` (`TeleportSafetyStatus`) in core, checking feet/head clearance, ground solidity, world boundaries, lava, and fire.
-   - Cooldown Application: Applies configurable arrival cooldown (0s default) upon successful teleport arrival.
+3. Asynchronous Enforcement & Storage Concurrency
+   - Pre-login Enforcement (`PlayerLoginListener`): Asynchronously checks and evaluates bans during `AsyncPlayerPreLoginEvent` with a fail-open error policy to protect against storage hiccups.
+   - Chat Enforcement (`PlayerChatListener`): Cancels chat for muted and frozen players with remaining duration notices.
+   - Freeze Listener (`PlayerFreezeListener`): Locks positional translation while allowing yaw/pitch head look, blocking block breaks/places, interactions, drops, attacks, and non-whitelisted commands.
+   - Damage Listener (`PlayerDamageListener`): Cancels damage for players with active Godmode or Freeze state.
+   - Storage Concurrency: Sequential per-target-UUID async mutation pipelines in `PunishmentService` and `PlayerProfileService` preventing concurrent write race conditions.
 
-4. Commands & Permissions
-   - Commands: `/warp [name]`, `/warps`, `/setwarp [name]`, `/delwarp [name]`, `/warpinfo <name>`.
-   - Granular Permissions: `serveros.warps.use`, `teleport`, `list`, `info`, `create`, `delete`, `edit`, `bypass-warmup`, `bypass-cooldown`, `limit.<N>`, `unlimited`, `admin`, `warp.<name>`.
+4. Warning Threshold Automation & Speed Utilities
+   - Warning Escalation: Automated punishment trigger only when crossing configured thresholds (e.g. crossing 2 -> 3 warnings triggers action 3; crossing 3 -> 4 does not retrigger).
+   - Speed Mapping: Integer `1..10` linearly maps to `0.1f..1.0f` walk/fly speed with strict input validation.
 
 5. Automated Verification
-   - 79/79 automated unit and integration tests passing.
+   - 102/102 automated unit and integration tests passing.
    - Clean compilation on Java 25 (OpenJDK 25.0.4+7 LTS) targeting Paper 26.2 and Spigot 26.2.

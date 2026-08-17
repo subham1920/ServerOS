@@ -40,6 +40,10 @@ public class ServerOSLogger {
         BUKKIT_LOGGER.warning(prefix + message);
     }
 
+    public void warning(String message) {
+        BUKKIT_LOGGER.warning(prefix + message);
+    }
+
     public void severe(String message) {
         BUKKIT_LOGGER.severe(prefix + message);
     }

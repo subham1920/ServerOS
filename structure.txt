@@ -24,7 +24,8 @@ ServerOS/
 │   │   ├── module-lifecycle.md
 │   │   ├── homes.md
 │   │   ├── tpa.md
-│   │   └── warps.md
+│   │   ├── warps.md
+│   │   └── player-management.md
 │   ├── integrations/
 │   │   └── vault-and-luckperms.md
 │   └── development/
@@ -78,9 +79,9 @@ ServerOS/
 │   │   │   │   ├── module/
 │   │   │   │   │   └── ModuleManager.java
 │   │   │   │   ├── permission/
-│   │   │   │   │   ├── PermissionProvider.java
 │   │   │   │   │   ├── InternalPermissionProvider.java
 │   │   │   │   │   ├── LuckPermsPermissionProvider.java
+│   │   │   │   │   ├── PermissionProvider.java
 │   │   │   │   │   └── PermissionService.java
 │   │   │   │   ├── scheduler/
 │   │   │   │   │   └── SchedulerService.java
@@ -98,79 +99,93 @@ ServerOS/
 │   │   │       ├── homes/
 │   │   │       │   ├── HomesModule.java
 │   │   │       │   ├── command/
-│   │   │       │   │   ├── DelHomeCommand.java
-│   │   │       │   │   ├── HomeCommand.java
-│   │   │       │   │   ├── HomeInfoCommand.java
-│   │   │       │   │   ├── HomesCommand.java
-│   │   │       │   │   └── SetHomeCommand.java
 │   │   │       │   ├── gui/
-│   │   │       │   │   ├── HomeConfirmDeleteGui.java
-│   │   │       │   │   ├── HomeCreationPrompt.java
-│   │   │       │   │   └── HomesGui.java
 │   │   │       │   ├── listener/
-│   │   │       │   │   └── HomeTeleportListener.java
 │   │   │       │   ├── model/
-│   │   │       │   │   ├── Home.java
-│   │   │       │   │   ├── HomeResult.java
-│   │   │       │   │   └── HomeStatus.java
 │   │   │       │   └── service/
-│   │   │       │       ├── HomeService.java
-│   │   │       │       └── HomeTeleportService.java
 │   │   │       ├── tpa/
 │   │   │       │   ├── TpaModule.java
 │   │   │       │   ├── command/
-│   │   │       │   │   ├── TpAcceptCommand.java
-│   │   │       │   │   ├── TpCancelCommand.java
-│   │   │       │   │   ├── TpDenyCommand.java
-│   │   │       │   │   ├── TpToggleCommand.java
-│   │   │       │   │   ├── TpaCommand.java
-│   │   │       │   │   └── TpaHereCommand.java
 │   │   │       │   ├── gui/
-│   │   │       │   │   ├── TpaIncomingRequestsGui.java
-│   │   │       │   │   ├── TpaOutgoingRequestsGui.java
-│   │   │       │   │   └── TpaPlayerSelectionGui.java
 │   │   │       │   ├── listener/
-│   │   │       │   │   └── TpaTeleportListener.java
 │   │   │       │   ├── model/
-│   │   │       │   │   ├── TpaRequest.java
-│   │   │       │   │   ├── TpaResult.java
-│   │   │       │   │   ├── TpaState.java
-│   │   │       │   │   └── TpaType.java
 │   │   │       │   └── service/
-│   │   │       │       ├── TpaService.java
-│   │   │       │       └── TpaTeleportService.java
-│   │   │       └── warps/
-│   │   │           ├── WarpsModule.java
-│   │   │           ├── command/
-│   │   │           │   ├── DelWarpCommand.java
-│   │   │           │   ├── SetWarpCommand.java
-│   │   │           │   ├── WarpCommand.java
-│   │   │           │   ├── WarpInfoCommand.java
-│   │   │           │   └── WarpsCommand.java
+│   │   │       ├── warps/
+│   │   │       │   ├── WarpsModule.java
+│   │   │       │   ├── command/
+│   │   │       │   ├── gui/
+│   │   │       │   ├── listener/
+│   │   │       │   ├── model/
+│   │   │       │   └── service/
+│   │   │       └── players/
+│   │   │           ├── PlayerManagementModule.java
+│   │   │           ├── authority/
+│   │   │           │   └── StaffAuthorityService.java
+│   │   │           ├── profile/
+│   │   │           │   ├── model/
+│   │   │           │   │   └── PlayerProfile.java
+│   │   │           │   └── service/
+│   │   │           │       └── PlayerProfileService.java
+│   │   │           ├── punishment/
+│   │   │           │   ├── model/
+│   │   │           │   │   ├── Punishment.java
+│   │   │           │   │   ├── PunishmentType.java
+│   │   │           │   │   └── ModerationResult.java
+│   │   │           │   └── service/
+│   │   │           │       └── PunishmentService.java
+│   │   │           ├── freeze/
+│   │   │           │   └── service/
+│   │   │           │       └── PlayerFreezeService.java
+│   │   │           ├── utility/
+│   │   │           │   ├── model/
+│   │   │           │   │   └── SpeedType.java
+│   │   │           │   └── service/
+│   │   │           │       └── PlayerUtilityService.java
 │   │   │           ├── gui/
-│   │   │           │   ├── WarpConfirmDeleteGui.java
-│   │   │           │   ├── WarpCreationPrompt.java
-│   │   │           │   ├── WarpEditGui.java
-│   │   │           │   └── WarpsGui.java
+│   │   │           │   ├── PlayerListGui.java
+│   │   │           │   ├── PlayerProfileGui.java
+│   │   │           │   ├── PunishModalGui.java
+│   │   │           │   ├── PunishmentHistoryGui.java
+│   │   │           │   ├── ReasonSelectorGui.java
+│   │   │           │   ├── DurationSelectorGui.java
+│   │   │           │   └── ConfirmActionGui.java
 │   │   │           ├── listener/
-│   │   │           │   └── WarpTeleportListener.java
-│   │   │           ├── model/
-│   │   │           │   ├── Warp.java
-│   │   │           │   ├── WarpAccessType.java
-│   │   │           │   ├── WarpResult.java
-│   │   │           │   └── WarpStatus.java
-│   │   │           └── service/
-│   │   │               ├── WarpService.java
-│   │   │               └── WarpTeleportService.java
+│   │   │           │   ├── PlayerLoginListener.java
+│   │   │           │   ├── PlayerChatListener.java
+│   │   │           │   ├── PlayerFreezeListener.java
+│   │   │           │   ├── PlayerDamageListener.java
+│   │   │           │   └── PlayerJoinQuitListener.java
+│   │   │           └── command/
+│   │   │               ├── PlayersCommand.java
+│   │   │               ├── PlayerCommand.java
+│   │   │               ├── PunishCommand.java
+│   │   │               ├── BanCommand.java
+│   │   │               ├── TempBanCommand.java
+│   │   │               ├── UnbanCommand.java
+│   │   │               ├── MuteCommand.java
+│   │   │               ├── TempMuteCommand.java
+│   │   │               ├── UnmuteCommand.java
+│   │   │               ├── KickCommand.java
+│   │   │               ├── WarnCommand.java
+│   │   │               ├── WarningsCommand.java
+│   │   │               ├── HistoryCommand.java
+│   │   │               ├── FreezeCommand.java
+│   │   │               ├── UnfreezeCommand.java
+│   │   │               ├── HealCommand.java
+│   │   │               ├── FeedCommand.java
+│   │   │               ├── FlyCommand.java
+│   │   │               ├── GodCommand.java
+│   │   │               └── SpeedCommand.java
 │   │   └── resources/
+│   │       ├── plugin.yml
 │   │       ├── config.yml
 │   │       ├── messages.yml
 │   │       ├── modules.yml
-│   │       ├── plugin.yml
 │   │       └── modules/
 │   │           ├── homes.yml
 │   │           ├── tpa.yml
-│   │           └── warps.yml
+│   │           ├── warps.yml
+│   │           └── player-management.yml
 │   └── test/
 │       └── java/net/serveros/
 │           ├── config/
@@ -192,32 +207,26 @@ ServerOS/
 │           └── modules/
 │               ├── homes/
 │               │   ├── unit/
-│               │   │   ├── HomeLimitResolutionTest.java
-│               │   │   ├── HomeModelTest.java
-│               │   │   ├── HomePaginationTest.java
-│               │   │   ├── HomeStatusTest.java
-│               │   │   └── HomeValidationTest.java
 │               │   └── integration/
-│               │       ├── HomeSafetyValidationTest.java
-│               │       └── HomeServiceConcurrencyTest.java
 │               ├── tpa/
 │               │   ├── unit/
-│               │   │   ├── TpaCooldownTest.java
-│               │   │   ├── TpaExpirationTest.java
-│               │   │   ├── TpaRequestModelTest.java
-│               │   │   └── TpaStateTransitionTest.java
 │               │   └── integration/
-│               │       ├── TpaServiceConcurrencyTest.java
-│               │       ├── TpaTeleportSafetyTest.java
-│               │       └── TpaTogglePersistenceTest.java
-│               └── warps/
+│               ├── warps/
+│               │   ├── unit/
+│               │   └── integration/
+│               └── players/
 │                   ├── unit/
-│                   │   ├── WarpLimitResolutionTest.java
-│                   │   ├── WarpModelTest.java
-│                   │   ├── WarpPaginationTest.java
-│                   │   ├── WarpStatusTest.java
-│                   │   └── WarpValidationTest.java
+│                   │   ├── OfflinePlayerResolutionTest.java
+│                   │   ├── PlayerPaginationTest.java
+│                   │   ├── PlayerProfileModelTest.java
+│                   │   ├── PunishmentModelTest.java
+│                   │   ├── PunishmentValidationTest.java
+│                   │   ├── SpeedCalculationTest.java
+│                   │   ├── StaffAuthorityTest.java
+│                   │   └── WarningThresholdTest.java
 │                   └── integration/
-│                       ├── WarpServiceConcurrencyTest.java
-│                       ├── WarpStorageTest.java
-│                       └── WarpTeleportSafetyTest.java
+│                       ├── PlayerChatMuteTest.java
+│                       ├── PlayerFreezeTest.java
+│                       ├── PlayerLoginBanTest.java
+│                       ├── PunishmentServiceConcurrencyTest.java
+│                       └── PunishmentStorageTest.java

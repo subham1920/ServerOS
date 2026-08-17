@@ -53,6 +53,19 @@ public final class TextUtils {
     }
 
     /**
+     * Formats milliseconds into a human-readable string.
+     *
+     * @param millis Milliseconds
+     * @return Formatted string
+     */
+    public static String formatDuration(long millis) {
+        if (millis <= 0) {
+            return "0s";
+        }
+        return formatDurationSeconds(millis / 1000.0);
+    }
+
+    /**
      * Formats a {@link Duration} into a human-readable string.
      *
      * @param duration Java Duration

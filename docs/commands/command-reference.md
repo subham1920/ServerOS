@@ -55,3 +55,30 @@ Permission: `serveros.admin`
 | `/setwarp [name]` | `createwarp` | `serveros.warps.create` | Creates a new warp at current position or opens creation workflow. |
 | `/delwarp [name]` | `deletewarp`, `remwarp` | `serveros.warps.delete` | Deletes a warp or opens deletion workflow in GUI. |
 | `/warpinfo <name>` | `winfo` | `serveros.warps.info` | Displays detailed metadata and safety status for a warp. |
+
+---
+
+## 5. Player Management Commands (Phase 4)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/players` | `plist`, `playerlist` | `serveros.players.list` | Opens the paginated Player Browser GUI. |
+| `/player [name]` | `pinfo`, `playerinfo` | `serveros.players.use` | Opens player profile diagnostic GUI. |
+| `/punish [name]` | `p` | `serveros.players.punish` | Opens interactive punishment wizard. |
+| `/ban <player> [reason]` | — | `serveros.players.ban` | Permanently bans a player. |
+| `/tempban <player> <duration> [reason]` | `tban` | `serveros.players.tempban` | Temporarily bans a player. |
+| `/unban <player/uuid>` | `pardon` | `serveros.players.unban` | Pardons and unbans a player. |
+| `/mute <player> [reason]` | — | `serveros.players.mute` | Permanently mutes a player. |
+| `/tempmute <player> <duration> [reason]` | `tmute` | `serveros.players.tempmute` | Temporarily mutes a player. |
+| `/unmute <player>` | — | `serveros.players.unmute` | Unmutes a muted player. |
+| `/kick <player> [reason]` | — | `serveros.players.kick` | Kicks an online player. |
+| `/warn <player> [reason]` | — | `serveros.players.warn` | Issues an official warning. |
+| `/warnings [player]` | `warns` | `serveros.players.warn` | Views warning history for player. |
+| `/history [player]` | `phistory` | `serveros.players.history` | Opens punishment history GUI. |
+| `/freeze <player>` | `ss` | `serveros.players.freeze` | Freezes player in place. |
+| `/unfreeze <player>` | `unss` | `serveros.players.freeze` | Unfreezes a frozen player. |
+| `/heal [player]` | — | `serveros.players.heal` | Restores full health, food, and removes debuffs. |
+| `/feed [player]` | `eat` | `serveros.players.feed` | Restores hunger and saturation. |
+| `/fly [player]` | — | `serveros.players.fly` | Toggles flight capability. |
+| `/god [player]` | `godmode` | `serveros.players.god` | Toggles complete invulnerability. |
+| `/speed [walk\|fly] <1-10> [player]` | — | `serveros.players.speed` | Adjusts walking or flying speed (1..10). |

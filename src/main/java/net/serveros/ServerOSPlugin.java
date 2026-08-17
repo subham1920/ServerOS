@@ -74,6 +74,7 @@ public class ServerOSPlugin extends JavaPlugin implements ServerOSAPI {
         moduleManager.registerModule(new net.serveros.modules.homes.HomesModule(this));
         moduleManager.registerModule(new net.serveros.modules.tpa.TpaModule(this));
         moduleManager.registerModule(new net.serveros.modules.warps.WarpsModule(this));
+        moduleManager.registerModule(new net.serveros.modules.players.PlayerManagementModule(this));
 
         logger.info("Initializing ServerOS v" + getPluginMeta().getVersion() + " on " + (isPaper ? "Paper" : "Spigot") + "...");
     }

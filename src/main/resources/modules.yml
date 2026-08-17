@@ -13,7 +13,7 @@ modules:
   warps:
     enabled: true
   player-management:
-    enabled: false
+    enabled: true
   inventory:
     enabled: false
   staff:

@@ -83,6 +83,20 @@ public class CommandContext {
         return plugin.getPermissionService().hasPermission(sender, permission);
     }
 
+    public String getArgsAsString(int startIndex) {
+        if (startIndex >= args.length) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = startIndex; i < args.length; i++) {
+            if (sb.length() > 0) {
+                sb.append(" ");
+            }
+            sb.append(args[i]);
+        }
+        return sb.toString();
+    }
+
     public void reply(String messageKey, TagResolver... resolvers) {
         plugin.getMessageService().send(sender, messageKey, resolvers);
     }

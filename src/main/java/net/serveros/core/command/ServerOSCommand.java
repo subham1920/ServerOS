@@ -55,6 +55,10 @@ public abstract class ServerOSCommand extends Command {
         this.cooldownSeconds = cooldownSeconds;
     }
 
+    public ServerOSPlugin getPlugin() {
+        return plugin;
+    }
+
     @Override
     public boolean execute(CommandSender sender, String commandLabel, String[] args) {
         CommandContext context = new CommandContext(plugin, sender, commandLabel, args);
