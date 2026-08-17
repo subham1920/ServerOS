@@ -9,7 +9,7 @@ modules:
   homes:
     enabled: true
   tpa:
-    enabled: false
+    enabled: true
   warps:
     enabled: false
   player-management:

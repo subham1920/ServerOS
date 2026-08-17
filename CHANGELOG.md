@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0-SNAPSHOT] - 2026-08-17 (Phase 2)
+
+### Added
+- **TPA Module**:
+  - Thread-safe `TpaRequest` model with `AtomicReference<TpaState>` CAS state transitions.
+  - Centralized 1-second periodic expiration scheduler in `TpaService` with audio/text notifications.
+  - Persistent `/tptoggle` preference architecture using `StorageService` (`"preferences"` category) with in-memory caching and restart durability.
+  - Shared core `TeleportSafetyStatus` and `LocationService.checkSafety()` collision clearance validator.
+  - `TpaTeleportService` with 5s warmup, positional-only movement cancellation (rotation-invariant), damage listener, and destination validation.
+  - GUI-first workflows: `TpaPlayerSelectionGui`, `TpaIncomingRequestsGui`, `TpaOutgoingRequestsGui` with player heads and interactive actions.
+  - Commands: `/tpa [player]`, `/tpahere [player]`, `/tpaccept [player]`, `/tpdeny [player]`, `/tpcancel [player]`, `/tptoggle`.
+  - 14 new pure unit and integration tests (total 59 tests passing).
+  - Module documentation in `docs/modules/tpa.md`.
+
+---
+
 ## [0.2.0-SNAPSHOT] - 2026-08-17 (Phase 1)
 
 ### Added
@@ -18,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Paginated `HomesGui` (54 slots) with dynamic slot masking, live status item rendering, and deletion confirmation modal (`HomeConfirmDeleteGui`).
   - Interactive chat creation flow (`HomeCreationPrompt`) with timeout and cancellation protection.
   - Commands: `/home [name] [player]`, `/sethome [name] [player]`, `/delhome [name] [player]`, `/homes [player]`, `/homeinfo <name> [player]`.
-  - 21 new pure unit and integration tests (total 45 tests passing).
+  - 21 new pure unit and integration tests.
   - Module documentation in `docs/modules/homes.md`.
 
 ---

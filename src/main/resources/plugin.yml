@@ -37,6 +37,36 @@ commands:
     aliases: [hinfo]
     permission: serveros.homes.info
     usage: /homeinfo <name> [player]
+  tpa:
+    description: Request to teleport to another player.
+    aliases: [teleportask]
+    permission: serveros.tpa.send
+    usage: /tpa [player]
+  tpahere:
+    description: Request another player to teleport to your location.
+    aliases: [teleportaskhere]
+    permission: serveros.tpa.here
+    usage: /tpahere [player]
+  tpaccept:
+    description: Accept an incoming teleport request.
+    aliases: [tpyes]
+    permission: serveros.tpa.accept
+    usage: /tpaccept [player]
+  tpdeny:
+    description: Deny an incoming teleport request.
+    aliases: [tpno]
+    permission: serveros.tpa.deny
+    usage: /tpdeny [player]
+  tpcancel:
+    description: Cancel an outgoing teleport request or warmup.
+    aliases: [tpabort]
+    permission: serveros.tpa.cancel
+    usage: /tpcancel [player]
+  tptoggle:
+    description: Toggle acceptance of incoming teleport requests.
+    aliases: [tpatoggle]
+    permission: serveros.tpa.toggle
+    usage: /tptoggle
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -47,6 +77,7 @@ permissions:
       serveros.debug: true
       serveros.info: true
       serveros.homes.admin: true
+      serveros.tpa.admin: true
   serveros.reload:
     description: Allows reloading ServerOS configuration.
     default: op
@@ -109,3 +140,47 @@ permissions:
   serveros.homes.admin.delete:
     description: Allows deleting other players' homes.
     default: op
+  serveros.tpa.use:
+    description: Base permission to use the TPA system.
+    default: true
+    children:
+      serveros.tpa.send: true
+      serveros.tpa.here: true
+      serveros.tpa.accept: true
+      serveros.tpa.deny: true
+      serveros.tpa.cancel: true
+      serveros.tpa.toggle: true
+  serveros.tpa.send:
+    description: Allows sending TPA requests.
+    default: true
+  serveros.tpa.here:
+    description: Allows sending TPA-here requests.
+    default: true
+  serveros.tpa.accept:
+    description: Allows accepting incoming TPA requests.
+    default: true
+  serveros.tpa.deny:
+    description: Allows denying incoming TPA requests.
+    default: true
+  serveros.tpa.cancel:
+    description: Allows cancelling outgoing TPA requests.
+    default: true
+  serveros.tpa.toggle:
+    description: Allows toggling incoming TPA requests.
+    default: true
+  serveros.tpa.bypass-warmup:
+    description: Bypasses the TPA teleport warmup countdown.
+    default: false
+  serveros.tpa.bypass-cooldown:
+    description: Bypasses TPA command and teleport cooldowns.
+    default: false
+  serveros.tpa.bypass-toggle:
+    description: Allows sending TPA requests to players who disabled incoming requests.
+    default: op
+  serveros.tpa.admin:
+    description: Administrative permission for TPA management.
+    default: op
+    children:
+      serveros.tpa.bypass-warmup: true
+      serveros.tpa.bypass-cooldown: true
+      serveros.tpa.bypass-toggle: true

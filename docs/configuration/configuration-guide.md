@@ -23,10 +23,6 @@ serveros:
 Configures language strings using Adventure MiniMessage tags:
 ```yaml
 prefix: "<dark_gray>[<gradient:#00c6ff:#0072ff><bold>ServerOS</bold></gradient>]</dark_gray> "
-
-general:
-  no-permission: "<red>You do not have permission to execute this command.</red>"
-  command-cooldown: "<red>Please wait <yellow><seconds></yellow>s before using this command again.</red>"
 ```
 
 ### `modules.yml`
@@ -36,7 +32,7 @@ modules:
   homes:
     enabled: true
   tpa:
-    enabled: false
+    enabled: true
   warps:
     enabled: false
 ```
@@ -63,6 +59,38 @@ homes:
   gui:
     enabled: true
     rows: 6
+```
+
+### `modules/tpa.yml`
+Controls the TPA module:
+```yaml
+tpa:
+  request-expiration-seconds: 120
+  teleport-delay-seconds: 5
+  request-cooldown-seconds: 5.0
+  cooldown-seconds: 30.0
+  cancel-on-movement: true
+  movement-threshold: 0.1
+  cancel-on-damage: true
+  gui:
+    enabled: true
+  notifications:
+    sounds:
+      request-received:
+        enabled: true
+        sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      accepted:
+        enabled: true
+        sound: "BLOCK_NOTE_BLOCK_BELL"
+      denied:
+        enabled: true
+        sound: "ENTITY_VILLAGER_NO"
+      expired:
+        enabled: true
+        sound: "BLOCK_DISPENSER_FAIL"
+      cancelled:
+        enabled: true
+        sound: "UI_BUTTON_CLICK"
 ```
 
 ---

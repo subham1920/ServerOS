@@ -14,7 +14,7 @@
 
 ---
 
-## 2. Homes Permissions
+## 2. Homes Permissions (Phase 1)
 
 | Node | Default | Description |
 |---|---|---|
@@ -28,7 +28,21 @@
 | `serveros.homes.limit.<N>` | `false` | Grants up to N homes (e.g. `limit.1`, `limit.5`, `limit.10`, `limit.20`, `limit.50`, `limit.100`). |
 | `serveros.homes.unlimited` | `false` | Grants unlimited homes. |
 | `serveros.homes.admin` | `op` | Administrative permission for all home actions. |
-| `serveros.homes.admin.view` | `op` | Allows viewing other players' homes. |
-| `serveros.homes.admin.teleport` | `op` | Allows teleporting to other players' homes. |
-| `serveros.homes.admin.set` | `op` | Allows creating homes for other players. |
-| `serveros.homes.admin.delete` | `op` | Allows deleting other players' homes. |
+
+---
+
+## 3. TPA Permissions (Phase 2)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.tpa.use` | `true` | Base permission bundle for TPA actions. |
+| `serveros.tpa.send` | `true` | Allows sending `/tpa` requests. |
+| `serveros.tpa.here` | `true` | Allows sending `/tpahere` requests. |
+| `serveros.tpa.accept` | `true` | Allows accepting incoming requests (`/tpaccept`). |
+| `serveros.tpa.deny` | `true` | Allows denying incoming requests (`/tpdeny`). |
+| `serveros.tpa.cancel` | `true` | Allows cancelling outgoing requests (`/tpcancel`). |
+| `serveros.tpa.toggle` | `true` | Allows toggling incoming requests (`/tptoggle`). |
+| `serveros.tpa.bypass-warmup` | `false` | Bypasses the teleport warmup countdown. |
+| `serveros.tpa.bypass-cooldown` | `false` | Bypasses spam and teleport arrival cooldowns. |
+| `serveros.tpa.bypass-toggle` | `op` | Allows sending requests to players who disabled TPA. |
+| `serveros.tpa.admin` | `op` | Full administrative permission for TPA management. |

@@ -30,3 +30,16 @@ Permission: `serveros.admin`
 | `/delhome [name]` | `deletehome`, `remhome` | `serveros.homes.delete` | Deletes a personal home (or opens deletion menu). |
 | `/delhome <player> <name>`| — | `serveros.homes.admin.delete` | Admin deletes a home for another player. |
 | `/homeinfo <name> [player]`| `hinfo` | `serveros.homes.info` | Displays full metadata, coordinates, and safety status of a home. |
+
+---
+
+## 3. TPA Commands (Phase 2)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/tpa [player]` | `teleportask` | `serveros.tpa.send` | Requests to teleport to target player (or opens player selector GUI). |
+| `/tpahere [player]` | `teleportaskhere` | `serveros.tpa.here` | Requests target player to teleport to you (or opens player selector GUI). |
+| `/tpaccept [player]` | `tpyes` | `serveros.tpa.accept` | Accepts pending teleport request (or opens incoming requests GUI if multiple). |
+| `/tpdeny [player]` | `tpno` | `serveros.tpa.deny` | Denies pending teleport request (or opens incoming requests GUI if multiple). |
+| `/tpcancel [player]` | `tpabort` | `serveros.tpa.cancel` | Cancels outgoing request/warmup (or opens outgoing requests GUI if multiple). |
+| `/tptoggle` | `tpatoggle` | `serveros.tpa.toggle` | Toggles whether you accept incoming teleport requests. |

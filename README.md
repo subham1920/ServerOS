@@ -28,6 +28,12 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Positional-only movement detection & multi-block collision safety validation.
   - Ordered per-player async mutation pipelines.
   - Granular limits (`serveros.homes.limit.<N>`, `serveros.homes.unlimited`).
+- **Phase 2: TPA Module**:
+  - Concurrency-safe atomic CAS state machine (`TpaRequest`).
+  - GUI-first workflows (`TpaPlayerSelectionGui`, `TpaIncomingRequestsGui`, `TpaOutgoingRequestsGui`).
+  - 1-second centralized expiration scheduler with audio/text notifications.
+  - Persistent `/tptoggle` preferences with in-memory caching.
+  - Warmup countdown with rotation-invariant positional movement cancellation.
 
 ---
 

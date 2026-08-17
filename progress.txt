@@ -29,7 +29,17 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
     - 21 New Pure Unit & Integration Tests (Total 45/45 tests passing)
     - Complete documentation under docs/
 
-[ ] Phase 2: TPA Module
+[X] Phase 2: TPA Module
+    - Thread-safe in-memory TpaRequest model with AtomicReference<TpaState> CAS state machine
+    - TpaService with centralized 1s periodic expiration scheduler & index synchronization
+    - Persistent /tptoggle preferences via StorageService ("preferences" category) with in-memory caching
+    - Shared core TeleportSafetyStatus & LocationService collision clearance verification
+    - TpaTeleportService with 5s warmup, positional movement cancellation, damage listener, and arrival cooldown
+    - GUI-first workflows: TpaPlayerSelectionGui, TpaIncomingRequestsGui, TpaOutgoingRequestsGui
+    - Commands: /tpa, /tpahere, /tpaccept, /tpdeny, /tpcancel, /tptoggle
+    - 14 New Pure Unit & Integration Tests (Total 59/59 tests passing)
+    - Complete documentation under docs/
+
 [ ] Phase 3: Warps Module
 [ ] Phase 4: Player Management Module
 [ ] Phase 5: Inventory Viewer Module

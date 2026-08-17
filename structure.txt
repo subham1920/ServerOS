@@ -22,7 +22,8 @@ ServerOS/
 │   │   └── permission-reference.md
 │   ├── modules/
 │   │   ├── module-lifecycle.md
-│   │   └── homes.md
+│   │   ├── homes.md
+│   │   └── tpa.md
 │   ├── integrations/
 │   │   └── vault-and-luckperms.md
 │   └── development/
@@ -63,7 +64,8 @@ ServerOS/
 │   │   │   │   │   └── vault/
 │   │   │   │   │       └── VaultIntegration.java
 │   │   │   │   ├── location/
-│   │   │   │   │   └── LocationService.java
+│   │   │   │   │   ├── LocationService.java
+│   │   │   │   │   └── TeleportSafetyStatus.java
 │   │   │   │   ├── logging/
 │   │   │   │   │   └── ServerOSLogger.java
 │   │   │   │   ├── message/
@@ -92,34 +94,58 @@ ServerOS/
 │   │   │   │       ├── TextUtils.java
 │   │   │   │       └── ValidationUtils.java
 │   │   │   └── modules/
-│   │   │       └── homes/
-│   │   │           ├── HomesModule.java
+│   │   │       ├── homes/
+│   │   │       │   ├── HomesModule.java
+│   │   │       │   ├── command/
+│   │   │       │   │   ├── DelHomeCommand.java
+│   │   │       │   │   ├── HomeCommand.java
+│   │   │       │   │   ├── HomeInfoCommand.java
+│   │   │       │   │   ├── HomesCommand.java
+│   │   │       │   │   └── SetHomeCommand.java
+│   │   │       │   ├── gui/
+│   │   │       │   │   ├── HomeConfirmDeleteGui.java
+│   │   │       │   │   ├── HomeCreationPrompt.java
+│   │   │       │   │   └── HomesGui.java
+│   │   │       │   ├── listener/
+│   │   │       │   │   └── HomeTeleportListener.java
+│   │   │       │   ├── model/
+│   │   │       │   │   ├── Home.java
+│   │   │       │   │   ├── HomeResult.java
+│   │   │       │   │   └── HomeStatus.java
+│   │   │       │   └── service/
+│   │   │       │       ├── HomeService.java
+│   │   │       │       └── HomeTeleportService.java
+│   │   │       └── tpa/
+│   │   │           ├── TpaModule.java
 │   │   │           ├── command/
-│   │   │           │   ├── DelHomeCommand.java
-│   │   │           │   ├── HomeCommand.java
-│   │   │           │   ├── HomeInfoCommand.java
-│   │   │           │   ├── HomesCommand.java
-│   │   │           │   └── SetHomeCommand.java
+│   │   │           │   ├── TpAcceptCommand.java
+│   │   │           │   ├── TpCancelCommand.java
+│   │   │           │   ├── TpDenyCommand.java
+│   │   │           │   ├── TpToggleCommand.java
+│   │   │           │   ├── TpaCommand.java
+│   │   │           │   └── TpaHereCommand.java
 │   │   │           ├── gui/
-│   │   │           │   ├── HomeConfirmDeleteGui.java
-│   │   │           │   ├── HomeCreationPrompt.java
-│   │   │           │   └── HomesGui.java
+│   │   │           │   ├── TpaIncomingRequestsGui.java
+│   │   │           │   ├── TpaOutgoingRequestsGui.java
+│   │   │           │   └── TpaPlayerSelectionGui.java
 │   │   │           ├── listener/
-│   │   │           │   └── HomeTeleportListener.java
+│   │   │           │   └── TpaTeleportListener.java
 │   │   │           ├── model/
-│   │   │           │   ├── Home.java
-│   │   │           │   ├── HomeResult.java
-│   │   │           │   └── HomeStatus.java
+│   │   │           │   ├── TpaRequest.java
+│   │   │           │   ├── TpaResult.java
+│   │   │           │   ├── TpaState.java
+│   │   │           │   └── TpaType.java
 │   │   │           └── service/
-│   │   │               ├── HomeService.java
-│   │   │               └── HomeTeleportService.java
+│   │   │               ├── TpaService.java
+│   │   │               └── TpaTeleportService.java
 │   │   └── resources/
 │   │       ├── config.yml
 │   │       ├── messages.yml
 │   │       ├── modules.yml
 │   │       ├── plugin.yml
 │   │       └── modules/
-│   │           └── homes.yml
+│   │           ├── homes.yml
+│   │           └── tpa.yml
 │   └── test/
 │       └── java/net/serveros/
 │           ├── config/
@@ -139,13 +165,23 @@ ServerOS/
 │           │   ├── TextUtilsTest.java
 │           │   └── ValidationUtilsTest.java
 │           └── modules/
-│               └── homes/
+│               ├── homes/
+│               │   ├── unit/
+│               │   │   ├── HomeLimitResolutionTest.java
+│               │   │   ├── HomeModelTest.java
+│               │   │   ├── HomePaginationTest.java
+│               │   │   ├── HomeStatusTest.java
+│               │   │   └── HomeValidationTest.java
+│               │   └── integration/
+│               │       ├── HomeSafetyValidationTest.java
+│               │       └── HomeServiceConcurrencyTest.java
+│               └── tpa/
 │                   ├── unit/
-│                   │   ├── HomeLimitResolutionTest.java
-│                   │   ├── HomeModelTest.java
-│                   │   ├── HomePaginationTest.java
-│                   │   ├── HomeStatusTest.java
-│                   │   └── HomeValidationTest.java
+│                   │   ├── TpaCooldownTest.java
+│                   │   ├── TpaExpirationTest.java
+│                   │   ├── TpaRequestModelTest.java
+│                   │   └── TpaStateTransitionTest.java
 │                   └── integration/
-│                       ├── HomeSafetyValidationTest.java
-│                       └── HomeServiceConcurrencyTest.java
+│                       ├── TpaServiceConcurrencyTest.java
+│                       ├── TpaTeleportSafetyTest.java
+│                       └── TpaTogglePersistenceTest.java

@@ -1,0 +1,48 @@
+# ==============================================================================
+# ServerOS - TPA Module Configuration
+# ==============================================================================
+
+tpa:
+  # Duration in seconds before a pending teleport request automatically expires
+  request-expiration-seconds: 120
+
+  # Delay in seconds before teleporting after request acceptance
+  teleport-delay-seconds: 5
+
+  # Spam prevention delay in seconds between sending requests
+  request-cooldown-seconds: 5.0
+
+  # Teleport arrival cooldown in seconds applied to the player who teleported
+  cooldown-seconds: 30.0
+
+  # Whether positional movement cancels the teleport countdown
+  cancel-on-movement: true
+
+  # Positional displacement threshold in blocks (ignoring yaw/pitch head rotation)
+  movement-threshold: 0.1
+
+  # Whether taking damage cancels the teleport countdown
+  cancel-on-damage: true
+
+  # GUI Configuration
+  gui:
+    enabled: true
+
+  # Notification and Audio Settings
+  notifications:
+    sounds:
+      request-received:
+        enabled: true
+        sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      accepted:
+        enabled: true
+        sound: "BLOCK_NOTE_BLOCK_BELL"
+      denied:
+        enabled: true
+        sound: "ENTITY_VILLAGER_NO"
+      expired:
+        enabled: true
+        sound: "BLOCK_DISPENSER_FAIL"
+      cancelled:
+        enabled: true
+        sound: "UI_BUTTON_CLICK"

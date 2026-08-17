@@ -2,28 +2,30 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-PHASE 1: HOMES MODULE COMPLETED
+PHASE 2: TPA MODULE COMPLETED
 
-1. Domain Architecture & Storage
-   - Model: `net.serveros.modules.homes.model.Home` (Immutable record).
-   - Storage Backend: Category "homes" per player UUID (`data/homes/<uuid>.yml` or JSON) using `StorageService` abstraction.
-   - Authoritative World Resolution: `worldUuid` is authoritative, `worldName` is display metadata. Unloaded worlds trigger `HomeStatus.WORLD_UNAVAILABLE` without losing data.
-   - Concurrency Strategy: `HomeService` establishes a dedicated non-blocking `CompletableFuture` mutation pipeline per player UUID (`ConcurrentHashMap<UUID, CompletableFuture<Void>>`), guaranteeing chronological write ordering.
+1. Domain Architecture & Request State Machine
+   - Model: `net.serveros.modules.tpa.model.TpaRequest` (In-memory domain model).
+   - State Transitions: `AtomicReference<TpaState>` with CAS transitions (`PENDING` -> `ACCEPTED`, `DENIED`, `CANCELLED`, `EXPIRED`), guaranteeing atomic single-winner resolution across concurrent accept/deny/cancel/expire attempts.
+   - Storage Model: In-memory only. Requests are temporary and never persist garbage records to disk databases.
+   - Persistent Preferences: Player `/tptoggle` preference is persisted asynchronously via `StorageService` under category `"preferences"` (`data/preferences/<uuid>.yml`), cached in-memory, and loaded lazily on demand.
 
-2. User Experience & GUI
-   - Paginated Inventory GUI (`HomesGui`): Abstracted slot masking supporting 5..unlimited homes, status items (Safe / Unsafe / World Unavailable), left-click teleport, right-click delete.
-   - Confirmation Modal (`HomeConfirmDeleteGui`): Prevents accidental GUI deletions.
-   - Chat Creation Prompt (`HomeCreationPrompt`): Interactive name input with timeout and "cancel" safety.
+2. GUI-First User Experience & Context Separation
+   - Online Player Picker (`TpaPlayerSelectionGui`): Paginated GUI with player heads (`SkullMeta`) for `/tpa` and `/tpahere` without arguments.
+   - Incoming Requests Viewer (`TpaIncomingRequestsGui`): Displays incoming pending requests with dynamic expiration timer, Left-Click [✔ Accept], and Right-Click [✖ Deny] actions.
+   - Outgoing Requests Viewer (`TpaOutgoingRequestsGui`): Displays outgoing requests sent by the viewer with click-to-cancel controls.
 
-3. Teleportation Warmup & Safety Verification
-   - Warmup Countdown (`HomeTeleportService`): Configurable warmup (default 5s) with live countdown notices.
-   - Positional Movement Detection (`HomeTeleportListener`): Evaluates distance-squared displacement, ignoring yaw/pitch head rotation.
-   - Collision Space Verification: Validates feet, head, and ground solidity and detects hazards (lava, fire, void, solid block suffocation).
+3. Teleportation Warmup, Safety & Cooldowns
+   - Warmup Scheduler (`TpaTeleportService`): Configurable 5s countdown with live notifications. Bypassed by `serveros.tpa.bypass-warmup`.
+   - Positional Movement Cancellation (`TpaTeleportListener`): Positional displacement tracking ($\Delta x^2 + \Delta y^2 + \Delta z^2 > \text{threshold}^2$), completely ignoring yaw/pitch head rotations.
+   - Damage / Death / Disconnect Cancellation: Immediately cleans up active warmup tasks on damage, death, or quit.
+   - Reusable Collision Clearance Validator: Reuses `LocationService` (`TeleportSafetyStatus`) in core, checking feet/head clearance, ground solidity, world min/max height bounds, lava, and fire.
+   - Cooldown Application: Applies configurable cooldown (30s) to the player who actually teleports upon successful arrival.
 
 4. Commands & Permissions
-   - Commands: `/home`, `/sethome`, `/delhome`, `/homes`, `/homeinfo`.
-   - Granular Permissions: `serveros.homes.use`, `serveros.homes.teleport`, `serveros.homes.sethome`, `serveros.homes.delete`, `serveros.homes.list`, `serveros.homes.info`, `serveros.homes.teleport.bypass-warmup`, `serveros.homes.limit.<N>`, `serveros.homes.unlimited`, and `serveros.homes.admin.*`.
+   - Commands: `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, `/tpcancel`, `/tptoggle`.
+   - Granular Permissions: `serveros.tpa.use`, `serveros.tpa.send`, `serveros.tpa.here`, `serveros.tpa.accept`, `serveros.tpa.deny`, `serveros.tpa.cancel`, `serveros.tpa.toggle`, `serveros.tpa.bypass-warmup`, `serveros.tpa.bypass-cooldown`, `serveros.tpa.bypass-toggle`, and `serveros.tpa.admin`.
 
 5. Automated Verification
-   - 45/45 automated unit and integration tests passing.
+   - 59/59 automated unit and integration tests passing.
    - Clean compilation on Java 25 (OpenJDK 25.0.4+7 LTS) targeting Paper 26.2 and Spigot 26.2.

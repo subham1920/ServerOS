@@ -77,36 +77,68 @@ public class LocationService {
     }
 
     /**
+     * Inspects a destination location and returns a detailed TeleportSafetyStatus assessment.
+     *
+     * @param loc Location to inspect
+     * @return Detailed safety classification
+     */
+    public TeleportSafetyStatus checkSafety(Location loc) {
+        if (loc == null || loc.getWorld() == null) {
+            return TeleportSafetyStatus.WORLD_UNAVAILABLE;
+        }
+
+        World world = loc.getWorld();
+        double y = loc.getY();
+
+        if (y < world.getMinHeight() || y > world.getMaxHeight() - 1) {
+            return TeleportSafetyStatus.UNSAFE_VOID;
+        }
+
+        int blockX = loc.getBlockX();
+        int blockY = loc.getBlockY();
+        int blockZ = loc.getBlockZ();
+
+        Block feet = world.getBlockAt(blockX, blockY, blockZ);
+        Block head = world.getBlockAt(blockX, blockY + 1, blockZ);
+        Block ground = world.getBlockAt(blockX, blockY - 1, blockZ);
+
+        // Check for lava
+        if (feet.getType() == Material.LAVA || head.getType() == Material.LAVA) {
+            return TeleportSafetyStatus.UNSAFE_LAVA;
+        }
+
+        // Check for fire
+        if (feet.getType() == Material.FIRE || feet.getType() == Material.SOUL_FIRE ||
+                head.getType() == Material.FIRE || head.getType() == Material.SOUL_FIRE) {
+            return TeleportSafetyStatus.UNSAFE_FIRE;
+        }
+
+        // Check for suffocation inside solid blocks
+        if (feet.isSolid() || head.isSolid()) {
+            return TeleportSafetyStatus.UNSAFE_SUFFOCATION;
+        }
+
+        // Check for hazardous collision blocks
+        if (isHazardous(feet.getType()) || isHazardous(head.getType())) {
+            return TeleportSafetyStatus.UNSAFE_LOCATION;
+        }
+
+        // Ground must be solid and non-hazardous
+        if (!ground.isSolid() || isHazardous(ground.getType())) {
+            return TeleportSafetyStatus.UNSAFE_LOCATION;
+        }
+
+        return TeleportSafetyStatus.SAFE;
+    }
+
+    /**
      * Checks if a location is safe for player teleportation.
      *
      * @param loc Location to inspect
      * @return true if location is safe from suffocation/lava/void
      */
     public boolean isSafeLocation(Location loc) {
-        if (loc == null || loc.getWorld() == null) {
-            return false;
-        }
-
-        World world = loc.getWorld();
-        int blockX = loc.getBlockX();
-        int blockY = loc.getBlockY();
-        int blockZ = loc.getBlockZ();
-
-        if (blockY < world.getMinHeight() || blockY > world.getMaxHeight() - 2) {
-            return false;
-        }
-
-        Block feet = world.getBlockAt(blockX, blockY, blockZ);
-        Block head = world.getBlockAt(blockX, blockY + 1, blockZ);
-        Block ground = world.getBlockAt(blockX, blockY - 1, blockZ);
-
-        // Feet and head should not be solid or hazardous
-        if (feet.isSolid() || isHazardous(feet.getType()) || head.isSolid() || isHazardous(head.getType())) {
-            return false;
-        }
-
-        // Ground must be solid and not hazardous
-        return ground.isSolid() && !isHazardous(ground.getType());
+        return checkSafety(loc).isSafe();
     }
 
     private boolean isHazardousOrSolid(Material material) {
