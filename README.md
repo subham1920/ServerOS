@@ -97,6 +97,16 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Proximity/local chat channels with squared-distance filtering and staff moderation spy (`[SPY]`).
   - Player ignore system (`/ignore`, `/unignore`, `/ignorelist`) with staff chat and broadcast immunity.
   - 36-slot administrative configuration GUI (`ChatSettingsGui`) and `/chat`, `/channel`, `/global`, `/local` commands.
+- **Phase 11: Spawn Module**:
+  - Enterprise-grade, GUI-first spawn management platform with discrete key storage (`global`, `first-join`, `world_<uuid>`, `group_<rankId>`).
+  - Deterministic multi-tier routing resolution matrix (`Rank Group` $\to$ `World Spawn` $\to$ `Global Spawn` $\to$ `Vanilla Fallback`).
+  - Strict Paper 26.2 `AsyncPlayerSpawnLocationEvent` first-join and forced-spawn positioning (zero teleports in `PlayerJoinEvent`).
+  - Native `PlayerRespawnEvent` bed/anchor preservation with `PlayerPostRespawnEvent` lifecycle handling.
+  - Interactive destination hazard classification (`WORLD_UNAVAILABLE`, `UNSAFE_LAVA`, `UNSAFE_FIRE`, `UNSAFE_SUFFOCATION`, `UNSAFE_VOID`).
+  - 5-second warmup scheduler with rotation-invariant movement cancellation and damage cancellation.
+  - Radius-based spawn protection against block breaking, block placing, PvP combat, and interaction.
+  - Automatic void rescue engine with 3-second debounce cooldown.
+  - 36-slot administrative management GUI (`SpawnSettingsGui`), 27-slot player info GUI (`SpawnInfoGui`), and `/spawn`, `/setspawn`, `/delspawn`, `/firstspawn` commands.
 
 ---
 

@@ -157,3 +157,20 @@ Permission: `serveros.admin`
 | `/ignore <player>` | | `serveros.chat.ignore` | Ignores public chat messages from a specific player. |
 | `/unignore <player>` | | `serveros.chat.ignore` | Unignores a previously ignored player. |
 | `/ignorelist` | | `serveros.chat.ignore` | Displays your active list of ignored players. |
+
+---
+
+## 11. Spawn Commands (Phase 11)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/spawn` | — | `serveros.spawn.use` | Teleports to the resolved spawn location. |
+| `/spawn info` | — | `serveros.spawn.info` | Opens the 27-slot Spawn Info GUI. |
+| `/spawn gui` | `admin` | `serveros.spawn.gui` | Opens the 36-slot Spawn Administration GUI. |
+| `/spawn reload` | — | `serveros.spawn.reload` | Hot-reloads spawn configuration and cache. |
+| `/spawn set [type] [rank]` | — | `serveros.spawn.set` | Sets a spawn point (global, firstjoin, world, group). |
+| `/spawn reset [type] [rank]` | `del`, `delete` | `serveros.spawn.reset` | Deletes a spawn point. |
+| `/setspawn [type] [rank]` | — | `serveros.spawn.set` | Direct command to set a spawn point. |
+| `/delspawn [type] [rank]` | `resetspawn` | `serveros.spawn.reset` | Direct command to delete a spawn point. |
+| `/firstspawn` | — | `serveros.spawn.use` | Teleports directly to the first-join spawn. |
+| `/setfirstspawn` | — | `serveros.spawn.set` | Sets first-join spawn at current location. |

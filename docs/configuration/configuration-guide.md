@@ -389,11 +389,47 @@ chat:
     enabled: true
 ```
 
+### `modules/spawn.yml`
+Controls the Spawn Management module:
+```yaml
+spawn:
+  enabled: true
+  world-selection:
+    mode: "GLOBAL_FIRST" # GLOBAL_FIRST, WORLD_FIRST
+    fallback-to-vanilla: true
+  teleport:
+    delay-seconds: 5
+    cancel-on-movement: true
+    movement-threshold: 0.1
+    cancel-on-damage: true
+    cooldown-seconds: 0.0
+  first-join:
+    enabled: true
+    send-welcome-message: true
+  join:
+    force-spawn-on-join: false
+  respawn:
+    force-server-spawn: false
+    override-bed-spawn: false
+    override-anchor-spawn: false
+  protection:
+    enabled: false
+    radius: 16
+    prevent-block-break: true
+    prevent-block-place: true
+    prevent-pvp: true
+    prevent-interact: false
+  void-protection:
+    enabled: false
+    y-threshold: -64.0
+    play-sound: true
+    worlds: []
+  admin:
+    min-authority: 0
+```
+
 ---
 
 ## 3. Hot Reloading
 
-Run `/serveros reload` or `/chat reload` to hot-reload all configuration files and refresh active modules.
-
-
-
+Run `/serveros reload` or `/spawn reload` to hot-reload configuration files and refresh active module states.

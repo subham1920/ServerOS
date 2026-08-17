@@ -27,7 +27,7 @@ modules:
   chat:
     enabled: true
   spawn:
-    enabled: false
+    enabled: true
   player-gui:
     enabled: false
   utilities:

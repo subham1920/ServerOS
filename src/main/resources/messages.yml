@@ -356,3 +356,40 @@ chat:
     header: "<gold>=== Ignored Players (<count>) ===</gold><newline><gray><players></gray>"
   clear:
     broadcast: "<green>Chat was cleared by <yellow><player></yellow>.</green>"
+
+# ==============================================================================
+# SPAWN MESSAGES
+# ==============================================================================
+spawn:
+  set:
+    global-success: "<green>Global server spawn has been set to your current position!</green>"
+    first-join-success: "<green>First-join spawn has been set to your current position!</green>"
+    world-success: "<green>Spawn point for world <yellow><world></yellow> has been set to your current position!</green>"
+    group-success: "<green>Group spawn for rank <yellow><group></yellow> has been set successfully!</green>"
+    failed: "<red>Failed to set spawn point. Check world coordinates or logs.</red>"
+  reset:
+    global-success: "<green>Global server spawn was reset.</green>"
+    first-join-success: "<green>First-join spawn was reset.</green>"
+    world-success: "<green>Spawn for world <yellow><world></yellow> was reset.</green>"
+    group-success: "<green>Group spawn for rank <yellow><group></yellow> was reset.</green>"
+    generic-success: "<green>Spawn point successfully reset.</green>"
+    not-found: "<red>Specified spawn point was not found or is already reset.</red>"
+  first-join:
+    welcome: "<gold><bold>Welcome to the server, <yellow><player></yellow>!</bold></gold>"
+  teleport:
+    warmup-started: "<gray>Teleporting to <yellow><spawn></yellow> in <gold><seconds>s</gold>. Do not move!</gray>"
+    countdown: "<gray>Teleporting to <yellow><spawn></yellow> in <gold><seconds>s</gold>...</gray>"
+    success: "<green>Teleported to <yellow><spawn></yellow> in <white><world></white>!</green>"
+    failed: "<red>Teleportation to <yellow><spawn></yellow> failed.</red>"
+    cancelled-movement: "<red>Teleportation cancelled because you moved!</red>"
+    cancelled-damage: "<red>Teleportation cancelled because you took damage!</red>"
+    world-unavailable: "<red>The destination world (<yellow><world></yellow>) is currently unavailable.</red>"
+  protection:
+    blocked-break: "<red>You cannot break blocks near the spawn area.</red>"
+    blocked-place: "<red>You cannot place blocks near the spawn area.</red>"
+    blocked-pvp: "<red>PvP combat is disabled in the spawn area.</red>"
+    blocked-interact: "<red>You cannot interact with blocks in the spawn area.</red>"
+  void-protection:
+    rescued: "<aqua>Rescued from the void and teleported safely back to spawn!</aqua>"
+  reload:
+    success: "<green>Spawn configuration and cache reloaded successfully.</green>"

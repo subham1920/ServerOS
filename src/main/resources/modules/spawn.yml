@@ -1,0 +1,79 @@
+# ==============================================================================
+# ServerOS - Spawn Configuration
+# ==============================================================================
+
+spawn:
+  enabled: true
+
+  # World routing strategy:
+  # GLOBAL_FIRST: Prioritizes global server spawn, falling back to world spawn.
+  # WORLD_FIRST:  Prioritizes current world spawn, falling back to global spawn.
+  world-selection:
+    mode: "GLOBAL_FIRST"
+    fallback-to-vanilla: true
+
+  # Teleportation warmup and cancellation rules
+  teleport:
+    delay-seconds: 5
+    cancel-on-movement: true
+    movement-threshold: 0.1
+    cancel-on-damage: true
+    cooldown-seconds: 0.0
+
+  # First-time player connection routing
+  first-join:
+    enabled: true
+    send-welcome-message: true
+
+  # Force all returning players to global spawn on join
+  join:
+    force-spawn-on-join: false
+
+  # Respawn handling
+  respawn:
+    force-server-spawn: false
+    override-bed-spawn: false
+    override-anchor-spawn: false
+
+  # Lightweight spawn radius protection (disabled by default)
+  protection:
+    enabled: false
+    radius: 16
+    prevent-block-break: true
+    prevent-block-place: true
+    prevent-pvp: true
+    prevent-interaction: false
+
+  # Void-fall rescue (disabled by default, explicitly enabled by admin)
+  void-protection:
+    enabled: false
+    y-threshold: -64.0
+    play-sound: true
+    worlds: [] # Empty = all worlds when enabled
+
+  admin:
+    min-authority: 0
+
+  gui:
+    enabled: true
+
+  notifications:
+    sounds:
+      teleport-started:
+        enabled: true
+        sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      teleport-success:
+        enabled: true
+        sound: "ENTITY_PLAYER_TELEPORT"
+      teleport-cancelled:
+        enabled: true
+        sound: "UI_BUTTON_CLICK"
+      unsafe-destination:
+        enabled: true
+        sound: "ENTITY_VILLAGER_NO"
+      void-rescue:
+        enabled: true
+        sound: "ENTITY_ENDERMAN_TELEPORT"
+      respawn:
+        enabled: false
+        sound: "ENTITY_PLAYER_LEVELUP"

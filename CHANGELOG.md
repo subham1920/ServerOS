@@ -5,6 +5,25 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0-SNAPSHOT] - 2026-08-17 (Phase 11)
+
+### Added
+- **Spawn Module**:
+  - Enterprise-grade, GUI-first spawn management platform with discrete key storage (`global`, `first-join`, `world_<uuid>`, `group_<rankId>`).
+  - Deterministic multi-tier routing resolution matrix (`Rank Group` $\to$ `World Spawn` $\to$ `Global Spawn` $\to$ `Vanilla Fallback`).
+  - Strict Paper 26.2 `AsyncPlayerSpawnLocationEvent` first-join and forced-spawn positioning (zero teleports in `PlayerJoinEvent`).
+  - Native `PlayerRespawnEvent` bed/anchor preservation with `PlayerPostRespawnEvent` lifecycle handling.
+  - Interactive destination hazard classification (`WORLD_UNAVAILABLE`, `UNSAFE_LAVA`, `UNSAFE_FIRE`, `UNSAFE_SUFFOCATION`, `UNSAFE_VOID`).
+  - 5-second warmup scheduler with rotation-invariant movement cancellation and damage cancellation.
+  - Radius-based spawn protection against block breaking, block placing, PvP combat, and interaction.
+  - Automatic void rescue engine with 3-second debounce cooldown.
+  - 36-slot administrative management GUI (`SpawnSettingsGui`), 27-slot player info GUI (`SpawnInfoGui`), and confirmation modal (`SpawnConfirmResetGui`).
+  - Commands: `/spawn`, `/setspawn`, `/delspawn`, `/firstspawn`, `/setfirstspawn`.
+  - 18 new automated unit and integration tests (total 310 tests passing).
+  - Module documentation in `docs/modules/spawn.md`.
+
+---
+
 ## [0.11.0-SNAPSHOT] - 2026-08-17 (Phase 10)
 
 ### Added

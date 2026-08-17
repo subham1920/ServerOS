@@ -2,50 +2,41 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-PHASE 7: RANKS & PERMISSIONS MODULE COMPLETED
+MILESTONE: PHASE 11 (SPAWN MODULE) COMPLETED
 
 1. Subsystem Decomposition & Domain Models
-   - `net.serveros.modules.ranks.model`:
-     - `EffectiveRank`: Provider-agnostic domain record (`providerName`, `primaryGroupId`, `displayName`, `weight`, `prefix`, `suffix`, `metadata`, `isTemporary`, `expirationTimestamp`).
-     - `Rank`: Immutable domain record for Internal mode ranks (`id`, `displayName`, `prefix`, `suffix`, `weight`, `color`, `parents`, `permissions`, `isDefault`, `createdTimestamp`, `lastModifiedTimestamp`).
-     - `RankAssignment`: Domain record for player rank assignments with permanent/temporary timestamp tracking.
-     - `EffectivePermission` & `PermissionOrigin`: Detailed inspection model tracking node origin (`DIRECT_USER`, `PRIMARY_RANK`, `INHERITED_RANK`, `WILDCARD`, `DEFAULT_RANK`, `BUKKIT_DEFAULT`, `LUCKPERMS`).
-     - `RankAuditRecord`: Structured security audit record.
-   - `net.serveros.modules.ranks.provider`:
-     - `RankProvider`: Unified contract interface for rank/permission backend operations.
-     - `InternalRankProvider`: Standalone engine backed by `StorageService` (`data/ranks/`, `data/rank-assignments/`, `data/user-permissions/`), in-memory caches, and DAG validator.
-     - `LuckPermsRankProvider`: Official LuckPerms 5.5 API integration querying `CachedPermissionData`, `CachedMetaData`, and manipulating `InheritanceNode`/`PermissionNode` without reflection.
-   - `net.serveros.modules.ranks.service`:
-     - `RankService`: Master gateway coordinating active provider and caching resolved effective ranks.
-     - `InternalPermissionEngine`: Deterministic 9-step evaluation engine with hierarchical wildcard matching.
-     - `RankInheritanceEngine`: Depth-first search (DFS) DAG cycle detection preventing circular/self-inheritance.
-     - `RankExpirationService`: Min-heap scheduled one-shot timer + lazy expiration for temporary rank assignments.
-     - `RankAuthorizationService`: Centralized authority validator enforcing `actorAuthority > targetAuthority` and `actorAuthority > rankWeight`.
-     - `RankAuditService`: Persistent security audit logger.
-     - `UserPermissionService`: Storage-backed player-specific direct permission overrides.
-   - `net.serveros.modules.ranks.listener`:
-     - `RankPlayerListener`: Warm-up and cache eviction on join/quit.
-     - `LuckPermsEventListener`: Dynamic cache invalidation via LuckPerms `EventBus`.
+   - `net.serveros.modules.spawn.model`:
+     - `SpawnType`: GLOBAL, FIRST_JOIN, WORLD, GROUP.
+     - `SpawnRoutingMode`: GLOBAL_FIRST, WORLD_FIRST.
+     - `SpawnResult`: Comprehensive outcome status enum.
+     - `SpawnStatus`: Hazard and availability classification enum.
+     - `SpawnPoint`: Immutable domain record with YAML serialization and authoritative world UUID binding.
+   - `net.serveros.modules.spawn.service`:
+     - `SpawnService`: Central spawn manager supporting discrete logical key persistence (`global`, `first-join`, `world_<uuid>`, `group_<rankId>`), in-memory caching, ordered async mutations, and deterministic multi-tier resolution.
+     - `SpawnTeleportService`: 5-second warmup scheduler, rotation-invariant movement cancellation, damage cancellation, and async `player.teleportAsync()` future handling.
+     - `SpawnProtectionService`: Radius-based protection against block break/place/PvP/interact and automatic void rescue with 3-second debounce.
+     - `SpawnAuthorizationService`: Centralized permission and authority evaluation without magic numbers.
+   - `net.serveros.modules.spawn.listener`:
+     - `SpawnSpawnLocationListener`: Paper 26.2 `AsyncPlayerSpawnLocationEvent` first-join and forced join routing; `PlayerJoinEvent` for welcome notices.
+     - `SpawnRespawnListener`: `PlayerRespawnEvent` bed/anchor preservation and spawn routing; `PlayerPostRespawnEvent` for post-respawn effects.
+     - `SpawnTeleportListener`: Player movement, damage, and quit listener for warmup tracking.
+     - `SpawnVoidListener`: Falling below Y threshold void rescue listener.
+     - `SpawnProtectionListener`: Radius protection listener.
+   - `net.serveros.modules.spawn.gui`:
+     - `SpawnSettingsGui`: 36-slot administrative management GUI.
+     - `SpawnInfoGui`: 27-slot player info GUI.
+     - `SpawnConfirmResetGui`: 27-slot modal delete confirmation GUI.
+   - `net.serveros.modules.spawn.command`:
+     - `/spawn`, `/setspawn`, `/delspawn`, `/firstspawn`, `/setfirstspawn`.
 
-2. GUI-First Workflows
-   - Ranks Overview (`RanksGui`): 54-slot paginated rank and group browser.
-   - Rank Editor (`RankEditorGui`): 36-slot attribute, permission, and inheritance editor.
-   - Permission Node Manager (`RankPermissionsGui`): 54-slot paginated node manager with allow/deny toggles.
-   - DAG Inheritance Manager (`RankInheritanceGui`): 36-slot parent rank toggler with real-time cycle detection.
-   - Player Rank Assigner (`PlayerRankGui`): 36-slot player rank assigner with presets (30m, 1h, 1d, 7d, 30d, permanent).
-   - Permission Inspector (`PermissionInspectorGui`): 54-slot effective permission tree browser with resolution origin badges.
-   - Delete Confirmation Modal (`ConfirmRankDeleteGui`): 27-slot modal delete confirmation with member migration selector.
+2. Key Architectural Decisions & Safeguards
+   - Paper 26.2 Initial Spawn Contract: Exclusively uses `AsyncPlayerSpawnLocationEvent#setSpawnLocation(Location)`. Zero teleports in `PlayerJoinEvent`.
+   - Paper 26.2 Respawn Contract: Sets destination via `PlayerRespawnEvent#setRespawnLocation(Location)` before player state reset; handles effects in `PlayerPostRespawnEvent`.
+   - Discrete Key Storage: Each spawn type is stored as an independent file under `data/spawns/`, eliminating aggregate rewrites.
+   - Deterministic Fallback Matrix: Resolves `Rank Group` -> `World Spawn` -> `Global Spawn` -> `Vanilla Fallback`.
+   - Unloaded World Safety: Spawn records are preserved during world unloads, marked `WORLD_UNAVAILABLE`, and automatically restored when the dimension reloads.
 
-3. Authoritative Provider Separation & Exploit Safety
-   - Strict Provider Boundaries: In LuckPerms mode, LuckPerms is 100% authoritative and ServerOS acts strictly as an integration/management layer without duplicating storage. In Internal mode, ServerOS is 100% authoritative.
-   - Zero Cross-Contamination: Switching providers never merges internal rank permissions onto LuckPerms data.
-   - Hierarchy Security: Lower-authority staff cannot create, edit, delete, or assign ranks equal to or above their own rank weight.
-
-4. Integration & Service Reuse
-   - Reuses and extends Core `PermissionService` transparently.
-   - Integrates with Phase 4's `StaffAuthorityService` and `PlayerProfileGui`.
-   - Establishes foundation APIs for Phase 8 (Tablist), Phase 9 (Scoreboard), and Phase 10 (Chat).
-
-5. Automated Verification
-   - 185/185 automated unit and integration tests passing.
+3. Automated Verification
+   - 310 / 310 automated unit and integration tests passing (45 spawn test cases).
    - Clean compilation on Java 25 targeting Paper 26.2 and Spigot 26.2.
+   - Full regression test pass across all 12 modules (Core, Homes, TPA, Warps, Players, Inventory, Staff, Ranks, Tablist, Scoreboard, Chat, Spawn).

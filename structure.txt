@@ -11,6 +11,8 @@ ServerOS/
 ├── structure.txt
 ├── progress.txt
 ├── report.txt
+├── GEMINI_HANDOFF.md
+├── GEMINI_CONTEXT_SHORT.md
 ├── docs/
 │   ├── architecture/
 │   │   └── core-architecture.md
@@ -25,7 +27,13 @@ ServerOS/
 │   │   ├── homes.md
 │   │   ├── tpa.md
 │   │   ├── warps.md
-│   │   └── player-management.md
+│   │   ├── player-management.md
+│   │   ├── inventory.md
+│   │   ├── staff.md
+│   │   ├── ranks.md
+│   │   ├── tablist.md
+│   │   ├── scoreboard.md
+│   │   └── chat.md
 │   ├── integrations/
 │   │   └── vault-and-luckperms.md
 │   └── development/
@@ -37,15 +45,15 @@ ServerOS/
 │   │   │   ├── api/
 │   │   │   │   ├── ServerOSAPI.java
 │   │   │   │   └── module/
-│   │   │   │       ├── ServerOSModule.java
-│   │   │   │       ├── ModuleState.java
+│   │   │   │       ├── AbstractModule.java
 │   │   │   │       ├── ModuleMetadata.java
-│   │   │   │       └── AbstractModule.java
+│   │   │   │       ├── ModuleState.java
+│   │   │   │       └── ServerOSModule.java
 │   │   │   ├── core/
 │   │   │   │   ├── command/
 │   │   │   │   │   ├── CommandContext.java
-│   │   │   │   │   ├── ServerOSCommand.java
 │   │   │   │   │   ├── CommandService.java
+│   │   │   │   │   ├── ServerOSCommand.java
 │   │   │   │   │   └── ServerOSMasterCommand.java
 │   │   │   │   ├── config/
 │   │   │   │   │   ├── ConfigFile.java
@@ -59,12 +67,9 @@ ServerOS/
 │   │   │   │   │   ├── GuiListener.java
 │   │   │   │   │   └── GuiService.java
 │   │   │   │   ├── integration/
-│   │   │   │   │   ├── Integration.java
 │   │   │   │   │   ├── IntegrationService.java
-│   │   │   │   │   ├── luckperms/
-│   │   │   │   │   │   └── LuckPermsIntegration.java
-│   │   │   │   │   └── vault/
-│   │   │   │   │       └── VaultIntegration.java
+│   │   │   │   │   ├── LuckPermsIntegration.java
+│   │   │   │   │   └── VaultIntegration.java
 │   │   │   │   ├── location/
 │   │   │   │   │   ├── LocationService.java
 │   │   │   │   │   └── TeleportSafetyStatus.java
@@ -83,281 +88,171 @@ ServerOS/
 │   │   │   │   │   ├── LuckPermsPermissionProvider.java
 │   │   │   │   │   ├── PermissionProvider.java
 │   │   │   │   │   └── PermissionService.java
-│   │   │   │   ├── scheduler/
-│   │   │   │   │   └── SchedulerService.java
 │   │   │   │   ├── storage/
+│   │   │   │   │   ├── JsonStorageProvider.java
 │   │   │   │   │   ├── StorageProvider.java
 │   │   │   │   │   ├── StorageService.java
-│   │   │   │   │   ├── StorageType.java
-│   │   │   │   │   └── provider/
-│   │   │   │   │       ├── JsonStorageProvider.java
-│   │   │   │   │       └── YamlStorageProvider.java
+│   │   │   │   │   └── YamlStorageProvider.java
 │   │   │   │   └── util/
 │   │   │   │       ├── TextUtils.java
 │   │   │   │       └── ValidationUtils.java
 │   │   │   └── modules/
 │   │   │       ├── homes/
-│   │   │       │   ├── HomesModule.java
+│   │   │       │   ├── HomeModule.java
 │   │   │       │   ├── command/
+│   │   │       │   │   ├── DelHomeCommand.java
+│   │   │       │   │   ├── HomeCommand.java
+│   │   │       │   │   ├── HomesCommand.java
+│   │   │       │   │   └── SetHomeCommand.java
 │   │   │       │   ├── gui/
+│   │   │       │   │   └── HomesGui.java
 │   │   │       │   ├── listener/
+│   │   │       │   │   └── HomePlayerListener.java
 │   │   │       │   ├── model/
+│   │   │       │   │   ├── Home.java
+│   │   │       │   │   ├── HomeConfig.java
+│   │   │       │   │   └── HomeLimit.java
 │   │   │       │   └── service/
+│   │   │       │       ├── HomeLimitService.java
+│   │   │       │       └── HomeService.java
 │   │   │       ├── tpa/
 │   │   │       │   ├── TpaModule.java
 │   │   │       │   ├── command/
+│   │   │       │   │   ├── TpaAcceptCommand.java
+│   │   │       │   │   ├── TpaCancelCommand.java
+│   │   │       │   │   ├── TpaCommand.java
+│   │   │       │   │   ├── TpaDenyCommand.java
+│   │   │       │   │   ├── TpaHereCommand.java
+│   │   │       │   │   └── TpaToggleCommand.java
 │   │   │       │   ├── gui/
+│   │   │       │   │   └── TpaGui.java
 │   │   │       │   ├── listener/
+│   │   │       │   │   └── TpaPlayerListener.java
 │   │   │       │   ├── model/
+│   │   │       │   │   ├── TpaConfig.java
+│   │   │       │   │   ├── TpaDirection.java
+│   │   │       │   │   ├── TpaPreference.java
+│   │   │       │   │   ├── TpaRequest.java
+│   │   │       │   │   └── TpaState.java
 │   │   │       │   └── service/
+│   │   │       │       ├── TpaPreferenceService.java
+│   │   │       │       └── TpaService.java
 │   │   │       ├── warps/
 │   │   │       │   ├── WarpsModule.java
 │   │   │       │   ├── command/
+│   │   │       │   │   ├── DelWarpCommand.java
+│   │   │       │   │   ├── SetWarpCommand.java
+│   │   │       │   │   ├── WarpCommand.java
+│   │   │       │   │   └── WarpsCommand.java
 │   │   │       │   ├── gui/
+│   │   │       │   │   └── WarpsGui.java
 │   │   │       │   ├── listener/
+│   │   │       │   │   └── WarpWorldListener.java
 │   │   │       │   ├── model/
+│   │   │       │   │   ├── Warp.java
+│   │   │       │   │   ├── WarpAccessMode.java
+│   │   │       │   │   ├── WarpCategory.java
+│   │   │       │   │   └── WarpConfig.java
 │   │   │       │   └── service/
-│   │   │       └── players/
-│   │   │           ├── PlayerManagementModule.java
-│   │   │           ├── authority/
-│   │   │           │   └── StaffAuthorityService.java
-│   │   │           ├── profile/
-│   │   │           │   ├── model/
-│   │   │           │   │   └── PlayerProfile.java
-│   │   │           │   └── service/
-│   │   │           │       └── PlayerProfileService.java
-│   │   │           ├── punishment/
-│   │   │           │   ├── model/
-│   │   │           │   │   ├── Punishment.java
-│   │   │           │   │   ├── PunishmentType.java
-│   │   │           │   │   └── ModerationResult.java
-│   │   │           │   └── service/
-│   │   │           │       └── PunishmentService.java
-│   │   │           ├── freeze/
-│   │   │           │   └── service/
-│   │   │           │       └── PlayerFreezeService.java
-│   │   │           ├── utility/
-│   │   │           │   ├── model/
-│   │   │           │   │   └── SpeedType.java
-│   │   │           │   └── service/
-│   │   │           │       └── PlayerUtilityService.java
-│   │   │           ├── gui/
-│   │   │           │   ├── PlayerListGui.java
-│   │   │           │   ├── PlayerProfileGui.java
-│   │   │           │   ├── PunishModalGui.java
-│   │   │           │   ├── PunishmentHistoryGui.java
-│   │   │           │   ├── ReasonSelectorGui.java
-│   │   │           │   ├── DurationSelectorGui.java
-│   │   │           │   └── ConfirmActionGui.java
-│   │   │           ├── listener/
-│   │   │           │   ├── PlayerLoginListener.java
-│   │   │           │   ├── PlayerChatListener.java
-│   │   │           │   ├── PlayerFreezeListener.java
-│   │   │           │   ├── PlayerDamageListener.java
-│   │   │           │   └── PlayerJoinQuitListener.java
-│   │   │           └── command/
-│   │   │               ├── PlayersCommand.java
-│   │   │               ├── PlayerCommand.java
-│   │   │               ├── PunishCommand.java
-│   │   │               ├── BanCommand.java
-│   │   │               ├── TempBanCommand.java
-│   │   │               ├── UnbanCommand.java
-│   │   │               ├── MuteCommand.java
-│   │   │               ├── TempMuteCommand.java
-│   │   │               ├── UnmuteCommand.java
-│   │   │               ├── KickCommand.java
-│   │   │               ├── WarnCommand.java
-│   │   │               ├── WarningsCommand.java
-│   │   │               ├── HistoryCommand.java
-│   │   │               ├── FreezeCommand.java
-│   │   │               ├── UnfreezeCommand.java
-│   │   │               ├── HealCommand.java
-│   │   │               ├── FeedCommand.java
-│   │   │               ├── FlyCommand.java
-│   │   │               ├── GodCommand.java
-│   │   │               └── SpeedCommand.java
-│   │   │           └── inventory/
-│   │   │               ├── InventoryModule.java
-│   │   │               ├── model/
-│   │   │               │   ├── InventoryType.java
-│   │   │               │   ├── InventoryViewMode.java
-│   │   │               │   ├── InventorySnapshot.java
-│   │   │               │   ├── PendingInventoryUpdate.java
-│   │   │               │   └── InventoryAuditRecord.java
-│   │   │               ├── service/
-│   │   │               │   ├── SessionTokenService.java
-│   │   │               │   ├── InventoryAuditService.java
-│   │   │               │   ├── OfflinePlayerDataLoader.java
-│   │   │               │   ├── InventoryService.java
-│   │   │               │   └── InventorySyncService.java
-│   │   │               ├── gui/
-│   │   │               │   ├── InventoryViewerGui.java
-│   │   │               │   ├── EnderChestViewerGui.java
-│   │   │               │   ├── InventoryPlayerSelectionGui.java
-│   │   │               │   └── ConfirmClearInventoryGui.java
-│   │   │               ├── listener/
-│   │   │               │   ├── InventoryInteractListener.java
-│   │   │               │   ├── InventoryPlayerListener.java
-│   │   │               │   └── InventoryJoinListener.java
-│   │   │               ├── command/
-│   │   │               │   ├── InvSeeCommand.java
-│   │   │               │   ├── EnderSeeCommand.java
-│   │   │               │   └── OffInvCommand.java
-│   │   │               └── staff/
-│   │   │                   ├── StaffModule.java
-│   │   │                   ├── model/
-│   │   │                   │   ├── StaffModeState.java
-│   │   │                   │   ├── StaffSession.java
-│   │   │                   │   ├── StaffToolType.java
-│   │   │                   │   └── StaffPreferences.java
-│   │   │                   ├── service/
-│   │   │                   │   ├── StaffModeService.java
-│   │   │                   │   ├── StaffInventoryService.java
-│   │   │                   │   ├── VanishService.java
-│   │   │                   │   ├── SpectateService.java
-│   │   │                   │   ├── StaffChatService.java
-│   │   │                   │   ├── StaffNotificationService.java
-│   │   │                   │   └── StaffRecoveryService.java
-│   │   │                   ├── gui/
-│   │   │                   │   ├── StaffModeGui.java
-│   │   │                   │   ├── StaffSettingsGui.java
-│   │   │                   │   └── StaffTeleportGui.java
-│   │   │                   ├── listener/
-│   │   │                   │   ├── StaffInteractListener.java
-│   │   │                   │   ├── StaffVanishListener.java
-│   │   │                   │   ├── StaffPlayerListener.java
-│   │   │                   │   ├── StaffChatListener.java
-│   │   │                   │   └── StaffSpectateListener.java
-│   │   │                   └── command/
-│   │   │                       ├── StaffCommand.java
-│   │   │                       ├── VanishCommand.java
-│   │   │                       ├── StaffChatCommand.java
-│   │   │                       ├── SpectateCommand.java
-│   │   │                       └── StaffToolsCommand.java
-│   │   │               └── ranks/
-│   │   │                   ├── RanksModule.java
-│   │   │                   ├── model/
-│   │   │                   │   ├── EffectiveRank.java
-│   │   │                   │   ├── Rank.java
-│   │   │                   │   ├── RankAssignment.java
-│   │   │                   │   ├── EffectivePermission.java
-│   │   │                   │   ├── PermissionOrigin.java
-│   │   │                   │   └── RankAuditRecord.java
-│   │   │                   ├── provider/
-│   │   │                   │   ├── RankProvider.java
-│   │   │                   │   ├── InternalRankProvider.java
-│   │   │                   │   └── LuckPermsRankProvider.java
-│   │   │                   ├── service/
-│   │   │                   │   ├── RankService.java
-│   │   │                   │   ├── InternalPermissionEngine.java
-│   │   │                   │   ├── RankInheritanceEngine.java
-│   │   │                   │   ├── RankExpirationService.java
-│   │   │                   │   ├── RankAuthorizationService.java
-│   │   │                   │   ├── RankAuditService.java
-│   │   │                   │   └── UserPermissionService.java
-│   │   │                   ├── gui/
-│   │   │                   │   ├── RanksGui.java
-│   │   │                   │   ├── RankEditorGui.java
-│   │   │                   │   ├── RankPermissionsGui.java
-│   │   │                   │   ├── RankInheritanceGui.java
-│   │   │                   │   ├── PlayerRankGui.java
-│   │   │                   │   ├── PermissionInspectorGui.java
-│   │   │                   │   └── ConfirmRankDeleteGui.java
-│   │   │                   ├── listener/
-│   │   │                   │   ├── RankPlayerListener.java
-│   │   │                   │   └── LuckPermsEventListener.java
-│   │   │                   └── command/
-│   │   │                       ├── RanksCommand.java
-│   │   │                       ├── RankCommand.java
-│   │   │                       ├── SetRankCommand.java
-│   │   │                       ├── DelRankCommand.java
-│   │   │                       ├── RankInfoCommand.java
-│   │   │                       └── PermissionCommand.java
+│   │   │       │       ├── WarpCategoryService.java
+│   │   │       │       ├── WarpLimitService.java
+│   │   │       │       └── WarpService.java
+│   │   │       ├── players/
+│   │   │       │   ├── PlayerManagementModule.java
+│   │   │       │   ├── command/ (BanCommand, TempBanCommand, MuteCommand, TempMuteCommand, KickCommand, WarnCommand, WarningsCommand, FreezeCommand, UnfreezeCommand, PlayerProfileCommand)
+│   │   │       │   ├── freeze/ (PlayerFreezeService, FreezePlayerListener)
+│   │   │       │   ├── gui/ (PlayerProfileGui, PunishmentHistoryGui)
+│   │   │       │   ├── listener/ (PlayerLoginListener, PlayerChatMuteListener)
+│   │   │       │   ├── profile/ (PlayerProfile, PlayerProfileService, PlayerProfileListener)
+│   │   │       │   ├── punishment/ (Punishment, PunishmentType, PunishmentService)
+│   │   │       │   └── util/ (StaffAuthorityService, OfflinePlayerLookupService)
+│   │   │       ├── inventory/
+│   │   │       │   ├── InventoryModule.java
+│   │   │       │   ├── command/ (InvSeeCommand, EnderSeeCommand, OfflineInvSeeCommand, InvClearCommand, InvRollbackCommand)
+│   │   │       │   ├── gui/ (LiveInventoryGui, OfflineInventoryGui, EnderChestGui)
+│   │   │       │   ├── listener/ (InventorySecurityListener)
+│   │   │       │   ├── model/ (InventorySnapshot, SessionToken, PendingInventoryUpdate, ItemSummary, InventoryAuditRecord)
+│   │   │       │   └── service/ (InventoryAuditService, InventorySyncService, OfflineInventoryService, SessionTokenService)
+│   │   │       ├── staff/
+│   │   │       │   ├── StaffModule.java
+│   │   │       │   ├── command/ (StaffModeCommand, VanishCommand, StaffChatCommand, SpectateCommand, FreezeStaffCommand, TeleportStaffCommand, RandomTeleportCommand)
+│   │   │       │   ├── gui/ (StaffModeGui, OnlineStaffGui)
+│   │   │       │   ├── listener/ (StaffToolListener, VanishListener, StaffConnectionListener)
+│   │   │       │   ├── model/ (StaffSession, StaffPreferences, StaffModeState, StaffToolType, StaffAuditRecord)
+│   │   │       │   ├── service/ (StaffModeService, VanishService, StaffChatService, SpectateService, StaffPreferenceService, StaffAuditService)
+│   │   │       │   └── tool/ (StaffToolFactory, StaffToolRegistry)
+│   │   │       ├── ranks/
+│   │   │       │   ├── RanksModule.java
+│   │   │       │   ├── command/ (RankCommand, RanksCommand, UserPermCommand, CheckPermCommand)
+│   │   │       │   ├── gui/ (RanksGui, RankEditorGui, RankPermissionsGui, RankInheritanceGui, PlayerRankGui, PermissionInspectorGui, ConfirmRankDeleteGui)
+│   │   │       │   ├── listener/ (RankPlayerListener, LuckPermsEventListener)
+│   │   │       │   ├── model/ (Rank, RankAssignment, EffectiveRank, EffectivePermission, PermissionOrigin, RankAuditRecord)
+│   │   │       │   ├── provider/ (RankProvider, InternalRankProvider, LuckPermsRankProvider)
+│   │   │       │   └── service/ (RankService, InternalPermissionEngine, RankInheritanceEngine, RankExpirationService, RankAuthorizationService, RankAuditService, UserPermissionService)
+│   │   │       ├── tablist/
+│   │   │       │   ├── TablistModule.java
+│   │   │       │   ├── adapter/ (TablistPlatformAdapter, PaperTablistAdapter, SpigotTablistAdapter)
+│   │   │       │   ├── command/ (TablistCommand)
+│   │   │       │   ├── gui/ (TablistSettingsGui)
+│   │   │       │   ├── listener/ (TablistPlayerListener, TablistWorldListener)
+│   │   │       │   ├── model/ (TablistConfig, TabSortMode, TablistPlaceholder)
+│   │   │       │   └── service/ (TablistService, TablistUpdateScheduler, TablistPlaceholderService, TablistAnimationEngine, TablistOrderCalculator)
+│   │   │       ├── scoreboard/
+│   │   │       │   ├── ScoreboardModule.java
+│   │   │       │   ├── adapter/ (ScoreboardPlatformAdapter, PaperScoreboardAdapter)
+│   │   │       │   ├── command/ (ScoreboardCommand)
+│   │   │       │   ├── gui/ (ScoreboardSettingsGui)
+│   │   │       │   ├── listener/ (ScoreboardPlayerListener, ScoreboardWorldListener, ScoreboardVitalsListener)
+│   │   │       │   ├── model/ (ScoreboardConfig, ScoreboardTemplate, ScoreboardSession, ScoreboardOwnershipMode, ScoreboardTakeoverPolicy, ScoreboardSessionState)
+│   │   │       │   └── service/ (ScoreboardService, ScoreboardSessionManager, ScoreboardUpdateScheduler, ScoreboardPlaceholderService, ScoreboardAnimationEngine, ScoreboardTemplateSelectionService, ScoreboardPreferenceService)
+│   │   │       ├── spawn/
+│   │   │       │   ├── SpawnModule.java
+│   │   │       │   ├── command/ (SpawnCommand, SetSpawnCommand, DelSpawnCommand, FirstSpawnCommand, SetFirstSpawnCommand)
+│   │   │       │   ├── gui/ (SpawnSettingsGui, SpawnInfoGui, SpawnConfirmResetGui)
+│   │   │       │   ├── listener/ (SpawnSpawnLocationListener, SpawnRespawnListener, SpawnTeleportListener, SpawnVoidListener, SpawnProtectionListener)
+│   │   │       │   ├── model/ (SpawnPoint, SpawnType, SpawnRoutingMode, SpawnResult, SpawnStatus)
+│   │   │       │   └── service/ (SpawnService, SpawnTeleportService, SpawnProtectionService, SpawnAuthorizationService)
+│   │   │       └── chat/
+│   │   │           ├── ChatModule.java
+│   │   │           ├── command/ (ChatCommand, ChannelCommand, GlobalChatCommand, LocalChatCommand, IgnoreCommand, UnignoreCommand, IgnoreListCommand)
+│   │   │           ├── gui/ (ChatSettingsGui)
+│   │   │           ├── listener/ (ChatPipelineListener)
+│   │   │           ├── model/ (ChatConfig, ChatChannel, ChatCapsAction, ChatPreferences, ChatSpamRecord)
+│   │   │           └── service/ (ChatService, ChatPipeline, ServerOSChatRenderer, MentionService, ChatMessageSanitizer, ChatAntiSpamService, ChatChannelService, ChatIgnoreService, ChatPreferencesService)
 │   │   └── resources/
 │   │       ├── plugin.yml
 │   │       ├── config.yml
-│   │       ├── messages.yml
 │   │       ├── modules.yml
+│   │       ├── messages.yml
 │   │       └── modules/
 │   │           ├── homes.yml
 │   │           ├── tpa.yml
 │   │           ├── warps.yml
-│   │           ├── player-management.yml
+│   │           ├── players.yml
 │   │           ├── inventory.yml
 │   │           ├── staff.yml
-│   │           └── ranks.yml
-│   └── test/
-│       └── java/net/serveros/
-│           ├── config/
-│           │   └── ConfigurationServiceTest.java
-│           ├── cooldown/
-│           │   └── CooldownServiceTest.java
-│           ├── message/
-│           │   └── MessageServiceTest.java
-│           ├── module/
-│           │   └── ModuleManagerTest.java
-│           ├── permission/
-│           │   └── PermissionServiceTest.java
-│           ├── storage/
-│           │   ├── JsonStorageProviderTest.java
-│           │   └── YamlStorageProviderTest.java
-│           ├── util/
-│           │   ├── TextUtilsTest.java
-│           │   └── ValidationUtilsTest.java
-│           └── modules/
-│               ├── homes/
-│               │   ├── unit/
-│               │   └── integration/
-│               ├── tpa/
-│               │   ├── unit/
-│               │   └── integration/
-│               ├── warps/
-│               │   ├── unit/
-│               │   └── integration/
-│               ├── players/
-│               │   ├── unit/
-│               │   └── integration/
-│               ├── inventory/
-│               │   ├── unit/
-│               │   └── integration/
-│               ├── staff/
-│               │   ├── unit/
-│               │   │   ├── StaffModeStateTest.java
-│               │   │   ├── StaffSessionModelTest.java
-│               │   │   ├── StaffPreferencesTest.java
-│               │   │   ├── StaffToolTypeTest.java
-│               │   │   ├── StaffPermissionTest.java
-│               │   │   ├── StaffAuthorityHierarchyTest.java
-│               │   │   ├── StaffToolPdcSecurityTest.java
-│               │   │   └── StaffInventorySaveRestoreTest.java
-│               │   └── integration/
-│               │       ├── StaffModeEntryAtomicSafetyTest.java
-│               │       ├── StaffRecoveryCrashTest.java
-│               │       ├── StaffStaleRecoveryRejectionTest.java
-│               │       ├── StaffDoubleEntryExitTest.java
-│               │       ├── VanishVisibilityHierarchyTest.java
-│               │       ├── VanishInteractionListenerTest.java
-│               │       ├── SpectateSubsystemTest.java
-│               │       ├── SpectateTargetDisconnectTest.java
-│               │       ├── ForwardTeleportSafetyTest.java
-│               │       └── RandomTeleportEligibilityTest.java
-│               └── ranks/
-│                   ├── unit/
-│                   │   ├── EffectiveRankModelTest.java
-│                   │   ├── InternalRankModelTest.java
-│                   │   ├── InternalPermissionPrecedenceTest.java
-│                   │   ├── RankInheritanceDAGTest.java
-│                   │   ├── RankCycleDetectionTest.java
-│                   │   ├── RankAuthorizationCentralTest.java
-│                   │   ├── TemporaryRankExpirationTest.java
-│                   │   ├── RankWildcardMatchingTest.java
-│                   │   └── LuckPermsRankProviderTest.java
-│                   └── integration/
-│                       ├── InternalRankProviderTest.java
-│                       ├── UserPermissionOverrideTest.java
-│                       ├── RankAuditServiceTest.java
-│                       ├── ProviderSeparationSecurityTest.java
-│                       ├── LuckPermsEventInvalidationTest.java
-│                       ├── RankHierarchyCommandSecurityTest.java
-│                       └── RankConcurrencyTest.java
-
+│   │           ├── ranks.yml
+│   │           ├── tablist.yml
+│   │           ├── scoreboard.yml
+│   │           ├── chat.yml
+│   │           └── spawn.yml
+│   └── test/java/net/serveros/
+│       ├── config/ConfigurationServiceTest.java
+│       ├── cooldown/CooldownServiceTest.java
+│       ├── message/MessageServiceTest.java
+│       ├── module/ModuleManagerTest.java
+│       ├── permission/PermissionServiceTest.java
+│       ├── storage/ (JsonStorageProviderTest, YamlStorageProviderTest)
+│       ├── util/ (TextUtilsTest, ValidationUtilsTest)
+│       └── modules/
+│           ├── homes/ (7 test suites)
+│           ├── tpa/ (7 test suites)
+│           ├── warps/ (8 test suites)
+│           ├── players/ (9 test suites)
+│           ├── inventory/ (12 test suites)
+│           ├── staff/ (15 test suites)
+│           ├── ranks/ (14 test suites)
+│           ├── tablist/ (10 test suites)
+│           ├── scoreboard/ (15 test suites)
+│           ├── chat/ (16 test suites)
+│           └── spawn/ (18 test suites)

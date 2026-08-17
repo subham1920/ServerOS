@@ -203,3 +203,20 @@
 | `serveros.chat.spam.bypass` | `op` | Bypasses anti-spam rate limits, repeated message checks, and caps filters. |
 | `serveros.chat.admin` | `op` | Master administration permission for the Chat module (`/chat reload`, `/chat clear`). |
 | `serveros.chat.all` | `op` | Master administration wildcard permission for all Chat features. |
+
+---
+
+## 12. Spawn Permissions (Phase 11)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.spawn.use` | `true` | Allows teleporting to spawn via `/spawn` and `/firstspawn`. |
+| `serveros.spawn.info` | `true` | Allows viewing spawn info via `/spawn info` GUI. |
+| `serveros.spawn.gui` | `op` | Allows opening the administrative `/spawn gui` menu. |
+| `serveros.spawn.set` | `op` | Allows setting spawn points (`/setspawn`, `/spawn set`). |
+| `serveros.spawn.reset` | `op` | Allows deleting spawn points (`/delspawn`, `/spawn reset`). |
+| `serveros.spawn.reload` | `op` | Allows reloading spawn module configuration and caches. |
+| `serveros.spawn.teleport.bypass-warmup` | `false` | Bypasses the spawn teleport warmup countdown. |
+| `serveros.spawn.teleport.bypass-cooldown` | `false` | Bypasses the spawn teleport arrival cooldown. |
+| `serveros.spawn.protection.bypass` | `op` | Bypasses spawn radius build/place/PvP restrictions. |
+| `serveros.spawn.admin` | `op` | Master administration permission for all Spawn features. |
