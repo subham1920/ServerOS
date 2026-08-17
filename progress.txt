@@ -79,7 +79,21 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
     - 24 New Pure Unit & Integration Tests (Total 126/126 tests passing)
     - Complete documentation under docs/
 
-[ ] Phase 6: Staff Mode Module
+[X] Phase 6: Staff Mode Module
+    - Atomic Staff Mode entry: survival inventory is strictly untouched until recovery snapshot is persisted to storage
+    - StaffSession: Immutable 24-field snapshot record capturing Paper 26.2 NBT bytes of main items, armor, offhand, vitals, location, and gamemode
+    - StaffModeService: State machine coordinator (DISABLED <-> ENABLING <-> ENABLED <-> DISABLING / RECOVERING)
+    - StaffInventoryService: Session-scoped PDC hotbar tool stamping (slots 0..8) with strict ownership and invalidation
+    - VanishService: 4-layer vanish management (visibility hierarchy with viewerAuthority >= targetAuthority, interaction locks, mob targeting cancel, silent chests, join/quit broadcast suppression)
+    - SpectateService: Paper 26.2 first-person spectator camera locking with safe return on target disconnect, death, or sneak dismount
+    - StaffChatService: MiniMessage-formatted staff communication channel (/sc, /staffchat)
+    - StaffNotificationService: Subscription-filtered real-time alerts for joins, quits, freezes, punishments, and vanishes
+    - StaffRecoveryService: Crash and disconnect recovery pipeline restoring survival state automatically on reconnect
+    - GUI platform: StaffModeGui (54-slot command center), StaffSettingsGui (36-slot preference editor), StaffTeleportGui (54-slot teleport hub with random teleport)
+    - Commands: /staff, /staffmode, /sm, /vanish, /v, /staffchat, /sc, /spectate, /spec, /stafftools, /stools
+    - 31 New Pure Unit & Integration Tests (Total 157/157 tests passing)
+    - Complete documentation under docs/
+
 [ ] Phase 7: Ranks Module
 [ ] Phase 8: Tablist Module
 [ ] Phase 9: Scoreboard Module
@@ -87,3 +101,4 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
 [ ] Phase 11: Spawn Module
 [ ] Phase 12: Player GUI Modules
 [ ] Phase 13: Server Utilities Module
+

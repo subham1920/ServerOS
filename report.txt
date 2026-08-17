@@ -2,32 +2,39 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-PHASE 5: INVENTORY VIEWER & OFFLINE INVENTORY MODULE COMPLETED
+PHASE 6: STAFF MODE MODULE COMPLETED
 
 1. Subsystem Decomposition & Domain Models
-   - `net.serveros.modules.inventory.model`: `InventoryType` (MAIN, ARMOR, OFFHAND, ENDER_CHEST), `InventoryViewMode` (EDIT, READ_ONLY, LEGACY_READ_ONLY), `InventorySnapshot`, `PendingInventoryUpdate`, `InventoryAuditRecord`.
-   - `net.serveros.modules.inventory.service`:
-     - `SessionTokenService`: Atomic session version tracking preventing stale offline callbacks during join/quit transitions.
-     - `InventoryService`: Main-thread live inventory item mutations and ordered asynchronous offline storage pipelines.
-     - `InventorySyncService`: Live reflection and automatic notification of open viewer GUIs when target inventories change.
-     - `OfflinePlayerDataLoader`: Strictly read-only NBT GZIP fallback parser for offline player data inspection without mutating server `.dat` files.
-     - `InventoryAuditService`: Detailed change recording with item summarization and persistent audit trail under `data/inventory-audit/<uuid>.yml`.
+   - `net.serveros.modules.staff.model`:
+     - `StaffModeState`: Lifecycle states (`DISABLED`, `ENABLING`, `ENABLED`, `DISABLING`, `RECOVERING`).
+     - `StaffToolType`: Enumeration of 9 hotbar tools (slots 0..8), default materials, permission nodes, and display labels.
+     - `StaffSession`: Immutable 24-field snapshot record capturing Paper 26.2 NBT bytes of main inventory, armor, offhand, vitals, location, gamemode, and session version tokens.
+     - `StaffPreferences`: Domain record managing per-staff settings (auto-vanish, notification subscriptions, silent chests, teleport warmup bypass).
+   - `net.serveros.modules.staff.service`:
+     - `StaffModeService`: State machine coordinator managing atomic transitions, pre-replacement persistence confirmation, tool issuance, and exit cleanup.
+     - `StaffInventoryService`: Session-scoped PDC hotbar tool stamping (`serveros:staff_tool_type`, `serveros:staff_session_uuid`, `serveros:staff_staff_uuid`) and exact survival NBT byte serialization/restoration.
+     - `VanishService`: Four-layer vanish management (visibility hierarchy with `viewerAuthority >= targetAuthority`, interaction locks, mob targeting suppression, silent chests, and join/quit broadcast suppression).
+     - `SpectateService`: Paper 26.2 first-person camera locking (`player.setSpectatorTarget()`) with safe location and gamemode return upon target disconnect, target death, or sneak dismount.
+     - `StaffChatService`: MiniMessage-formatted private staff channel with `/sc` and `/staffchat` routing.
+     - `StaffNotificationService`: Real-time subscription-filtered alerts for joins, quits, freezes, punishments, and vanishes based on per-player `StaffPreferences`.
+     - `StaffRecoveryService`: Crash and disconnect recovery pipeline restoring survival state automatically on reconnect via `StorageService` (`data/staff-sessions/<uuid>.yml`).
 
 2. GUI-First Workflows
-   - Inventory Viewer (`InventoryViewerGui`): 54-slot comprehensive GUI presenting 36 main inventory slots, 4 equipped armor slots, 1 offhand slot, Ender Chest shortcut, player vitals/stats, mode indicator, refresh action, clear inventory button, and player head.
-   - Ender Chest Viewer (`EnderChestViewerGui`): 36-slot GUI displaying the 27-slot Ender Chest plus administrative control bar (back, clear ender chest, player head, mode indicator, close).
-   - Player Selection Browser (`InventoryPlayerSelectionGui`): 54-slot paginated online/offline player picker.
-   - Clear Confirmation Modal (`ConfirmClearInventoryGui`): 27-slot modal confirmation preventing accidental inventory destruction.
+   - Staff Mode Command Center (`StaffModeGui`): 54-slot master hub providing live toggles for Staff Mode, Vanish, Staff Chat, Player Browser, Inventory Inspector, Teleport Hub, and Staff Settings.
+   - Staff Preferences GUI (`StaffSettingsGui`): 36-slot preference editor for toggling auto-vanish, alerts (join, quit, ban, freeze, vanish), and silent chests.
+   - Staff Teleportation Hub (`StaffTeleportGui`): 54-slot paginated online player browser with ping, health, world details, and random player teleportation.
 
-3. Exploit-Proof Click Isolation & Safety
-   - `InventoryInteractListener`: Explicitly cancels shift-clicking, number-key hotbar swapping, offhand swap keys, double-click gathering, and dragging inside administrative inventory GUIs.
-   - Cursor Safety: Disconnecting or closing the GUI safely returns any held cursor item to the administrator's inventory or drops it naturally at their feet.
+3. Exploit Protection & Survival Inventory Durability
+   - Atomic Entry Sequence: The survival inventory is strictly untouched until the complete `StaffSession` recovery snapshot is validated and confirmed written to persistent storage. If persistence fails, entry aborts with zero modification to survival state.
+   - PDC Session Ownership: Staff tools are tagged with `session_uuid`. Old tools from expired sessions or other staff members are rejected and automatically removed.
+   - Exploit-Proof Locks: Staff tools cannot be dropped, moved to containers, placed in crafting grids, or transferred to survival players.
+   - Vanish Protection: Vanished staff members cannot pick up items, take damage, deal accidental damage, or be targeted by monsters.
 
-4. Authoritative Model & Conflict-Safe Offline Edits
-   - Online authority: Live `PlayerInventory` and `Player#getEnderChest()`.
-   - Offline authority: Minecraft server `playerdata/<uuid>.dat`.
-   - Offline edits: Stored as slot-level `PendingInventoryUpdate` records. Upon player join, `InventoryJoinListener` compares current slot contents against expected byte contents. Matched slots are applied and audited; conflicting slots are safely rejected without data loss.
+4. Integration & Service Reuse
+   - Reuses `PlayerFreezeService`, `StaffAuthorityService`, `PlayerUtilityService`, and `PlayerProfileService` from Phase 4 without duplicate logic.
+   - Reuses `InventoryViewerGui` and `EnderChestViewerGui` from Phase 5.
+   - Reuses `LocationService`, `TeleportSafetyStatus`, and `StorageService` from Core.
 
 5. Automated Verification
-   - 126/126 automated unit and integration tests passing.
+   - 157/157 automated unit and integration tests passing.
    - Clean compilation on Java 25 targeting Paper 26.2 and Spigot 26.2.

@@ -199,10 +199,41 @@ ServerOS/
 │   │   │               │   ├── InventoryInteractListener.java
 │   │   │               │   ├── InventoryPlayerListener.java
 │   │   │               │   └── InventoryJoinListener.java
-│   │   │               └── command/
-│   │   │                   ├── InvSeeCommand.java
-│   │   │                   ├── EnderSeeCommand.java
-│   │   │                   └── OffInvCommand.java
+│   │   │               ├── command/
+│   │   │               │   ├── InvSeeCommand.java
+│   │   │               │   ├── EnderSeeCommand.java
+│   │   │               │   └── OffInvCommand.java
+│   │   │               └── staff/
+│   │   │                   ├── StaffModule.java
+│   │   │                   ├── model/
+│   │   │                   │   ├── StaffModeState.java
+│   │   │                   │   ├── StaffSession.java
+│   │   │                   │   ├── StaffToolType.java
+│   │   │                   │   └── StaffPreferences.java
+│   │   │                   ├── service/
+│   │   │                   │   ├── StaffModeService.java
+│   │   │                   │   ├── StaffInventoryService.java
+│   │   │                   │   ├── VanishService.java
+│   │   │                   │   ├── SpectateService.java
+│   │   │                   │   ├── StaffChatService.java
+│   │   │                   │   ├── StaffNotificationService.java
+│   │   │                   │   └── StaffRecoveryService.java
+│   │   │                   ├── gui/
+│   │   │                   │   ├── StaffModeGui.java
+│   │   │                   │   ├── StaffSettingsGui.java
+│   │   │                   │   └── StaffTeleportGui.java
+│   │   │                   ├── listener/
+│   │   │                   │   ├── StaffInteractListener.java
+│   │   │                   │   ├── StaffVanishListener.java
+│   │   │                   │   ├── StaffPlayerListener.java
+│   │   │                   │   ├── StaffChatListener.java
+│   │   │                   │   └── StaffSpectateListener.java
+│   │   │                   └── command/
+│   │   │                       ├── StaffCommand.java
+│   │   │                       ├── VanishCommand.java
+│   │   │                       ├── StaffChatCommand.java
+│   │   │                       ├── SpectateCommand.java
+│   │   │                       └── StaffToolsCommand.java
 │   │   └── resources/
 │   │       ├── plugin.yml
 │   │       ├── config.yml
@@ -213,7 +244,8 @@ ServerOS/
 │   │           ├── tpa.yml
 │   │           ├── warps.yml
 │   │           ├── player-management.yml
-│   │           └── inventory.yml
+│   │           ├── inventory.yml
+│   │           └── staff.yml
 │   └── test/
 │       └── java/net/serveros/
 │           ├── config/
@@ -245,20 +277,28 @@ ServerOS/
 │               ├── players/
 │               │   ├── unit/
 │               │   └── integration/
-│               └── inventory/
+│               ├── inventory/
+│               │   ├── unit/
+│               │   └── integration/
+│               └── staff/
 │                   ├── unit/
-│                   │   ├── InventoryModelTest.java
-│                   │   ├── PendingInventoryUpdateTest.java
-│                   │   ├── InventoryAuditRecordTest.java
-│                   │   ├── SessionTokenServiceTest.java
-│                   │   ├── InventoryPermissionTest.java
-│                   │   ├── OfflineInventoryResolutionTest.java
-│                   │   ├── StaleOfflineEditRejectionTest.java
-│                   │   └── ItemSummaryTest.java
+│                   │   ├── StaffModeStateTest.java
+│                   │   ├── StaffSessionModelTest.java
+│                   │   ├── StaffPreferencesTest.java
+│                   │   ├── StaffToolTypeTest.java
+│                   │   ├── StaffPermissionTest.java
+│                   │   ├── StaffAuthorityHierarchyTest.java
+│                   │   ├── StaffToolPdcSecurityTest.java
+│                   │   └── StaffInventorySaveRestoreTest.java
 │                   └── integration/
-│                       ├── OnlineInventorySyncTest.java
-│                       ├── EnderChestSyncTest.java
-│                       ├── PlayerJoinTransitionTest.java
-│                       ├── PlayerQuitTransitionTest.java
-│                       ├── InventoryGuiSecurityTest.java
-│                       └── CursorItemSafetyTest.java
+│                       ├── StaffModeEntryAtomicSafetyTest.java
+│                       ├── StaffRecoveryCrashTest.java
+│                       ├── StaffStaleRecoveryRejectionTest.java
+│                       ├── StaffDoubleEntryExitTest.java
+│                       ├── VanishVisibilityHierarchyTest.java
+│                       ├── VanishInteractionListenerTest.java
+│                       ├── SpectateSubsystemTest.java
+│                       ├── SpectateTargetDisconnectTest.java
+│                       ├── ForwardTeleportSafetyTest.java
+│                       └── RandomTeleportEligibilityTest.java
+

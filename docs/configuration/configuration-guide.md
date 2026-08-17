@@ -206,8 +206,42 @@ inventory:
     retention-days: 30
 ```
 
+### `modules/staff.yml`
+Controls the Staff Mode & Administrative Suite module:
+```yaml
+staff:
+  enabled: true
+  hotbar:
+    give-on-entry: true
+    allow-drop: false
+    allow-modify: false
+  vanish:
+    auto-vanish-on-entry: true
+    silent-containers: true
+    prevent-pickup: true
+    prevent-damage: true
+    suppress-join-quit-messages: true
+    see-permission: "serveros.staff.vanish.see"
+    allow-equal-authority-visibility: true
+  spectate:
+    return-to-pre-spectate-location: true
+    notify-on-target-disconnect: true
+  teleport:
+    forward-max-distance: 10
+    require-safe-destination: true
+  chat:
+    format: "<dark_gray>[<red>Staff<dark_gray>] <gold><player><dark_gray>: <white><message>"
+  notifications:
+    join: true
+    quit: true
+    freeze: true
+    vanish: true
+    punishment: true
+```
+
 ---
 
 ## 3. Hot Reloading
 
 Run `/serveros reload` to hot-reload all configuration files and notify active modules.
+

@@ -209,3 +209,40 @@ inventory:
   cleared-success: "<green>Successfully cleared <type> for <yellow><player></yellow>.</green>"
   target-joined-notice: "<yellow>Target player joined the server. Refreshing live inventory...</yellow>"
   target-quit-notice: "<gray>Target player disconnected. Viewing cached offline snapshot.</gray>"
+
+staff:
+  mode:
+    enabled: "<green>Staff Mode <bold>ENABLED</bold>. Survival inventory safely preserved.</green>"
+    disabled: "<gray>Staff Mode <bold>DISABLED</bold>. Survival inventory and state restored.</gray>"
+    enter-failed: "<red>Failed to enter Staff Mode: Could not safely persist survival inventory recovery snapshot.</red>"
+    not-in-mode: "<red>You are not currently in Staff Mode.</red>"
+    recovered-on-join: "<green>Your survival inventory and state were safely restored from a previous Staff Mode session.</green>"
+  vanish:
+    enabled: "<aqua>You are now <bold>VANISHED</bold>. You are hidden from regular players.</aqua>"
+    disabled: "<gray>You are now <bold>VISIBLE</bold> to all players.</gray>"
+    target-vanished: "<aqua>Vanished <yellow><player></yellow>.</aqua>"
+    target-revealed: "<gray>Revealed <yellow><player></yellow>.</gray>"
+  chat:
+    toggled-on: "<gold>Staff Chat mode <bold>ENABLED</bold>. All chat will be sent to the staff channel.</gold>"
+    toggled-off: "<gray>Staff Chat mode <bold>DISABLED</bold>. All chat will be sent to public chat.</gray>"
+  spectate:
+    started: "<aqua>Now spectating <yellow><player></yellow>. Sneak (Shift) to exit.</aqua>"
+    stopped: "<gray>Exited spectator mode.</gray>"
+    usage: "<yellow>Usage: /spectate <player> or use the Spectate tool.</yellow>"
+    cannot-self: "<red>You cannot spectate yourself.</red>"
+    target-disconnected: "<yellow>Target player <player> disconnected. Exited spectator mode.</yellow>"
+  teleport:
+    forward-success: "<green>Teleported forward to nearest safe clearance.</green>"
+    unsafe-forward: "<red>Cannot teleport forward: destination is hazardous or obstructed.</red>"
+    success: "<green>Teleported to <yellow><player></yellow>.</green>"
+    random-success: "<green>Randomly teleported to <yellow><player></yellow>.</green>"
+    no-eligible-players: "<yellow>No eligible players found for random teleport.</yellow>"
+  tools:
+    reequipped: "<green>Staff hotbar tools re-equipped.</green>"
+  notify:
+    join: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <green>+ <yellow><player></yellow> joined the server.</dark_gray>"
+    quit: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <red>- <yellow><player></yellow> disconnected.</dark_gray>"
+    freeze: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <yellow><staff></yellow> <aqua>froze</aqua> <yellow><player></yellow>."
+    unfreeze: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <yellow><staff></yellow> <green>unfroze</green> <yellow><player></yellow>."
+    vanish-on: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <yellow><player></yellow> <aqua>vanished</aqua>."
+    vanish-off: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <yellow><player></yellow> is now <green>visible</green>."

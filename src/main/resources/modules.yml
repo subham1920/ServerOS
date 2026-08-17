@@ -17,7 +17,7 @@ modules:
   inventory:
     enabled: true
   staff:
-    enabled: false
+    enabled: true
   ranks:
     enabled: false
   tablist:

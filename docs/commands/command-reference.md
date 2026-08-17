@@ -92,3 +92,16 @@ Permission: `serveros.admin`
 | `/invsee [player]` | `inventory`, `inv` | `serveros.inventory.view` | Opens the 54-slot inventory viewer for target (or player picker GUI). |
 | `/endersee [player]`| `enderchest`, `ecsee`, `echest` | `serveros.inventory.ender.view` | Opens the 36-slot Ender Chest viewer for target (or player picker GUI). |
 | `/offinv [player]` | `offlineinv`, `offsee` | `serveros.inventory.offline.view` | Opens the offline/online inventory viewer for a player. |
+
+---
+
+## 7. Staff Mode Commands
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/staff [toggle\|on\|off]` | `staffmode`, `sm` | `serveros.staff.mode` | Opens the Staff Command Center GUI or toggles Staff Mode. |
+| `/vanish [player]` | `v` | `serveros.staff.vanish` | Toggles vanish state for self or target staff member. |
+| `/staffchat [msg]` | `sc` | `serveros.staff.chat` | Sends a message to staff channel or toggles active staff chat routing. |
+| `/spectate [player]` | `spec` | `serveros.staff.spectate` | Spectates target player first-person camera or exits spectator mode. |
+| `/stafftools` | `stools` | `serveros.staff.mode` | Re-equips session-scoped PDC staff hotbar tools. |
+

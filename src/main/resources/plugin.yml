@@ -198,6 +198,31 @@ commands:
     aliases: [offlineinv, offsee]
     permission: serveros.inventory.offline.view
     usage: /offinv [player]
+  staff:
+    description: Opens the Staff Mode Command Center or toggles Staff Mode.
+    aliases: [staffmode, sm]
+    permission: serveros.staff.mode
+    usage: /staff
+  vanish:
+    description: Toggles player vanish state.
+    aliases: [v]
+    permission: serveros.staff.vanish
+    usage: /vanish [player]
+  staffchat:
+    description: Sends a message to the staff channel or toggles staff chat.
+    aliases: [sc]
+    permission: serveros.staff.chat
+    usage: /staffchat [message]
+  spectate:
+    description: Spectates a target player perspective.
+    aliases: [spec]
+    permission: serveros.staff.spectate
+    usage: /spectate [player]
+  stafftools:
+    description: Re-equips Staff Mode tools.
+    aliases: [stools]
+    permission: serveros.staff.mode
+    usage: /stafftools
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -211,6 +236,8 @@ permissions:
       serveros.tpa.admin: true
       serveros.warps.admin: true
       serveros.players.admin: true
+      serveros.inventory.admin: true
+      serveros.staff.admin: true
   serveros.reload:
     description: Allows reloading ServerOS configuration.
     default: op
@@ -515,3 +542,59 @@ permissions:
       serveros.inventory.offline.view: true
       serveros.inventory.offline.edit: true
       serveros.inventory.history: true
+  serveros.staff.use:
+    description: Base permission to access Staff Mode features.
+    default: op
+  serveros.staff.mode:
+    description: Allows entering and exiting Staff Mode.
+    default: op
+  serveros.staff.vanish:
+    description: Allows toggling player vanish state.
+    default: op
+  serveros.staff.vanish.see:
+    description: Allows seeing vanished staff of equal or lower authority.
+    default: op
+  serveros.staff.chat:
+    description: Allows sending and receiving staff chat messages.
+    default: op
+  serveros.staff.spectate:
+    description: Allows spectating player perspectives.
+    default: op
+  serveros.staff.teleport:
+    description: Allows using staff teleportation tools.
+    default: op
+  serveros.staff.teleport.random:
+    description: Allows random player teleportation.
+    default: op
+  serveros.staff.freeze:
+    description: Allows freezing players with the staff freeze tool.
+    default: op
+  serveros.staff.inventory:
+    description: Allows inspecting player inventories from staff tools.
+    default: op
+  serveros.staff.players:
+    description: Allows opening the player browser from staff tools.
+    default: op
+  serveros.staff.notifications:
+    description: Allows receiving staff alert notifications.
+    default: op
+  serveros.staff.settings:
+    description: Allows configuring staff settings and preferences.
+    default: op
+  serveros.staff.admin:
+    description: Master administration permission for all Staff Mode operations.
+    default: op
+    children:
+      serveros.staff.use: true
+      serveros.staff.mode: true
+      serveros.staff.vanish: true
+      serveros.staff.vanish.see: true
+      serveros.staff.chat: true
+      serveros.staff.spectate: true
+      serveros.staff.teleport: true
+      serveros.staff.teleport.random: true
+      serveros.staff.freeze: true
+      serveros.staff.inventory: true
+      serveros.staff.players: true
+      serveros.staff.notifications: true
+      serveros.staff.settings: true

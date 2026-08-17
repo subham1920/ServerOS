@@ -5,6 +5,26 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0-SNAPSHOT] - 2026-08-17 (Phase 6)
+
+### Added
+- **Staff Mode Module**:
+  - Atomic Staff Mode entry: survival inventory is strictly untouched until the complete recovery snapshot is validated and persisted to `StorageService` (`data/staff-sessions/<uuid>.yml`).
+  - `StaffSession`: Immutable 24-field snapshot record capturing Paper 26.2 NBT bytes of main inventory, armor, offhand, vitals, location, gamemode, and session metadata.
+  - `StaffModeService`: State machine coordinator managing atomic transitions (`DISABLED` $\leftrightarrow$ `ENABLING` $\leftrightarrow$ `ENABLED` $\leftrightarrow$ `DISABLING` / `RECOVERING`).
+  - `StaffInventoryService`: Session-scoped PDC hotbar tool stamping (`serveros:staff_tool_type`, `serveros:staff_session_uuid`, `serveros:staff_staff_uuid`) preventing tool misuse, duplication, or survival leaks.
+  - `VanishService`: Four-layer vanish management (visibility hierarchy with `viewerAuthority >= vanishedPlayerAuthority`, interaction locks, mob targeting suppression, silent chests, and join/quit broadcast suppression).
+  - `SpectateService`: Paper 26.2 first-person camera locking (`player.setSpectatorTarget()`) with safe location and gamemode return upon target disconnect, target death, or player shift dismount.
+  - `StaffChatService`: MiniMessage-formatted private staff channel with `/sc` and `/staffchat` routing.
+  - `StaffNotificationService`: Real-time subscription-filtered alerts for joins, quits, freezes, punishments, and vanishes based on per-player `StaffPreferences`.
+  - `StaffRecoveryService`: Crash and disconnect recovery pipeline restoring survival state automatically on reconnect.
+  - GUI interfaces: `StaffModeGui` (54-slot master command center), `StaffSettingsGui` (36-slot preference editor), `StaffTeleportGui` (54-slot teleport hub with random player teleport).
+  - Commands: `/staff`, `/staffmode`, `/sm`, `/vanish`, `/v`, `/staffchat`, `/sc`, `/spectate`, `/spec`, `/stafftools`, `/stools`.
+  - 16 new automated unit and integration tests (total 157 tests passing).
+  - Module documentation in `docs/modules/staff.md`.
+
+---
+
 ## [0.6.0-SNAPSHOT] - 2026-08-17 (Phase 5)
 
 ### Added

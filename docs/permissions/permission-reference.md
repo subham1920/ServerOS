@@ -119,3 +119,25 @@
 | `serveros.inventory.offline.edit`| `op` | Allows queuing slot-level offline modifications. |
 | `serveros.inventory.history` | `op` | Allows viewing inventory audit logs. |
 | `serveros.inventory.admin` | `op` | Master administration permission for all inventory operations. |
+
+---
+
+## 7. Staff Mode Permissions (Phase 6)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.staff.use` | `op` | Base permission to access Staff Mode features and tools. |
+| `serveros.staff.mode` | `op` | Allows entering and exiting Staff Mode (`/staff`). |
+| `serveros.staff.vanish` | `op` | Allows toggling vanish state (`/vanish`). |
+| `serveros.staff.vanish.see` | `op` | Allows seeing vanished staff of equal or lower authority. |
+| `serveros.staff.chat` | `op` | Allows sending and receiving staff chat messages (`/staffchat`, `/sc`). |
+| `serveros.staff.spectate` | `op` | Allows spectating player first-person perspectives (`/spectate`). |
+| `serveros.staff.teleport` | `op` | Allows using staff teleportation tools. |
+| `serveros.staff.teleport.random` | `op` | Allows random player teleportation. |
+| `serveros.staff.freeze` | `op` | Allows freezing players with the staff freeze tool. |
+| `serveros.staff.inventory` | `op` | Allows inspecting player inventories from staff tools. |
+| `serveros.staff.players` | `op` | Allows opening the player browser from staff tools. |
+| `serveros.staff.notifications` | `op` | Allows receiving staff alert notifications. |
+| `serveros.staff.settings` | `op` | Allows configuring staff settings and preferences. |
+| `serveros.staff.admin` | `op` | Master administration permission for all Staff Mode operations. |
+

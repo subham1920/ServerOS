@@ -56,6 +56,15 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Session token tracking (`SessionTokenService`) preventing race conditions during connection transitions.
   - Exploit-proof GUI click isolation with automated safe cursor item resolution on disconnect/close.
   - Comprehensive historical audit logging (`InventoryAuditService`).
+- **Phase 6: Staff Mode Module**:
+  - GUI-first administrative operating mode (`/staff`, `StaffModeGui`, `StaffSettingsGui`, `StaffTeleportGui`).
+  - Atomic entry with pre-replacement snapshot persistence (`StorageService`: `data/staff-sessions/<uuid>.yml`).
+  - Safe survival state preservation (main, armor, offhand NBT bytes, vitals, location, gamemode) with crash/disconnect auto-recovery.
+  - Session-scoped PDC hotbar toolset (slots 0..8) with strict ownership and old-session invalidation.
+  - Four-layer vanish engine with authority-based visibility hierarchy (`viewerAuthority >= vanishedPlayerAuthority`).
+  - Paper 26.2 first-person spectator camera locking (`SpectateService`) with safe dismount and target disconnect protection.
+  - Private staff communication channel (`/staffchat`, `/sc`) and event-driven subscription-filtered alert system.
+
 
 
 ---
