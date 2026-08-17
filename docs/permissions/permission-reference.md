@@ -46,3 +46,23 @@
 | `serveros.tpa.bypass-cooldown` | `false` | Bypasses spam and teleport arrival cooldowns. |
 | `serveros.tpa.bypass-toggle` | `op` | Allows sending requests to players who disabled TPA. |
 | `serveros.tpa.admin` | `op` | Full administrative permission for TPA management. |
+
+---
+
+## 4. Warps Permissions (Phase 3)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.warps.use` | `true` | Base permission bundle to view and use public warps. |
+| `serveros.warps.teleport` | `true` | Allows teleporting to accessible warps. |
+| `serveros.warps.list` | `true` | Allows opening the graphical warps menu. |
+| `serveros.warps.info` | `true` | Allows viewing warp metadata. |
+| `serveros.warps.create` | `op` | Allows creating new warps. |
+| `serveros.warps.delete` | `op` | Allows deleting warps. |
+| `serveros.warps.edit` | `op` | Allows editing warp properties in the GUI. |
+| `serveros.warps.teleport.bypass-warmup` | `false` | Bypasses the warp teleport warmup countdown. |
+| `serveros.warps.teleport.bypass-cooldown` | `false` | Bypasses warp arrival cooldowns. |
+| `serveros.warps.limit.<N>` | `false` | Grants maximum creation of N warps (1..100). |
+| `serveros.warps.unlimited` | `false` | Grants unlimited warp creation. |
+| `serveros.warps.admin` | `op` | Administrative permission for full warp management. |
+| `serveros.warps.warp.<name>` | `false` | Access permission for permission-restricted warps. |

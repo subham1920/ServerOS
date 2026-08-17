@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.4.0-SNAPSHOT] - 2026-08-17 (Phase 3)
+
+### Added
+- **Warps Module**:
+  - Domain model `Warp` with UUID, creator metadata, normalized lookup name, authoritative `worldUuid`, icon, description, and access types.
+  - Access control modes: `PUBLIC`, `PERMISSION_RESTRICTED`, `ADMIN_ONLY`.
+  - In-memory `ConcurrentHashMap<String, Warp>` cache with ordered sequential `CompletableFuture` mutation pipeline.
+  - Storage persistence under category `"warps"` via `StorageService`.
+  - Authoritative world UUID resolution: unloads mark warp as `WORLD_UNAVAILABLE` (rendered as Barrier) while preserving coordinates.
+  - GUI-first workflows: `WarpsGui` (54-slot paginated), `WarpEditGui` (admin editor), `WarpConfirmDeleteGui` (modal delete dialog), and `WarpCreationPrompt` (chat session).
+  - Commands: `/warp [name]`, `/warps`, `/setwarp [name]`, `/delwarp [name]`, `/warpinfo <name>`.
+  - Warmup countdown (5s default), positional-only movement cancellation, damage cancellation, and collision safety validation.
+  - Granular permissions (`serveros.warps.use`, `teleport`, `list`, `info`, `create`, `delete`, `edit`, `bypass-warmup`, `bypass-cooldown`, `limit.<N>`, `unlimited`, `admin`, `warp.<name>`).
+  - 20 new pure unit and integration tests (total 79 tests passing).
+  - Module documentation in `docs/modules/warps.md`.
+
+---
+
 ## [0.3.0-SNAPSHOT] - 2026-08-17 (Phase 2)
 
 ### Added

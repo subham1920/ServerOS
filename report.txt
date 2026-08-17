@@ -2,30 +2,32 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-PHASE 2: TPA MODULE COMPLETED
+PHASE 3: WARPS MODULE COMPLETED
 
-1. Domain Architecture & Request State Machine
-   - Model: `net.serveros.modules.tpa.model.TpaRequest` (In-memory domain model).
-   - State Transitions: `AtomicReference<TpaState>` with CAS transitions (`PENDING` -> `ACCEPTED`, `DENIED`, `CANCELLED`, `EXPIRED`), guaranteeing atomic single-winner resolution across concurrent accept/deny/cancel/expire attempts.
-   - Storage Model: In-memory only. Requests are temporary and never persist garbage records to disk databases.
-   - Persistent Preferences: Player `/tptoggle` preference is persisted asynchronously via `StorageService` under category `"preferences"` (`data/preferences/<uuid>.yml`), cached in-memory, and loaded lazily on demand.
+1. Domain Architecture & Persistence
+   - Model: `net.serveros.modules.warps.model.Warp` (Immutable record).
+   - Authoritative World UUID: `worldUuid` uniquely identifies destination worlds. Unloaded/missing worlds are classified as `WORLD_UNAVAILABLE` and displayed with a `BARRIER` icon in GUI, blocking teleportation while preserving the warp coordinates.
+   - Storage Model: Persisted via `StorageService` under category `"warps"` as `data/warps/<normalizedName>.yml` (or JSON/database).
+   - In-Memory Cache: `ConcurrentHashMap<String, Warp>` providing zero disk I/O on GUI open and command execution.
+   - Sequential Mutation Pipeline: `CompletableFuture<Void>` mutation pipeline in `WarpService` to eliminate concurrent write races during rapid admin edits and creations.
 
-2. GUI-First User Experience & Context Separation
-   - Online Player Picker (`TpaPlayerSelectionGui`): Paginated GUI with player heads (`SkullMeta`) for `/tpa` and `/tpahere` without arguments.
-   - Incoming Requests Viewer (`TpaIncomingRequestsGui`): Displays incoming pending requests with dynamic expiration timer, Left-Click [✔ Accept], and Right-Click [✖ Deny] actions.
-   - Outgoing Requests Viewer (`TpaOutgoingRequestsGui`): Displays outgoing requests sent by the viewer with click-to-cancel controls.
+2. GUI-First Workflows & Context Separation
+   - Warps Browser (`WarpsGui`): 54-slot paginated GUI displaying accessible warps with custom icons, display names, descriptions, world/coordinates, access indicators, and safety status. Left-Click initiates teleport warmup; Right-Click opens `WarpEditGui`.
+   - Admin Editor (`WarpEditGui`): Management modal allowing authorized players to update warp location to current position, cycle or select held item icon, toggle access mode (`PUBLIC` -> `PERMISSION_RESTRICTED` -> `ADMIN_ONLY`), or delete.
+   - Deletion Modal (`WarpConfirmDeleteGui`): Modal confirmation protecting against accidental deletion.
+   - Creation Session (`WarpCreationPrompt`): Interactive chat-driven creation session with timeout and cancellation protection.
 
 3. Teleportation Warmup, Safety & Cooldowns
-   - Warmup Scheduler (`TpaTeleportService`): Configurable 5s countdown with live notifications. Bypassed by `serveros.tpa.bypass-warmup`.
-   - Positional Movement Cancellation (`TpaTeleportListener`): Positional displacement tracking ($\Delta x^2 + \Delta y^2 + \Delta z^2 > \text{threshold}^2$), completely ignoring yaw/pitch head rotations.
+   - Warmup Countdown (`WarpTeleportService`): Configurable 5s countdown with live notices. Bypassed by `serveros.warps.teleport.bypass-warmup`.
+   - Positional Movement Cancellation (`WarpTeleportListener`): Positional displacement tracking ($\Delta x^2 + \Delta y^2 + \Delta z^2 > \text{threshold}^2$), completely ignoring yaw/pitch head rotations.
    - Damage / Death / Disconnect Cancellation: Immediately cleans up active warmup tasks on damage, death, or quit.
-   - Reusable Collision Clearance Validator: Reuses `LocationService` (`TeleportSafetyStatus`) in core, checking feet/head clearance, ground solidity, world min/max height bounds, lava, and fire.
-   - Cooldown Application: Applies configurable cooldown (30s) to the player who actually teleports upon successful arrival.
+   - Collision Clearance Validator: Reuses `LocationService` (`TeleportSafetyStatus`) in core, checking feet/head clearance, ground solidity, world boundaries, lava, and fire.
+   - Cooldown Application: Applies configurable arrival cooldown (0s default) upon successful teleport arrival.
 
 4. Commands & Permissions
-   - Commands: `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, `/tpcancel`, `/tptoggle`.
-   - Granular Permissions: `serveros.tpa.use`, `serveros.tpa.send`, `serveros.tpa.here`, `serveros.tpa.accept`, `serveros.tpa.deny`, `serveros.tpa.cancel`, `serveros.tpa.toggle`, `serveros.tpa.bypass-warmup`, `serveros.tpa.bypass-cooldown`, `serveros.tpa.bypass-toggle`, and `serveros.tpa.admin`.
+   - Commands: `/warp [name]`, `/warps`, `/setwarp [name]`, `/delwarp [name]`, `/warpinfo <name>`.
+   - Granular Permissions: `serveros.warps.use`, `teleport`, `list`, `info`, `create`, `delete`, `edit`, `bypass-warmup`, `bypass-cooldown`, `limit.<N>`, `unlimited`, `admin`, `warp.<name>`.
 
 5. Automated Verification
-   - 59/59 automated unit and integration tests passing.
+   - 79/79 automated unit and integration tests passing.
    - Clean compilation on Java 25 (OpenJDK 25.0.4+7 LTS) targeting Paper 26.2 and Spigot 26.2.

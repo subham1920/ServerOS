@@ -1,0 +1,52 @@
+# ==============================================================================
+# ServerOS - Warps Module Configuration
+# ==============================================================================
+
+warps:
+  # Default limit on number of warps a player can create
+  default-limit: 10
+
+  # Maximum allowed length of a warp display name
+  max-name-length: 32
+
+  # Warmup delay in seconds before teleporting to a warp
+  teleport-delay-seconds: 5
+
+  # Whether positional movement cancels the teleport countdown
+  cancel-on-movement: true
+
+  # Positional displacement threshold in blocks (ignoring yaw/pitch head rotation)
+  movement-threshold: 0.1
+
+  # Whether taking damage cancels the teleport countdown
+  cancel-on-damage: true
+
+  # Teleport arrival cooldown in seconds (0 = disabled)
+  cooldown-seconds: 0.0
+
+  # GUI Configuration
+  gui:
+    enabled: true
+    default-icon: "ENDER_PEARL"
+
+  # Notification and Audio Settings
+  notifications:
+    sounds:
+      teleport-started:
+        enabled: true
+        sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      teleport-success:
+        enabled: true
+        sound: "ENTITY_PLAYER_TELEPORT"
+      teleport-cancelled:
+        enabled: true
+        sound: "UI_BUTTON_CLICK"
+      warp-created:
+        enabled: true
+        sound: "BLOCK_NOTE_BLOCK_BELL"
+      warp-deleted:
+        enabled: true
+        sound: "BLOCK_DISPENSER_FAIL"
+      unsafe-destination:
+        enabled: true
+        sound: "ENTITY_VILLAGER_NO"

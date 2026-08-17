@@ -34,6 +34,12 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - 1-second centralized expiration scheduler with audio/text notifications.
   - Persistent `/tptoggle` preferences with in-memory caching.
   - Warmup countdown with rotation-invariant positional movement cancellation.
+- **Phase 3: Warps Module**:
+  - GUI-first paginated warps browser (`/warps`, `/warp`).
+  - Admin management modal (`WarpEditGui`) and deletion confirmation (`WarpConfirmDeleteGui`).
+  - Access control modes (`PUBLIC`, `PERMISSION_RESTRICTED`, `ADMIN_ONLY`).
+  - Authoritative world UUID identity with safe `WORLD_UNAVAILABLE` persistence and recovery.
+  - Shared destination hazard checks and warmup countdown.
 
 ---
 

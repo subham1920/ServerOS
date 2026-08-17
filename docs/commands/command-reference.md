@@ -43,3 +43,15 @@ Permission: `serveros.admin`
 | `/tpdeny [player]` | `tpno` | `serveros.tpa.deny` | Denies pending teleport request (or opens incoming requests GUI if multiple). |
 | `/tpcancel [player]` | `tpabort` | `serveros.tpa.cancel` | Cancels outgoing request/warmup (or opens outgoing requests GUI if multiple). |
 | `/tptoggle` | `tpatoggle` | `serveros.tpa.toggle` | Toggles whether you accept incoming teleport requests. |
+
+---
+
+## 4. Warps Commands (Phase 3)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/warp [name]` | — | `serveros.warps.teleport` | Teleports to the named warp or opens the Warps GUI if no argument is provided. |
+| `/warps` | `warplist`, `listwarps` | `serveros.warps.list` | Opens the paginated graphical Warps menu. |
+| `/setwarp [name]` | `createwarp` | `serveros.warps.create` | Creates a new warp at current position or opens creation workflow. |
+| `/delwarp [name]` | `deletewarp`, `remwarp` | `serveros.warps.delete` | Deletes a warp or opens deletion workflow in GUI. |
+| `/warpinfo <name>` | `winfo` | `serveros.warps.info` | Displays detailed metadata and safety status for a warp. |

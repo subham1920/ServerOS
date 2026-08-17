@@ -67,6 +67,30 @@ commands:
     aliases: [tpatoggle]
     permission: serveros.tpa.toggle
     usage: /tptoggle
+  warp:
+    description: Teleport to a server warp or open the warps menu.
+    permission: serveros.warps.teleport
+    usage: /warp [name]
+  warps:
+    description: Open the GUI warps menu.
+    aliases: [warplist, listwarps]
+    permission: serveros.warps.list
+    usage: /warps
+  setwarp:
+    description: Create a new server warp.
+    aliases: [createwarp]
+    permission: serveros.warps.create
+    usage: /setwarp [name]
+  delwarp:
+    description: Delete a server warp.
+    aliases: [deletewarp, remwarp]
+    permission: serveros.warps.delete
+    usage: /delwarp [name]
+  warpinfo:
+    description: Display detailed information for a warp.
+    aliases: [winfo]
+    permission: serveros.warps.info
+    usage: /warpinfo <name>
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -78,6 +102,7 @@ permissions:
       serveros.info: true
       serveros.homes.admin: true
       serveros.tpa.admin: true
+      serveros.warps.admin: true
   serveros.reload:
     description: Allows reloading ServerOS configuration.
     default: op
@@ -184,3 +209,46 @@ permissions:
       serveros.tpa.bypass-warmup: true
       serveros.tpa.bypass-cooldown: true
       serveros.tpa.bypass-toggle: true
+  serveros.warps.use:
+    description: Base permission to view and use public warps.
+    default: true
+    children:
+      serveros.warps.teleport: true
+      serveros.warps.list: true
+      serveros.warps.info: true
+  serveros.warps.teleport:
+    description: Allows teleporting to accessible warps.
+    default: true
+  serveros.warps.list:
+    description: Allows opening the graphical warps menu.
+    default: true
+  serveros.warps.info:
+    description: Allows viewing detailed warp metadata.
+    default: true
+  serveros.warps.create:
+    description: Allows creating new warps.
+    default: op
+  serveros.warps.delete:
+    description: Allows deleting warps.
+    default: op
+  serveros.warps.edit:
+    description: Allows editing warp properties in the GUI.
+    default: op
+  serveros.warps.teleport.bypass-warmup:
+    description: Bypasses the warp teleport warmup countdown.
+    default: false
+  serveros.warps.teleport.bypass-cooldown:
+    description: Bypasses warp arrival cooldowns.
+    default: false
+  serveros.warps.unlimited:
+    description: Grants unlimited warp creation.
+    default: false
+  serveros.warps.admin:
+    description: Administrative permission for full warp management.
+    default: op
+    children:
+      serveros.warps.create: true
+      serveros.warps.delete: true
+      serveros.warps.edit: true
+      serveros.warps.teleport.bypass-warmup: true
+      serveros.warps.teleport.bypass-cooldown: true

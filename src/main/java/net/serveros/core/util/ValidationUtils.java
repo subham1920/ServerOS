@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 public final class ValidationUtils {
 
     private static final Pattern PLAYER_NAME_PATTERN = Pattern.compile("^[a-zA-Z0-9_]{3,16}$");
-    private static final Pattern SAFE_KEY_PATTERN = Pattern.compile("^[a-zA-Z0-9_\\-\\.]+$");
+    private static final Pattern SAFE_KEY_PATTERN = Pattern.compile("^[a-zA-Z0-9_\\-\\.\\s]+$");
     private static final double MAX_WORLD_COORD = 30_000_000.0;
 
     private ValidationUtils() {

@@ -11,7 +11,7 @@ modules:
   tpa:
     enabled: true
   warps:
-    enabled: false
+    enabled: true
   player-management:
     enabled: false
   inventory:

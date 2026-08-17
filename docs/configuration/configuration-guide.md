@@ -34,7 +34,7 @@ modules:
   tpa:
     enabled: true
   warps:
-    enabled: false
+    enabled: true
 ```
 
 ---
@@ -91,6 +91,42 @@ tpa:
       cancelled:
         enabled: true
         sound: "UI_BUTTON_CLICK"
+```
+
+### `modules/warps.yml`
+Controls the Warps module:
+```yaml
+warps:
+  default-limit: 10
+  max-name-length: 32
+  teleport-delay-seconds: 5
+  cancel-on-movement: true
+  movement-threshold: 0.1
+  cancel-on-damage: true
+  cooldown-seconds: 0.0
+  gui:
+    enabled: true
+    default-icon: "ENDER_PEARL"
+  notifications:
+    sounds:
+      teleport-started:
+        enabled: true
+        sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      teleport-success:
+        enabled: true
+        sound: "ENTITY_PLAYER_TELEPORT"
+      teleport-cancelled:
+        enabled: true
+        sound: "UI_BUTTON_CLICK"
+      warp-created:
+        enabled: true
+        sound: "BLOCK_NOTE_BLOCK_BELL"
+      warp-deleted:
+        enabled: true
+        sound: "BLOCK_DISPENSER_FAIL"
+      unsafe-destination:
+        enabled: true
+        sound: "ENTITY_VILLAGER_NO"
 ```
 
 ---

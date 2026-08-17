@@ -40,7 +40,18 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
     - 14 New Pure Unit & Integration Tests (Total 59/59 tests passing)
     - Complete documentation under docs/
 
-[ ] Phase 3: Warps Module
+[X] Phase 3: Warps Module
+    - Immutable Warp domain model with authoritative worldUuid, normalized name, icon, description, and access types
+    - Access control modes: PUBLIC, PERMISSION_RESTRICTED, ADMIN_ONLY
+    - WarpService with in-memory ConcurrentHashMap cache, ordered sequential CompletableFuture mutation pipeline, and async persistence
+    - Authoritative world UUID resolution: unloads mark warp as WORLD_UNAVAILABLE without deleting coordinates
+    - Shared core TeleportSafetyStatus & LocationService destination hazard checks
+    - WarpTeleportService with 5s warmup, rotation-invariant positional movement cancellation, damage listener, and cooldowns
+    - GUI-first workflows: WarpsGui (54-slot paginated), WarpEditGui (admin editor), WarpConfirmDeleteGui (modal confirmation), WarpCreationPrompt (chat wizard)
+    - Commands: /warp, /warps, /setwarp, /delwarp, /warpinfo
+    - 20 New Pure Unit & Integration Tests (Total 79/79 tests passing)
+    - Complete documentation under docs/
+
 [ ] Phase 4: Player Management Module
 [ ] Phase 5: Inventory Viewer Module
 [ ] Phase 6: Staff Mode Module

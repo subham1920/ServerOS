@@ -23,7 +23,8 @@ ServerOS/
 │   ├── modules/
 │   │   ├── module-lifecycle.md
 │   │   ├── homes.md
-│   │   └── tpa.md
+│   │   ├── tpa.md
+│   │   └── warps.md
 │   ├── integrations/
 │   │   └── vault-and-luckperms.md
 │   └── development/
@@ -115,29 +116,52 @@ ServerOS/
 │   │   │       │   └── service/
 │   │   │       │       ├── HomeService.java
 │   │   │       │       └── HomeTeleportService.java
-│   │   │       └── tpa/
-│   │   │           ├── TpaModule.java
+│   │   │       ├── tpa/
+│   │   │       │   ├── TpaModule.java
+│   │   │       │   ├── command/
+│   │   │       │   │   ├── TpAcceptCommand.java
+│   │   │       │   │   ├── TpCancelCommand.java
+│   │   │       │   │   ├── TpDenyCommand.java
+│   │   │       │   │   ├── TpToggleCommand.java
+│   │   │       │   │   ├── TpaCommand.java
+│   │   │       │   │   └── TpaHereCommand.java
+│   │   │       │   ├── gui/
+│   │   │       │   │   ├── TpaIncomingRequestsGui.java
+│   │   │       │   │   ├── TpaOutgoingRequestsGui.java
+│   │   │       │   │   └── TpaPlayerSelectionGui.java
+│   │   │       │   ├── listener/
+│   │   │       │   │   └── TpaTeleportListener.java
+│   │   │       │   ├── model/
+│   │   │       │   │   ├── TpaRequest.java
+│   │   │       │   │   ├── TpaResult.java
+│   │   │       │   │   ├── TpaState.java
+│   │   │       │   │   └── TpaType.java
+│   │   │       │   └── service/
+│   │   │       │       ├── TpaService.java
+│   │   │       │       └── TpaTeleportService.java
+│   │   │       └── warps/
+│   │   │           ├── WarpsModule.java
 │   │   │           ├── command/
-│   │   │           │   ├── TpAcceptCommand.java
-│   │   │           │   ├── TpCancelCommand.java
-│   │   │           │   ├── TpDenyCommand.java
-│   │   │           │   ├── TpToggleCommand.java
-│   │   │           │   ├── TpaCommand.java
-│   │   │           │   └── TpaHereCommand.java
+│   │   │           │   ├── DelWarpCommand.java
+│   │   │           │   ├── SetWarpCommand.java
+│   │   │           │   ├── WarpCommand.java
+│   │   │           │   ├── WarpInfoCommand.java
+│   │   │           │   └── WarpsCommand.java
 │   │   │           ├── gui/
-│   │   │           │   ├── TpaIncomingRequestsGui.java
-│   │   │           │   ├── TpaOutgoingRequestsGui.java
-│   │   │           │   └── TpaPlayerSelectionGui.java
+│   │   │           │   ├── WarpConfirmDeleteGui.java
+│   │   │           │   ├── WarpCreationPrompt.java
+│   │   │           │   ├── WarpEditGui.java
+│   │   │           │   └── WarpsGui.java
 │   │   │           ├── listener/
-│   │   │           │   └── TpaTeleportListener.java
+│   │   │           │   └── WarpTeleportListener.java
 │   │   │           ├── model/
-│   │   │           │   ├── TpaRequest.java
-│   │   │           │   ├── TpaResult.java
-│   │   │           │   ├── TpaState.java
-│   │   │           │   └── TpaType.java
+│   │   │           │   ├── Warp.java
+│   │   │           │   ├── WarpAccessType.java
+│   │   │           │   ├── WarpResult.java
+│   │   │           │   └── WarpStatus.java
 │   │   │           └── service/
-│   │   │               ├── TpaService.java
-│   │   │               └── TpaTeleportService.java
+│   │   │               ├── WarpService.java
+│   │   │               └── WarpTeleportService.java
 │   │   └── resources/
 │   │       ├── config.yml
 │   │       ├── messages.yml
@@ -145,7 +169,8 @@ ServerOS/
 │   │       ├── plugin.yml
 │   │       └── modules/
 │   │           ├── homes.yml
-│   │           └── tpa.yml
+│   │           ├── tpa.yml
+│   │           └── warps.yml
 │   └── test/
 │       └── java/net/serveros/
 │           ├── config/
@@ -175,13 +200,24 @@ ServerOS/
 │               │   └── integration/
 │               │       ├── HomeSafetyValidationTest.java
 │               │       └── HomeServiceConcurrencyTest.java
-│               └── tpa/
+│               ├── tpa/
+│               │   ├── unit/
+│               │   │   ├── TpaCooldownTest.java
+│               │   │   ├── TpaExpirationTest.java
+│               │   │   ├── TpaRequestModelTest.java
+│               │   │   └── TpaStateTransitionTest.java
+│               │   └── integration/
+│               │       ├── TpaServiceConcurrencyTest.java
+│               │       ├── TpaTeleportSafetyTest.java
+│               │       └── TpaTogglePersistenceTest.java
+│               └── warps/
 │                   ├── unit/
-│                   │   ├── TpaCooldownTest.java
-│                   │   ├── TpaExpirationTest.java
-│                   │   ├── TpaRequestModelTest.java
-│                   │   └── TpaStateTransitionTest.java
+│                   │   ├── WarpLimitResolutionTest.java
+│                   │   ├── WarpModelTest.java
+│                   │   ├── WarpPaginationTest.java
+│                   │   ├── WarpStatusTest.java
+│                   │   └── WarpValidationTest.java
 │                   └── integration/
-│                       ├── TpaServiceConcurrencyTest.java
-│                       ├── TpaTeleportSafetyTest.java
-│                       └── TpaTogglePersistenceTest.java
+│                       ├── WarpServiceConcurrencyTest.java
+│                       ├── WarpStorageTest.java
+│                       └── WarpTeleportSafetyTest.java
