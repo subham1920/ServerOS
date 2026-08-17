@@ -21,7 +21,7 @@ modules:
   ranks:
     enabled: true
   tablist:
-    enabled: false
+    enabled: true
   scoreboard:
     enabled: false
   chat:

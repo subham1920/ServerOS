@@ -119,4 +119,13 @@ Permission: `serveros.admin`
 | `/permission <player\|rank> <target> <node> <allow\|deny\|unset>` | `permissions`, `perm`, `perms` | `serveros.ranks.permissions.edit` | Modifies player or rank permission nodes. |
 | `/permissions [player]` | | `serveros.ranks.permissions.view` | Opens the 54-slot PermissionInspectorGui. |
 
+---
 
+## 9. Tablist Commands (Phase 8)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/tablist` | `tab` | `serveros.tablist.use` | Opens the 36-slot Tablist Settings GUI. |
+| `/tablist reload` | | `serveros.tablist.admin` | Hot-reloads `modules/tablist.yml` and refreshes all online players. |
+| `/tablist preview` | | `serveros.tablist.preview` | Pushes a formatted tablist header and footer preview to the caller. |
+| `/tablist debug` | | `serveros.tablist.admin` | Displays internal sorting modes and active tablist metrics. |

@@ -1,0 +1,61 @@
+# ================================================================================
+# SERVEROS — TABLIST CONFIGURATION
+# ================================================================================
+
+tablist:
+  # Whether the Tablist module is enabled
+  enabled: true
+
+  header:
+    # Whether the header is sent to players
+    enabled: true
+    # Header lines (supports Adventure MiniMessage formatting and placeholders)
+    lines:
+      - "<gradient:#00c6ff:#0072ff><bold>ServerOS Network</bold></gradient>"
+      - "<gray>Welcome back, <yellow><player></yellow>!</gray>"
+      - ""
+
+  footer:
+    # Whether the footer is sent to players
+    enabled: true
+    # Footer lines (supports Adventure MiniMessage formatting and placeholders)
+    lines:
+      - ""
+      - "<gray>Online: <green><visible_players></green><dark_gray>/</dark_gray><white><max_players></white> <dark_gray>•</dark_gray> Ping: <yellow><ping>ms</yellow> <dark_gray>•</dark_gray> TPS: <green><server_tps></green></gray>"
+      - "<dark_gray>play.yourserver.net</dark_gray>"
+
+  player-list:
+    # Formatting pattern for player names in tab
+    # Placeholders: <rank_prefix>, <display_name>, <player>, <rank_suffix>, <rank>, <rank_weight>, <ping>, <world>
+    name-format: "<rank_prefix><display_name><rank_suffix>"
+    # Show connection ping directly inside the tablist player name
+    show-ping: false
+    ping-format: " <dark_gray>(<yellow><ping>ms</yellow><dark_gray>)</dark_gray>"
+    sorting:
+      # Whether client-side tablist ordering is enabled
+      enabled: true
+      # Sorting modes: RANK_DESCENDING, RANK_ASCENDING, ALPHABETICAL, STAFF_FIRST
+      mode: "RANK_DESCENDING"
+
+  staff:
+    indicator:
+      # Show staff indicator prefix in tab for active staff members
+      enabled: true
+      text: "<red>[STAFF]</red> "
+
+  vanished:
+    indicator:
+      # Show vanished indicator prefix in tab for viewers authorized to see vanished staff
+      enabled: true
+      text: "<gray>[V]</gray> "
+
+  animation:
+    # Enable multi-frame animated headers/footers
+    enabled: false
+    interval-ticks: 20
+    header-frames: []
+    footer-frames: []
+
+  update-intervals:
+    # Interval in ticks for updating dynamic ping, TPS, and player counts in header/footer
+    ping-and-counts-ticks: 100

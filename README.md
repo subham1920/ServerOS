@@ -71,8 +71,14 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Deterministic 9-step internal permission evaluation engine with wildcard expansion and DAG cycle validation.
   - Min-heap scheduled one-shot timer + lazy expiration for temporary rank assignments.
   - Centralized server-side authority validation (`RankAuthorizationService`) enforcing $\text{actorAuthority} > \text{targetAuthority}$ and $\text{actorAuthority} > \text{rankWeight}$.
-  - Full GUI administrative suite (`RanksGui`, `RankEditorGui`, `RankPermissionsGui`, `RankInheritanceGui`, `PlayerRankGui`, `PermissionInspectorGui`, `ConfirmRankDeleteGui`).
-  - Persistent security audit logging (`RankAuditService`) and real-time LuckPerms `EventBus` cache invalidation.
+- **Phase 8: Tablist Module**:
+  - High-performance, GUI-administered player list and tab formatting platform.
+  - Native Paper 26.2 client-side tablist ordering via `player.setPlayerListOrder(int)` with 100% Scoreboard decoupling (zero scoreboard team pollution or collision).
+  - Deterministic mathematical order calculation (`TablistOrderCalculator`) for rank weight descending, ascending, staff-first, and alphabetical modes.
+  - Multi-line MiniMessage header and footer rendering with per-viewer dynamic placeholders (`<player>`, `<ping>`, `<world>`, `<online_players>`, `<visible_players>`, `<server_tps>`).
+  - Strict Phase 6 Vanish integration ensuring vanished staff are completely hidden from ordinary players and accurately omitted from `<visible_players>` counts.
+  - Staff indicator badges (`[STAFF]`) and vanity tags (`[V]`) visible only to authorized viewers.
+  - 36-slot administrative configuration GUI (`TablistSettingsGui`) and `/tablist` management commands.
 
 ---
 

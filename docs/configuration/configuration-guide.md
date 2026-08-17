@@ -268,10 +268,44 @@ ranks:
         pitch: 0.8
 ```
 
+### `modules/tablist.yml`
+Controls Player List & Tab formatting:
+```yaml
+tablist:
+  enabled: true
+  header:
+    enabled: true
+    lines:
+      - "<gradient:#00c6ff:#0072ff><bold>ServerOS Network</bold></gradient>"
+      - "<gray>Welcome back, <yellow><player></yellow>!</gray>"
+      - ""
+  footer:
+    enabled: true
+    lines:
+      - ""
+      - "<gray>Online: <green><visible_players></green><dark_gray>/</dark_gray><white><max_players></white> <dark_gray>•</dark_gray> Ping: <yellow><ping>ms</yellow> <dark_gray>•</dark_gray> TPS: <green><server_tps></green></gray>"
+      - "<dark_gray>play.yourserver.net</dark_gray>"
+  player-list:
+    name-format: "<rank_prefix><display_name><rank_suffix>"
+    show-ping: false
+    sorting:
+      enabled: true
+      mode: "RANK_DESCENDING" # RANK_DESCENDING, RANK_ASCENDING, ALPHABETICAL, STAFF_FIRST
+  staff:
+    indicator:
+      enabled: true
+      text: "<red>[STAFF]</red> "
+  vanished:
+    indicator:
+      enabled: true
+      text: "<gray>[V]</gray> "
+```
+
 ---
 
 ## 3. Hot Reloading
 
 Run `/serveros reload` to hot-reload all configuration files and notify active modules.
+
 
 

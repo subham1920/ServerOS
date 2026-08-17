@@ -251,6 +251,11 @@ commands:
     aliases: [permissions, perm, perms]
     permission: serveros.ranks.permissions.view
     usage: /permission <player|rank> <target> <node> <allow|deny|unset>
+  tablist:
+    description: Manages and previews the Tablist module.
+    aliases: [tab]
+    permission: serveros.tablist.use
+    usage: /tablist [reload|preview|debug|gui]
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -679,3 +684,23 @@ permissions:
       serveros.ranks.inheritance.view: true
       serveros.ranks.inheritance.edit: true
       serveros.ranks.bypass-hierarchy: true
+  serveros.tablist.use:
+    description: Allows accessing the Tablist settings GUI.
+    default: op
+  serveros.tablist.admin:
+    description: Allows reloading and debugging the Tablist module.
+    default: op
+  serveros.tablist.preview:
+    description: Allows previewing Tablist templates.
+    default: op
+  serveros.tablist.bypass:
+    description: Bypasses Tablist visibility filters.
+    default: op
+  serveros.tablist.all:
+    description: Full access to all Tablist permissions.
+    default: op
+    children:
+      serveros.tablist.use: true
+      serveros.tablist.admin: true
+      serveros.tablist.preview: true
+      serveros.tablist.bypass: true

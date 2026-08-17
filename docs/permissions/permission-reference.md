@@ -161,4 +161,14 @@
 | `serveros.ranks.bypass-hierarchy` | `op` | Allows bypassing staff hierarchy restrictions for rank administration. |
 | `serveros.ranks.admin` | `op` | Master administration permission for all Rank operations. |
 
+---
 
+## 9. Tablist Permissions (Phase 8)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.tablist.use` | `op` | Allows opening the Tablist settings GUI (`/tablist`). |
+| `serveros.tablist.admin` | `op` | Allows reloading and debugging Tablist (`/tablist reload`, `/tablist debug`). |
+| `serveros.tablist.preview` | `op` | Allows previewing Tablist header/footer formatting (`/tablist preview`). |
+| `serveros.tablist.bypass` | `op` | Bypasses Tablist visibility restrictions. |
+| `serveros.tablist.all` | `op` | Master administration wildcard permission for all Tablist features. |

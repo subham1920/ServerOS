@@ -292,3 +292,16 @@ ranks:
     cannot-assign-higher-rank: "<red>Hierarchy restriction: You cannot assign a rank with weight equal to or higher than your own authority, or to a target with equal/higher authority.</red>"
     cannot-remove-higher-rank: "<red>Hierarchy restriction: You cannot remove a rank from a player with equal or higher authority.</red>"
     cannot-edit-user-permissions: "<red>Hierarchy restriction: You cannot modify permissions for a player with equal or higher authority.</red>"
+
+# ==============================================================================
+# TABLIST MESSAGES
+# ==============================================================================
+tablist:
+  usage: "<yellow>Usage: /tablist [reload|preview|debug|gui]</yellow>"
+  reload:
+    success: "<green>Tablist configuration reloaded and refreshed for all online players.</green>"
+  preview:
+    sent: "<green>Tablist preview pushed to your client.</green>"
+    console-not-supported: "<red>Console cannot receive a visual tablist preview.</red>"
+  debug:
+    info: "<gold>=== ServerOS Tablist Debug ===</gold><newline><gray>Enabled: <yellow><enabled></yellow> | Sort Mode: <yellow><sort_mode></yellow> | TPS: <yellow><tps></yellow> | Online: <yellow><online></yellow></gray>"

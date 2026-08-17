@@ -5,6 +5,22 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0-SNAPSHOT] - 2026-08-17 (Phase 8)
+
+### Added
+- **Tablist Module**:
+  - High-performance, GUI-administered player list and tab formatting system.
+  - Native Paper 26.2 client-side tablist ordering via `player.setPlayerListOrder(int)` with 100% Scoreboard decoupling (zero scoreboard team pollution or collision).
+  - Deterministic mathematical order calculator (`TablistOrderCalculator`) for `RANK_DESCENDING`, `RANK_ASCENDING`, `STAFF_FIRST`, and `ALPHABETICAL` modes.
+  - Multi-line MiniMessage header and footer rendering with per-viewer dynamic placeholders (`<player>`, `<ping>`, `<world>`, `<online_players>`, `<visible_players>`, `<server_tps>`).
+  - Strict Phase 6 Vanish integration ensuring vanished staff are completely hidden from ordinary players and accurately omitted from `<visible_players>` counts.
+  - Staff indicator badges (`[STAFF]`) and vanity tags (`[V]`) visible only to authorized viewers.
+  - 36-slot administrative configuration GUI (`TablistSettingsGui`) and `/tablist` management commands.
+  - 21 new automated unit and integration tests (total 206 tests passing).
+  - Module documentation in `docs/modules/tablist.md`.
+
+---
+
 ## [0.8.0-SNAPSHOT] - 2026-08-17 (Phase 7)
 
 ### Added
