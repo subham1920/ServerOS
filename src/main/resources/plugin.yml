@@ -223,6 +223,34 @@ commands:
     aliases: [stools]
     permission: serveros.staff.mode
     usage: /stafftools
+  ranks:
+    description: Opens the Ranks GUI or manages server ranks.
+    aliases: [groups]
+    permission: serveros.ranks.use
+    usage: /ranks [create <id> <weight>]
+  rank:
+    description: Displays or manages a player's rank.
+    permission: serveros.ranks.view
+    usage: /rank [player]
+  setrank:
+    description: Assigns a rank to a player permanently or temporarily.
+    permission: serveros.ranks.assign
+    usage: /setrank <player> <rank> [duration]
+  delrank:
+    description: Removes an assigned rank from a player.
+    aliases: [removerank]
+    permission: serveros.ranks.remove
+    usage: /delrank <player> <rank>
+  rankinfo:
+    description: Displays detailed metadata and permissions for a rank.
+    aliases: [groupinfo]
+    permission: serveros.ranks.view
+    usage: /rankinfo <rank>
+  permission:
+    description: Manages player or rank permissions.
+    aliases: [permissions, perm, perms]
+    permission: serveros.ranks.permissions.view
+    usage: /permission <player|rank> <target> <node> <allow|deny|unset>
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -238,6 +266,7 @@ permissions:
       serveros.players.admin: true
       serveros.inventory.admin: true
       serveros.staff.admin: true
+      serveros.ranks.admin: true
   serveros.reload:
     description: Allows reloading ServerOS configuration.
     default: op
@@ -598,3 +627,55 @@ permissions:
       serveros.staff.players: true
       serveros.staff.notifications: true
       serveros.staff.settings: true
+  serveros.ranks.use:
+    description: Allows opening the Ranks GUI.
+    default: op
+  serveros.ranks.view:
+    description: Allows viewing rank information and player ranks.
+    default: true
+  serveros.ranks.create:
+    description: Allows creating new ranks.
+    default: op
+  serveros.ranks.edit:
+    description: Allows editing rank attributes, display names, and colors.
+    default: op
+  serveros.ranks.delete:
+    description: Allows deleting ranks and migrating members.
+    default: op
+  serveros.ranks.assign:
+    description: Allows assigning ranks to players permanently or temporarily.
+    default: op
+  serveros.ranks.remove:
+    description: Allows removing rank assignments from players.
+    default: op
+  serveros.ranks.permissions.view:
+    description: Allows inspecting permissions of ranks and players.
+    default: op
+  serveros.ranks.permissions.edit:
+    description: Allows modifying permission nodes on ranks and players.
+    default: op
+  serveros.ranks.inheritance.view:
+    description: Allows viewing rank inheritance hierarchies.
+    default: op
+  serveros.ranks.inheritance.edit:
+    description: Allows modifying rank inheritance trees.
+    default: op
+  serveros.ranks.bypass-hierarchy:
+    description: Allows bypassing staff hierarchy restrictions for rank administration.
+    default: op
+  serveros.ranks.admin:
+    description: Master administration permission for all Rank operations.
+    default: op
+    children:
+      serveros.ranks.use: true
+      serveros.ranks.view: true
+      serveros.ranks.create: true
+      serveros.ranks.edit: true
+      serveros.ranks.delete: true
+      serveros.ranks.assign: true
+      serveros.ranks.remove: true
+      serveros.ranks.permissions.view: true
+      serveros.ranks.permissions.edit: true
+      serveros.ranks.inheritance.view: true
+      serveros.ranks.inheritance.edit: true
+      serveros.ranks.bypass-hierarchy: true

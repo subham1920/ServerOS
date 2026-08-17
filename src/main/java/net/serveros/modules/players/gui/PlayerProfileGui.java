@@ -150,6 +150,20 @@ public class PlayerProfileGui {
             historyGui.open(viewer, profile.uuid(), profile.username(), 0);
         }));
 
+        // Slot 26: Manage Rank & Permissions (Optional Integration)
+        var optRanks = plugin.getModuleManager().getModule("ranks");
+        if (optRanks.isPresent() && optRanks.get() instanceof net.serveros.modules.ranks.RanksModule rankMod) {
+            boolean canRank = plugin.getPermissionService().hasPermission(viewer, "serveros.ranks.assign") || viewer.isOp();
+            gui.setButton(26, createButton(Material.NETHER_STAR, "<gold><bold>Rank & Permissions</bold></gold>", canRank, "Assign or inspect player rank and permissions", ctx -> {
+                new net.serveros.modules.ranks.gui.PlayerRankGui(
+                        plugin,
+                        rankMod.getRankService(),
+                        profile.uuid(),
+                        profile.username()
+                ).open(viewer);
+            }));
+        }
+
         // Slot 31: Back to Player List
         ItemStack back = createItem(Material.ARROW, "<aqua>« Back to Player List</aqua>");
         gui.setButton(31, GuiButton.of(back, ctx -> playerListGui.open(viewer, 0)));
@@ -169,6 +183,11 @@ public class PlayerProfileGui {
             List<Component> lore = new ArrayList<>();
             lore.add(Component.empty());
             lore.add(plugin.getMessageService().parseRaw("<gray>Status: " + (isOnline ? "<green>ONLINE</green>" : "<red>OFFLINE</red>") + "</gray>"));
+            if (isOnline) {
+                String group = plugin.getPermissionService().getPrimaryGroup(target);
+                int auth = authorityService.getAuthority(target);
+                lore.add(plugin.getMessageService().parseRaw("<gray>Rank: <gold>" + group + "</gold> <dark_gray>(Authority: " + auth + ")</dark_gray></gray>"));
+            }
             lore.add(plugin.getMessageService().parseRaw("<gray>UUID: <dark_gray>" + profile.uuid() + "</dark_gray></gray>"));
 
             boolean canSeeIp = plugin.getPermissionService().hasPermission(viewer, "serveros.players.info.ip") || viewer.isOp();

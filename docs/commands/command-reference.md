@@ -105,3 +105,18 @@ Permission: `serveros.admin`
 | `/spectate [player]` | `spec` | `serveros.staff.spectate` | Spectates target player first-person camera or exits spectator mode. |
 | `/stafftools` | `stools` | `serveros.staff.mode` | Re-equips session-scoped PDC staff hotbar tools. |
 
+---
+
+## 8. Ranks & Permissions Commands
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/ranks [create <id> <weight>]` | `groups` | `serveros.ranks.use` | Opens the 54-slot Ranks GUI or creates a new rank. |
+| `/rank [player]` | | `serveros.ranks.view` | Shows rank info or opens the 36-slot PlayerRankGui. |
+| `/setrank <player> <rank> [duration]` | | `serveros.ranks.assign` | Assigns a rank to a player permanently or temporarily. |
+| `/delrank <player> <rank>` | `removerank` | `serveros.ranks.remove` | Removes a player's assigned rank and resets to default. |
+| `/rankinfo <rank>` | `groupinfo` | `serveros.ranks.view` | Displays detailed metadata and permissions for a rank. |
+| `/permission <player\|rank> <target> <node> <allow\|deny\|unset>` | `permissions`, `perm`, `perms` | `serveros.ranks.permissions.edit` | Modifies player or rank permission nodes. |
+| `/permissions [player]` | | `serveros.ranks.permissions.view` | Opens the 54-slot PermissionInspectorGui. |
+
+

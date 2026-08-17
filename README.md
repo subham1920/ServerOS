@@ -64,8 +64,15 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Four-layer vanish engine with authority-based visibility hierarchy (`viewerAuthority >= vanishedPlayerAuthority`).
   - Paper 26.2 first-person spectator camera locking (`SpectateService`) with safe dismount and target disconnect protection.
   - Private staff communication channel (`/staffchat`, `/sc`) and event-driven subscription-filtered alert system.
-
-
+- **Phase 7: Ranks & Permissions Module**:
+  - Unified rank & permission platform bridging native ServerOS ranks with official LuckPerms 5.5 APIs.
+  - Strict authoritative provider separation: LuckPerms mode (100% LuckPerms authoritative via `CachedPermissionData` and `CachedMetaData`) vs Internal standalone mode (100% ServerOS authoritative).
+  - Provider-agnostic `EffectiveRank` domain abstraction for Chat, Tablist, and Scoreboard.
+  - Deterministic 9-step internal permission evaluation engine with wildcard expansion and DAG cycle validation.
+  - Min-heap scheduled one-shot timer + lazy expiration for temporary rank assignments.
+  - Centralized server-side authority validation (`RankAuthorizationService`) enforcing $\text{actorAuthority} > \text{targetAuthority}$ and $\text{actorAuthority} > \text{rankWeight}$.
+  - Full GUI administrative suite (`RanksGui`, `RankEditorGui`, `RankPermissionsGui`, `RankInheritanceGui`, `PlayerRankGui`, `PermissionInspectorGui`, `ConfirmRankDeleteGui`).
+  - Persistent security audit logging (`RankAuditService`) and real-time LuckPerms `EventBus` cache invalidation.
 
 ---
 

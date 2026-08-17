@@ -47,6 +47,7 @@ dependencies {
     testImplementation("org.mockito:mockito-core:5.15.2")
     testImplementation("org.mockito:mockito-junit-jupiter:5.15.2")
     testImplementation("io.papermc.paper:paper-api:26.2.build.112-stable")
+    testImplementation("net.luckperms:api:5.5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

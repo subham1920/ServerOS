@@ -234,6 +234,45 @@ ServerOS/
 │   │   │                       ├── StaffChatCommand.java
 │   │   │                       ├── SpectateCommand.java
 │   │   │                       └── StaffToolsCommand.java
+│   │   │               └── ranks/
+│   │   │                   ├── RanksModule.java
+│   │   │                   ├── model/
+│   │   │                   │   ├── EffectiveRank.java
+│   │   │                   │   ├── Rank.java
+│   │   │                   │   ├── RankAssignment.java
+│   │   │                   │   ├── EffectivePermission.java
+│   │   │                   │   ├── PermissionOrigin.java
+│   │   │                   │   └── RankAuditRecord.java
+│   │   │                   ├── provider/
+│   │   │                   │   ├── RankProvider.java
+│   │   │                   │   ├── InternalRankProvider.java
+│   │   │                   │   └── LuckPermsRankProvider.java
+│   │   │                   ├── service/
+│   │   │                   │   ├── RankService.java
+│   │   │                   │   ├── InternalPermissionEngine.java
+│   │   │                   │   ├── RankInheritanceEngine.java
+│   │   │                   │   ├── RankExpirationService.java
+│   │   │                   │   ├── RankAuthorizationService.java
+│   │   │                   │   ├── RankAuditService.java
+│   │   │                   │   └── UserPermissionService.java
+│   │   │                   ├── gui/
+│   │   │                   │   ├── RanksGui.java
+│   │   │                   │   ├── RankEditorGui.java
+│   │   │                   │   ├── RankPermissionsGui.java
+│   │   │                   │   ├── RankInheritanceGui.java
+│   │   │                   │   ├── PlayerRankGui.java
+│   │   │                   │   ├── PermissionInspectorGui.java
+│   │   │                   │   └── ConfirmRankDeleteGui.java
+│   │   │                   ├── listener/
+│   │   │                   │   ├── RankPlayerListener.java
+│   │   │                   │   └── LuckPermsEventListener.java
+│   │   │                   └── command/
+│   │   │                       ├── RanksCommand.java
+│   │   │                       ├── RankCommand.java
+│   │   │                       ├── SetRankCommand.java
+│   │   │                       ├── DelRankCommand.java
+│   │   │                       ├── RankInfoCommand.java
+│   │   │                       └── PermissionCommand.java
 │   │   └── resources/
 │   │       ├── plugin.yml
 │   │       ├── config.yml
@@ -245,7 +284,8 @@ ServerOS/
 │   │           ├── warps.yml
 │   │           ├── player-management.yml
 │   │           ├── inventory.yml
-│   │           └── staff.yml
+│   │           ├── staff.yml
+│   │           └── ranks.yml
 │   └── test/
 │       └── java/net/serveros/
 │           ├── config/
@@ -280,25 +320,44 @@ ServerOS/
 │               ├── inventory/
 │               │   ├── unit/
 │               │   └── integration/
-│               └── staff/
+│               ├── staff/
+│               │   ├── unit/
+│               │   │   ├── StaffModeStateTest.java
+│               │   │   ├── StaffSessionModelTest.java
+│               │   │   ├── StaffPreferencesTest.java
+│               │   │   ├── StaffToolTypeTest.java
+│               │   │   ├── StaffPermissionTest.java
+│               │   │   ├── StaffAuthorityHierarchyTest.java
+│               │   │   ├── StaffToolPdcSecurityTest.java
+│               │   │   └── StaffInventorySaveRestoreTest.java
+│               │   └── integration/
+│               │       ├── StaffModeEntryAtomicSafetyTest.java
+│               │       ├── StaffRecoveryCrashTest.java
+│               │       ├── StaffStaleRecoveryRejectionTest.java
+│               │       ├── StaffDoubleEntryExitTest.java
+│               │       ├── VanishVisibilityHierarchyTest.java
+│               │       ├── VanishInteractionListenerTest.java
+│               │       ├── SpectateSubsystemTest.java
+│               │       ├── SpectateTargetDisconnectTest.java
+│               │       ├── ForwardTeleportSafetyTest.java
+│               │       └── RandomTeleportEligibilityTest.java
+│               └── ranks/
 │                   ├── unit/
-│                   │   ├── StaffModeStateTest.java
-│                   │   ├── StaffSessionModelTest.java
-│                   │   ├── StaffPreferencesTest.java
-│                   │   ├── StaffToolTypeTest.java
-│                   │   ├── StaffPermissionTest.java
-│                   │   ├── StaffAuthorityHierarchyTest.java
-│                   │   ├── StaffToolPdcSecurityTest.java
-│                   │   └── StaffInventorySaveRestoreTest.java
+│                   │   ├── EffectiveRankModelTest.java
+│                   │   ├── InternalRankModelTest.java
+│                   │   ├── InternalPermissionPrecedenceTest.java
+│                   │   ├── RankInheritanceDAGTest.java
+│                   │   ├── RankCycleDetectionTest.java
+│                   │   ├── RankAuthorizationCentralTest.java
+│                   │   ├── TemporaryRankExpirationTest.java
+│                   │   ├── RankWildcardMatchingTest.java
+│                   │   └── LuckPermsRankProviderTest.java
 │                   └── integration/
-│                       ├── StaffModeEntryAtomicSafetyTest.java
-│                       ├── StaffRecoveryCrashTest.java
-│                       ├── StaffStaleRecoveryRejectionTest.java
-│                       ├── StaffDoubleEntryExitTest.java
-│                       ├── VanishVisibilityHierarchyTest.java
-│                       ├── VanishInteractionListenerTest.java
-│                       ├── SpectateSubsystemTest.java
-│                       ├── SpectateTargetDisconnectTest.java
-│                       ├── ForwardTeleportSafetyTest.java
-│                       └── RandomTeleportEligibilityTest.java
+│                       ├── InternalRankProviderTest.java
+│                       ├── UserPermissionOverrideTest.java
+│                       ├── RankAuditServiceTest.java
+│                       ├── ProviderSeparationSecurityTest.java
+│                       ├── LuckPermsEventInvalidationTest.java
+│                       ├── RankHierarchyCommandSecurityTest.java
+│                       └── RankConcurrencyTest.java
 

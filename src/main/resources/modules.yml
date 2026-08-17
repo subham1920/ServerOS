@@ -19,7 +19,7 @@ modules:
   staff:
     enabled: true
   ranks:
-    enabled: false
+    enabled: true
   tablist:
     enabled: false
   scoreboard:

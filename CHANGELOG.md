@@ -5,6 +5,26 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0-SNAPSHOT] - 2026-08-17 (Phase 7)
+
+### Added
+- **Ranks & Permissions Module**:
+  - Unified rank & permission platform bridging native ServerOS ranks with LuckPerms 5.5 APIs.
+  - Strict authoritative provider separation: LuckPerms mode (100% LuckPerms authoritative via `CachedPermissionData` and `CachedMetaData`) vs Internal standalone mode (100% ServerOS authoritative).
+  - `EffectiveRank`: Unified, provider-agnostic domain record representing resolved rank, display name, prefix, suffix, weight, metadata, and temporary expiry.
+  - `InternalPermissionEngine`: Deterministic 9-step permission resolution engine (user deny, user allow, rank deny, rank allow, inherited deny, inherited allow, wildcard matching, default rank, server default).
+  - `RankInheritanceEngine`: Multi-level DAG inheritance with DFS cycle detection blocking $A \to B \to A$ loops and self-inheritance.
+  - `RankExpirationService`: Min-heap scheduled one-shot timer + lazy expiration for temporary rank assignments without per-tick polling.
+  - `RankAuthorizationService`: Centralized server-side authority validation enforcing $\text{actorAuthority} > \text{targetAuthority}$ and $\text{actorAuthority} > \text{rankWeight}$.
+  - `RankAuditService`: Persistent security audit logging (`data/rank-audit/<timestamp>-<id>.yml`).
+  - `LuckPermsEventListener`: Real-time cache invalidation bound to LuckPerms `EventBus` (`UserDataRecalculateEvent`, `GroupDataRecalculateEvent`, `NodeAddEvent`, `NodeRemoveEvent`).
+  - GUI interfaces: `RanksGui` (54-slot paginated rank browser), `RankEditorGui` (36-slot rank attribute editor), `RankPermissionsGui` (54-slot permission node manager), `RankInheritanceGui` (36-slot DAG inheritance manager), `PlayerRankGui` (36-slot player rank assigner), `PermissionInspectorGui` (54-slot effective permission viewer), `ConfirmRankDeleteGui` (27-slot modal delete confirmation with member migration).
+  - Commands: `/ranks`, `/rank`, `/setrank`, `/delrank`, `/rankinfo`, `/permission`, `/permissions`.
+  - 16 new automated unit and integration tests (total 185 tests passing).
+  - Module documentation in `docs/modules/ranks.md`.
+
+---
+
 ## [0.7.0-SNAPSHOT] - 2026-08-17 (Phase 6)
 
 ### Added

@@ -239,9 +239,39 @@ staff:
     punishment: true
 ```
 
+### `modules/ranks.yml`
+Controls Ranks and Permissions management:
+```yaml
+ranks:
+  enabled: true
+  default-rank: "default"
+  hierarchy:
+    enforce: true
+    bypass-permission: "serveros.ranks.bypass-hierarchy"
+  temporary:
+    enabled: true
+    min-heap-scheduler: true
+  gui:
+    enabled: true
+    page-size: 45
+  notifications:
+    sounds:
+      rank-assigned:
+        enabled: true
+        sound: "ENTITY_PLAYER_LEVELUP"
+        volume: 1.0
+        pitch: 1.2
+      rank-removed:
+        enabled: true
+        sound: "BLOCK_NOTE_BLOCK_BASS"
+        volume: 1.0
+        pitch: 0.8
+```
+
 ---
 
 ## 3. Hot Reloading
 
 Run `/serveros reload` to hot-reload all configuration files and notify active modules.
+
 

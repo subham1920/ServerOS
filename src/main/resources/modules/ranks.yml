@@ -1,0 +1,38 @@
+# ==============================================================================
+# ServerOS - Ranks & Permissions Configuration
+# ==============================================================================
+
+ranks:
+  enabled: true
+
+  # Default fallback rank when internal mode is active
+  default-rank: "default"
+
+  # Hierarchy enforcement (strictly prevents lower-authority staff from editing higher ranks)
+  hierarchy:
+    enforce: true
+    bypass-permission: "serveros.ranks.bypass-hierarchy"
+
+  # Temporary rank assignment configuration
+  temporary:
+    enabled: true
+    min-heap-scheduler: true
+
+  # GUI Configuration
+  gui:
+    enabled: true
+    page-size: 45
+
+  # Notification sounds and alerts
+  notifications:
+    sounds:
+      rank-assigned:
+        enabled: true
+        sound: "ENTITY_PLAYER_LEVELUP"
+        volume: 1.0
+        pitch: 1.2
+      rank-removed:
+        enabled: true
+        sound: "BLOCK_NOTE_BLOCK_BASS"
+        volume: 1.0
+        pitch: 0.8

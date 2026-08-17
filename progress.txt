@@ -94,7 +94,21 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
     - 31 New Pure Unit & Integration Tests (Total 157/157 tests passing)
     - Complete documentation under docs/
 
-[ ] Phase 7: Ranks Module
+[X] Phase 7: Ranks & Permissions Module
+    - Unified rank & permission platform bridging native ServerOS ranks with LuckPerms 5.5 APIs
+    - Strict authoritative provider separation: LuckPerms mode (100% LuckPerms authoritative via CachedPermissionData and CachedMetaData) vs Internal standalone mode (100% ServerOS authoritative)
+    - EffectiveRank: Unified, provider-agnostic domain record representing resolved rank, display name, prefix, suffix, weight, metadata, and temporary expiry
+    - InternalPermissionEngine: Deterministic 9-step permission resolution engine (user deny, user allow, rank deny, rank allow, inherited deny, inherited allow, wildcard matching, default rank, server default)
+    - RankInheritanceEngine: Multi-level DAG inheritance with DFS cycle detection blocking loops and self-inheritance
+    - RankExpirationService: Min-heap scheduled one-shot timer + lazy expiration for temporary rank assignments without per-tick polling
+    - RankAuthorizationService: Centralized server-side authority validation enforcing actorAuthority > targetAuthority and actorAuthority > rankWeight
+    - RankAuditService: Persistent security audit logging (data/rank-audit/<timestamp>-<id>.yml)
+    - LuckPermsEventListener: Real-time cache invalidation bound to LuckPerms EventBus (UserDataRecalculateEvent, GroupDataRecalculateEvent, NodeAddEvent, NodeRemoveEvent)
+    - GUI platform: RanksGui (54-slot paginated), RankEditorGui (36-slot editor), RankPermissionsGui (54-slot manager), RankInheritanceGui (36-slot DAG manager), PlayerRankGui (36-slot assigner), PermissionInspectorGui (54-slot viewer), ConfirmRankDeleteGui (27-slot modal delete with member migration)
+    - Commands: /ranks, /rank, /setrank, /delrank, /rankinfo, /permission, /permissions
+    - 28 New Pure Unit & Integration Tests (Total 185/185 tests passing)
+    - Complete documentation under docs/
+
 [ ] Phase 8: Tablist Module
 [ ] Phase 9: Scoreboard Module
 [ ] Phase 10: Chat Module

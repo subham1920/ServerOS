@@ -55,13 +55,37 @@ public class StaffAuthorityService {
         if (online != null) {
             return getPlayerAuthority(online);
         }
-        // For offline player, resolve primary group from LuckPerms or fallback
+        // For offline player, resolve weight from RankService if available
+        if (plugin.getModuleManager() != null) {
+            var optRanks = plugin.getModuleManager().getModule("ranks");
+            if (optRanks.isPresent() && optRanks.get() instanceof net.serveros.modules.ranks.RanksModule rankMod) {
+                try {
+                    var eff = rankMod.getRankService().getPlayerEffectiveRank(playerUuid).join();
+                    if (eff != null && eff.weight() > 0) {
+                        return eff.weight();
+                    }
+                } catch (Exception ignored) {}
+            }
+        }
         return 0;
     }
 
     private int getPlayerAuthority(Player player) {
         if (player.isOp()) {
             return 1000;
+        }
+
+        // Check if RanksModule is active for exact weight resolution
+        if (plugin.getModuleManager() != null) {
+            var optRanks = plugin.getModuleManager().getModule("ranks");
+            if (optRanks.isPresent() && optRanks.get() instanceof net.serveros.modules.ranks.RanksModule rankMod) {
+                try {
+                    var eff = rankMod.getRankService().getPlayerEffectiveRank(player.getUniqueId()).join();
+                    if (eff != null && eff.weight() > 0) {
+                        return eff.weight();
+                    }
+                } catch (Exception ignored) {}
+            }
         }
 
         PermissionService permService = plugin.getPermissionService();

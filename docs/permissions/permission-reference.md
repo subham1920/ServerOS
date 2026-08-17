@@ -141,3 +141,24 @@
 | `serveros.staff.settings` | `op` | Allows configuring staff settings and preferences. |
 | `serveros.staff.admin` | `op` | Master administration permission for all Staff Mode operations. |
 
+---
+
+## 8. Ranks & Permissions (Phase 7)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.ranks.use` | `op` | Allows opening the Ranks GUI (`/ranks`). |
+| `serveros.ranks.view` | `true` | Allows viewing rank information and player ranks (`/rank`, `/rankinfo`). |
+| `serveros.ranks.create` | `op` | Allows creating new ranks. |
+| `serveros.ranks.edit` | `op` | Allows editing rank attributes, display names, and colors. |
+| `serveros.ranks.delete` | `op` | Allows deleting ranks and migrating members. |
+| `serveros.ranks.assign` | `op` | Allows assigning ranks to players permanently or temporarily (`/setrank`). |
+| `serveros.ranks.remove` | `op` | Allows removing rank assignments from players (`/delrank`). |
+| `serveros.ranks.permissions.view` | `op` | Allows inspecting permissions of ranks and players (`/permissions`). |
+| `serveros.ranks.permissions.edit` | `op` | Allows modifying permission nodes on ranks and players (`/permission`). |
+| `serveros.ranks.inheritance.view` | `op` | Allows viewing rank inheritance hierarchies. |
+| `serveros.ranks.inheritance.edit` | `op` | Allows modifying rank inheritance trees. |
+| `serveros.ranks.bypass-hierarchy` | `op` | Allows bypassing staff hierarchy restrictions for rank administration. |
+| `serveros.ranks.admin` | `op` | Master administration permission for all Rank operations. |
+
+

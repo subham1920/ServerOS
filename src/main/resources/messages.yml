@@ -246,3 +246,49 @@ staff:
     unfreeze: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <yellow><staff></yellow> <green>unfroze</green> <yellow><player></yellow>."
     vanish-on: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <yellow><player></yellow> <aqua>vanished</aqua>."
     vanish-off: "<dark_gray>[<aqua>Staff Alert<dark_gray>] <yellow><player></yellow> is now <green>visible</green>."
+
+ranks:
+  usage: "<yellow>Usage: /ranks [create <id> <weight>]</yellow>"
+  not-found: "<red>Rank '<rank>' was not found.</red>"
+  list:
+    header: "<gold>=== Server Ranks (<count>) ===</gold>"
+    entry: "<dark_gray>- <gold><name></gold> (<gray>id: <id>, weight: <weight></gray>)</dark_gray>"
+  created:
+    success: "<green>Successfully created rank '<yellow><rank></yellow>'.</green>"
+    failed: "<red>Failed to create rank. It may already exist or ID is invalid.</red>"
+  deleted:
+    success: "<green>Successfully deleted rank '<yellow><rank></yellow>'.</green>"
+    failed: "<red>Failed to delete rank. Default rank cannot be deleted.</red>"
+  assigned:
+    success: "<green>Assigned rank <yellow><rank></yellow> to <yellow><player></yellow>.</green>"
+    failed: "<red>Failed to assign rank to player.</red>"
+  removed:
+    success: "<green>Removed rank <yellow><rank></yellow> from <yellow><player></yellow>. Reset to default rank.</green>"
+    failed: "<red>Failed to remove rank from player.</red>"
+  info:
+    self: "<gold>Your Rank: <yellow><rank></yellow> <dark_gray>(Weight: <weight>)</dark_gray></gold>"
+    other: "<gold>Player <yellow><player></yellow>'s Rank: <yellow><rank></yellow> <dark_gray>(Weight: <weight>)</dark_gray></gold>"
+  setrank:
+    usage: "<yellow>Usage: /setrank <player> <rank> [duration (e.g. 30m, 1d, permanent)]</yellow>"
+  delrank:
+    usage: "<yellow>Usage: /delrank <player> <rank></yellow>"
+  rankinfo:
+    usage: "<yellow>Usage: /rankinfo <rank></yellow>"
+    details: "<gold>=== Rank: <name> (<id>) ===</gold><newline><gray>Weight: <yellow><weight></yellow> | Prefix: '<prefix>' | Suffix: '<suffix>' | Inherits: [<parents>] | Permissions: <permissions></gray>"
+  permission:
+    usage: "<yellow>Usage: /permission <player|rank> <target> <node> <allow|deny|unset></yellow>"
+    player:
+      set: "<green>Set permission node <yellow><node></yellow> for player <yellow><player></yellow> to <yellow><value></yellow>.</green>"
+      unset: "<green>Unset permission node <yellow><node></yellow> for player <yellow><player></yellow>.</green>"
+    rank:
+      set: "<green>Set permission node <yellow><node></yellow> for rank <yellow><rank></yellow> to <yellow><value></yellow>.</green>"
+      unset: "<green>Unset permission node <yellow><node></yellow> for rank <yellow><rank></yellow>.</green>"
+  temporary:
+    expired: "<yellow>Your temporary rank assignment has expired. You have been returned to the default rank.</yellow>"
+  hierarchy:
+    cannot-create-higher-rank: "<red>Hierarchy restriction: You cannot create a rank with weight equal to or higher than your own authority.</red>"
+    cannot-edit-higher-rank: "<red>Hierarchy restriction: You cannot edit a rank with weight equal to or higher than your own authority.</red>"
+    cannot-delete-higher-rank: "<red>Hierarchy restriction: You cannot delete a rank with weight equal to or higher than your own authority.</red>"
+    cannot-assign-higher-rank: "<red>Hierarchy restriction: You cannot assign a rank with weight equal to or higher than your own authority, or to a target with equal/higher authority.</red>"
+    cannot-remove-higher-rank: "<red>Hierarchy restriction: You cannot remove a rank from a player with equal or higher authority.</red>"
+    cannot-edit-user-permissions: "<red>Hierarchy restriction: You cannot modify permissions for a player with equal or higher authority.</red>"
