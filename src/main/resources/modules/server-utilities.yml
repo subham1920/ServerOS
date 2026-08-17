@@ -1,0 +1,45 @@
+# ==============================================================================
+# ServerOS — Server Utilities Module Configuration
+# ==============================================================================
+
+server-utilities:
+  enabled: true
+
+  # Time & Weather Defaults
+  environment:
+    default-weather-duration-seconds: 600
+    notify-world-on-change: true
+
+  # Broadcast & Announcements
+  broadcast:
+    prefix: "<dark_gray>[<gradient:#ff512f:#dd2476><bold>ANNOUNCEMENT</bold></gradient>]</dark_gray> "
+    sound: "BLOCK_NOTE_BLOCK_CHIME"
+    play-sound: true
+
+  # Maintenance Mode
+  maintenance:
+    enabled: false
+    kick-message: "<red><bold>Server Maintenance</bold></red>\n\n<gray>The server is currently undergoing scheduled maintenance.\nPlease check back later!</gray>\n\n<dark_gray>Reason: <white><reason></white></dark_gray>"
+    default-reason: "Scheduled system upgrades"
+    persist-across-restart: true
+
+  # Server Restart & Shutdown Scheduler
+  lifecycle:
+    default-restart-delay-seconds: 60
+    countdown-broadcast-intervals: [300, 180, 120, 60, 30, 15, 10, 5, 4, 3, 2, 1]
+    broadcast-prefix: "<dark_gray>[<gradient:#ff416c:#ff4b2b><bold>RESTART</bold></gradient>]</dark_gray> "
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+
+  # Performance Diagnostics Throttling
+  diagnostics:
+    cheap-cache-seconds: 5
+    expensive-cache-seconds: 60
+
+  # GUI Configuration
+  gui:
+    hub-title: "<gradient:#00c6ff:#0072ff><bold>Server Utilities</bold></gradient>"
+    sounds:
+      click: "UI_BUTTON_CLICK"
+      toggle: "BLOCK_NOTE_BLOCK_PLING"
+      danger: "ENTITY_ENDERMAN_TELEPORT"
+      back: "ITEM_ARMOR_EQUIP_GENERIC"

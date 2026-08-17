@@ -184,3 +184,20 @@ Permission: `serveros.admin`
 | `/menu` | `/server`, `/servermenu`, `/playergui`, `/hub` | `serveros.playergui.use` | Opens the 45-slot ServerOS Player Hub GUI. |
 | `/menu debug` | — | `serveros.playergui.admin` | Dumps active module states and registered section counts. |
 | `/menu reload` | — | `serveros.playergui.admin` | Hot-reloads `modules/player-gui.yml` from disk. |
+
+---
+
+## 13. Server Utilities Commands (Phase 13)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/serverutils` | `/utils`, `/sutils` | `serveros.utilities.use` | Opens the 45-slot Server Utilities main administrative GUI hub. |
+| `/time` | `/day`, `/night` | `serveros.utilities.time` | Sets, adds, or queries world time presets or raw tick values. |
+| `/weather` | `/sun`, `/rain`, `/storm` | `serveros.utilities.weather` | Sets world weather condition and duration in seconds. |
+| `/difficulty` | `/diff` | `serveros.utilities.difficulty` | Sets or queries target world difficulty. |
+| `/gamerule` | `/gr` | `serveros.utilities.gamerule` | Modifies, queries, or opens GUI for typed game rules. |
+| `/broadcast` | `/announce`, `/alert`, `/bc` | `serveros.utilities.broadcast` | Dispatches formatted global announcements with sound chimes. |
+| `/maintenance` | `/maint`, `/lockdown` | `serveros.utilities.maintenance` | Manages server maintenance lockdown and whitelist bypass. |
+| `/restartserver` | `/serverrestart`, `/shutdownserver`, `/cancelrestart` | `serveros.utilities.restart` | Schedules or cancels safe server restart with countdowns. |
+| `/diagnostics` | `/diag`, `/serverdiagnostics` | `serveros.utilities.diagnostics` | Views real-time server health metrics and performance stats. |
+| `/worldinfo` | `/winfo`, `/world` | `serveros.utilities.world` | Inspects detailed world environment metadata and dimensions. |

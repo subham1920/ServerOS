@@ -221,12 +221,19 @@ ServerOS/
 │   │   │       │   ├── listener/ (ChatPipelineListener)
 │   │   │       │   ├── model/ (ChatConfig, ChatChannel, ChatCapsAction, ChatPreferences, ChatSpamRecord)
 │   │   │       │   └── service/ (ChatService, ChatPipeline, ServerOSChatRenderer, MentionService, ChatMessageSanitizer, ChatAntiSpamService, ChatChannelService, ChatIgnoreService, ChatPreferencesService)
-│   │   │       └── playergui/
-│   │   │           ├── PlayerGuiModule.java
-│   │   │           ├── command/ (MenuCommand)
-│   │   │           ├── gui/ (PlayerHubGui, PlayerInfoGui, PlayerRankInfoGui, PlayerPreferencesGui, ServerInfoGui, TpaHubGui)
-│   │   │           ├── model/ (PlayerHubConfig, PlayerHubSection, DisabledFeatureBehavior)
-│   │   │           └── service/ (PlayerHubIntegrationService, PlayerPreferencesFacadeService, PlayerHubSectionRegistry)
+│   │   │       ├── playergui/
+│   │   │       │   ├── PlayerGuiModule.java
+│   │   │       │   ├── command/ (MenuCommand)
+│   │   │       │   ├── gui/ (PlayerHubGui, PlayerInfoGui, PlayerRankInfoGui, PlayerPreferencesGui, ServerInfoGui, TpaHubGui)
+│   │   │       │   ├── model/ (PlayerHubConfig, PlayerHubSection, DisabledFeatureBehavior)
+│   │   │       │   └── service/ (PlayerHubIntegrationService, PlayerPreferencesFacadeService, PlayerHubSectionRegistry)
+│   │   │       └── utilities/
+│   │   │           ├── ServerUtilitiesModule.java
+│   │   │           ├── command/ (ServerUtilsCommand, TimeCommand, WeatherCommand, DifficultyCommand, GameRuleCommand, BroadcastCommand, MaintenanceCommand, RestartCommand, DiagnosticsCommand, WorldInfoCommand)
+│   │   │           ├── gui/ (ServerUtilsGui, TimeWeatherGui, DifficultyGui, GamerulesGui, MaintenanceSettingsGui, RestartConfirmGui, ServerDiagnosticsGui, WorldInfoGui)
+│   │   │           ├── listener/ (MaintenancePreLoginListener, UtilitiesPostJoinListener)
+│   │   │           ├── model/ (MaintenanceState, TypedGameRule, CheapDiagnosticsSnapshot, ExpensiveDiagnosticsSnapshot, RestartTask, ServerUtilityConfig)
+│   │   │           └── service/ (TimeService, WeatherService, DifficultyService, GameRuleService, BroadcastService, MaintenanceService, ServerLifecycleService, DiagnosticsService, WorldInfoService, UtilityAuthorizationService)
 │   │   └── resources/
 │   │       ├── plugin.yml
 │   │       ├── config.yml
@@ -244,7 +251,8 @@ ServerOS/
 │   │           ├── scoreboard.yml
 │   │           ├── chat.yml
 │   │           ├── spawn.yml
-│   │           └── player-gui.yml
+│   │           ├── player-gui.yml
+│   │           └── server-utilities.yml
 │   └── test/java/net/serveros/
 │       ├── config/ConfigurationServiceTest.java
 │       ├── cooldown/CooldownServiceTest.java
@@ -265,4 +273,5 @@ ServerOS/
 │           ├── scoreboard/ (15 test suites)
 │           ├── chat/ (16 test suites)
 │           ├── spawn/ (18 test suites)
-│           └── playergui/ (14 test suites)
+│           ├── playergui/ (14 test suites)
+│           └── utilities/ (15 test suites)

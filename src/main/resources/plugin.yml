@@ -292,6 +292,81 @@ commands:
     description: Displays your list of currently ignored players.
     permission: serveros.chat.ignore
     usage: /ignorelist
+  spawn:
+    description: Teleports to the primary server spawn point.
+    permission: serveros.spawn.use
+    usage: /spawn [player]
+  setspawn:
+    description: Sets the authoritative server spawn point.
+    permission: serveros.spawn.admin
+    usage: /setspawn
+  delspawn:
+    description: Deletes the primary server spawn point.
+    permission: serveros.spawn.admin
+    usage: /delspawn
+  firstspawn:
+    description: Teleports to the first-join spawn location.
+    permission: serveros.spawn.admin
+    usage: /firstspawn
+  setfirstspawn:
+    description: Sets the dedicated first-join spawn location.
+    permission: serveros.spawn.admin
+    usage: /setfirstspawn
+  menu:
+    description: Opens the unified ServerOS Player Hub GUI.
+    aliases: [server, servermenu, playergui, hub]
+    permission: serveros.menu.use
+    usage: /menu [debug|reload]
+  serverutils:
+    description: Opens the central Server Utilities administrative hub GUI.
+    aliases: [utils, sutils]
+    permission: serveros.utilities.use
+    usage: /serverutils
+  time:
+    description: Sets or queries world time.
+    aliases: [day, night]
+    permission: serveros.utilities.time
+    usage: /time <set|add|query|day|night> [value] [world]
+  weather:
+    description: Sets or queries world weather conditions.
+    aliases: [sun, rain, storm]
+    permission: serveros.utilities.weather
+    usage: /weather <clear|rain|storm> [duration] [world]
+  difficulty:
+    description: Sets or queries world difficulty.
+    aliases: [diff]
+    permission: serveros.utilities.difficulty
+    usage: /difficulty <peaceful|easy|normal|hard> [world]
+  gamerule:
+    description: Queries or modifies typed server gamerules.
+    aliases: [gr]
+    permission: serveros.utilities.gamerule
+    usage: /gamerule [rule] [value] [world]
+  broadcast:
+    description: Broadcasts a global announcement.
+    aliases: [announce, alert, bc]
+    permission: serveros.utilities.broadcast
+    usage: /broadcast <message>
+  maintenance:
+    description: Manages server maintenance mode.
+    aliases: [maint, lockdown]
+    permission: serveros.utilities.maintenance
+    usage: /maintenance <on|off|toggle|status|gui> [reason]
+  restartserver:
+    description: Schedules or cancels a server restart or shutdown.
+    aliases: [serverrestart, shutdownserver, cancelrestart]
+    permission: serveros.utilities.restart
+    usage: /restartserver [delaySeconds] [reason]
+  diagnostics:
+    description: Displays server performance and runtime diagnostics.
+    aliases: [diag, serverdiagnostics]
+    permission: serveros.utilities.diagnostics
+    usage: /diagnostics [dump]
+  worldinfo:
+    description: Displays detailed world environment metadata.
+    aliases: [winfo, world]
+    permission: serveros.utilities.world
+    usage: /worldinfo [world]
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -308,6 +383,9 @@ permissions:
       serveros.inventory.admin: true
       serveros.staff.admin: true
       serveros.ranks.admin: true
+      serveros.spawn.admin: true
+      serveros.menu.admin: true
+      serveros.utilities.admin: true
   serveros.reload:
     description: Allows reloading ServerOS configuration.
     default: op
@@ -808,3 +886,71 @@ permissions:
       serveros.chat.spy: true
       serveros.chat.spam.bypass: true
       serveros.chat.admin: true
+  serveros.utilities.use:
+    description: Base permission to open the Server Utilities admin hub.
+    default: op
+  serveros.utilities.time:
+    description: Allows setting day/night presets.
+    default: op
+  serveros.utilities.time.admin:
+    description: Allows setting arbitrary tick times and targeting other worlds.
+    default: op
+  serveros.utilities.weather:
+    description: Allows setting weather presets.
+    default: op
+  serveros.utilities.weather.admin:
+    description: Allows setting custom weather durations and targeting other worlds.
+    default: op
+  serveros.utilities.difficulty:
+    description: Allows changing world difficulty.
+    default: op
+  serveros.utilities.gamerule:
+    description: Allows viewing and modifying gamerules.
+    default: op
+  serveros.utilities.broadcast:
+    description: Allows sending global announcements.
+    default: op
+  serveros.utilities.broadcast.formatting.all:
+    description: Allows interactive tags in broadcast messages.
+    default: op
+  serveros.utilities.maintenance:
+    description: Allows managing server maintenance mode.
+    default: op
+  serveros.utilities.maintenance.bypass:
+    description: Allows joining the server while maintenance mode is active.
+    default: op
+  serveros.utilities.restart:
+    description: Allows scheduling and cancelling server restarts.
+    default: op
+  serveros.utilities.shutdown:
+    description: Allows scheduling server shutdowns.
+    default: op
+  serveros.utilities.diagnostics:
+    description: Allows viewing server performance diagnostics.
+    default: op
+  serveros.utilities.world:
+    description: Allows viewing world information.
+    default: op
+  serveros.utilities.world.seed:
+    description: Allows viewing world seed in world info.
+    default: op
+  serveros.utilities.admin:
+    description: Full administrative wildcard for Server Utilities.
+    default: op
+    children:
+      serveros.utilities.use: true
+      serveros.utilities.time: true
+      serveros.utilities.time.admin: true
+      serveros.utilities.weather: true
+      serveros.utilities.weather.admin: true
+      serveros.utilities.difficulty: true
+      serveros.utilities.gamerule: true
+      serveros.utilities.broadcast: true
+      serveros.utilities.broadcast.formatting.all: true
+      serveros.utilities.maintenance: true
+      serveros.utilities.maintenance.bypass: true
+      serveros.utilities.restart: true
+      serveros.utilities.shutdown: true
+      serveros.utilities.diagnostics: true
+      serveros.utilities.world: true
+      serveros.utilities.world.seed: true

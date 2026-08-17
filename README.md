@@ -114,6 +114,15 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Dynamic discovery and graceful degradation (`HIDE` or `GRAY_OUT` with audio/visual feedback) when optional modules are absent or disabled.
   - Rich 45-slot player hub (`PlayerHubGui`), 27-slot self profile inspection (`PlayerInfoGui`), 27-slot read-only rank inspection (`PlayerRankInfoGui`), 36-slot preference switcher (`PlayerPreferencesGui`), 27-slot server stats monitor (`ServerInfoGui`), and 27-slot TPA launcher (`TpaHubGui`).
   - Extensible section registry (`PlayerHubSectionRegistry`) for third-party plugins.
+- **Phase 13: Server Utilities Module**:
+  - Centralized administrative environment, lifecycle, communication, and diagnostics platform.
+  - Environment controls: Presets (`DAY`, `NOON`, `AFTERNOON`, `SUNSET`, `NIGHT`, `MIDNIGHT`, `SUNRISE`), tick setting, and weather manipulation (`CLEAR`, `RAIN`, `STORM`) with duration support.
+  - Typed GameRule engine: Interactive 45-slot paginated GUI for Paper 26.2 `GameRule<Boolean>` and `GameRule<Integer>` with zero deprecated string methods.
+  - Asynchronous pre-login maintenance lockdown: Strict ban-first precedence hierarchy ($ \text{Ban} \to \text{Maintenance} \to \text{Login} $) and offline UUID permission evaluation.
+  - Safe lifecycle countdown: Phased broadcasts, action-bar timers, world & player saving, and fallback to `Server#shutdown()`.
+  - Tiered performance diagnostics: Separates lightweight 5-second metrics (TPS, MSPT, JVM RAM, CPU) from expensive 60-second world scans (loaded chunks, entity breakdowns).
+  - Secure world inspector: Inspects environment metadata and dimensions while keeping generation seeds private without explicit permission.
+  - 45-slot `/serverutils` central command hub and full `/time`, `/weather`, `/difficulty`, `/gamerule`, `/broadcast`, `/maintenance`, `/restartserver`, `/diagnostics`, `/worldinfo` command suite.
 
 ---
 

@@ -404,3 +404,26 @@ player-gui:
   preference-toggled: "<gray>Updated <yellow><preference></yellow>: <status></gray>"
   debug:
     header: "<gradient:#00c6ff:#0072ff><bold>ServerOS Player Hub Diagnostics</bold></gradient>"
+
+# ==============================================================================
+# SERVER UTILITIES MESSAGES
+# ==============================================================================
+server-utilities:
+  time:
+    set: "<green>Set world time to <yellow><time></yellow> in <white><world></white>.</green>"
+    added: "<green>Added <yellow><ticks> ticks</yellow> to world <white><world></white>.</green>"
+    queried: "<gray>Current time in world <white><world></white>: <yellow><time> ticks</yellow>.</gray>"
+  weather:
+    set: "<green>Set weather to <yellow><weather></yellow> for <yellow><duration>s</yellow> in <white><world></white>.</green>"
+  difficulty:
+    set: "<green>Set difficulty of <white><world></white> to <yellow><difficulty></yellow>.</green>"
+  gamerule:
+    set: "<green>Set gamerule <yellow><rule></yellow> to <yellow><value></yellow> in <white><world></white>.</green>"
+    queried: "<gray>Gamerule <yellow><rule></yellow> in <white><world></white> is currently <white><value></white>.</gray>"
+  maintenance:
+    enabled: "<red><bold>Server maintenance mode has been ENABLED.</bold></red> <gray>(Reason: <white><reason></white>)</gray>"
+    disabled: "<green><bold>Server maintenance mode has been DISABLED.</bold></green>"
+    active-join: "<dark_gray>[<yellow>!</yellow>]</dark_gray> <gray>Server maintenance mode is currently <red><bold>ACTIVE</bold></red> (<white><reason></white>).</gray>"
+  restart:
+    scheduled: "<gold><bold>SERVER ALERT:</bold></gold> <yellow>Server <action> scheduled in <seconds>s (<reason>).</yellow>"
+    cancelled: "<green><bold>SERVER NOTICE:</bold></green> <gray>Server <action> has been cancelled by <yellow><actor></yellow>.</gray>"

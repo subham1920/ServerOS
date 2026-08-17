@@ -449,8 +449,41 @@ player-gui:
     navigate-back: "ITEM_ARMOR_EQUIP_GENERIC"
 ```
 
+### `modules/server-utilities.yml`
+Controls the server-wide administration and utility services:
+```yaml
+server-utilities:
+  enabled: true
+
+  environment:
+    default-weather-duration-seconds: 600
+    notify-world-on-change: true
+
+  broadcast:
+    prefix: "<dark_gray>[<gradient:#ff512f:#dd2476><bold>ANNOUNCEMENT</bold></gradient>]</dark_gray> "
+    sound: "BLOCK_NOTE_BLOCK_CHIME"
+    play-sound: true
+
+  maintenance:
+    enabled: false
+    kick-message: "<red><bold>Server Maintenance</bold></red>\n\n<gray>The server is currently undergoing scheduled maintenance.\nPlease check back later!</gray>\n\n<dark_gray>Reason: <white><reason></white></dark_gray>"
+    default-reason: "Scheduled system upgrades"
+    persist-across-restart: true
+
+  lifecycle:
+    default-restart-delay-seconds: 60
+    countdown-broadcast-intervals: [300, 180, 120, 60, 30, 15, 10, 5, 4, 3, 2, 1]
+    broadcast-prefix: "<dark_gray>[<gradient:#ff416c:#ff4b2b><bold>RESTART</bold></gradient>]</dark_gray> "
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+
+  diagnostics:
+    cheap-cache-seconds: 5
+    expensive-cache-seconds: 60
+```
+
 ---
 
 ## 3. Hot Reloading
 
 Run `/serveros reload`, `/spawn reload`, or `/menu reload` to hot-reload configuration files and refresh active module states.
+

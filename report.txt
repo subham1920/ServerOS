@@ -2,34 +2,50 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-MILESTONE: PHASE 12 (PLAYER GUI MODULE) COMPLETED
+MILESTONE: PHASE 13 (SERVER UTILITIES MODULE) COMPLETED
 
 1. Subsystem Decomposition & Domain Models
-   - `net.serveros.modules.playergui.model`:
-     - `DisabledFeatureBehavior`: HIDE, GRAY_OUT.
-     - `PlayerHubSection`: Immutable extensible section record for custom hub integrations.
-     - `PlayerHubConfig`: Configuration loader and validator.
-   - `net.serveros.modules.playergui.service`:
-     - `PlayerPreferencesFacadeService`: Stateless zero-storage facade delegating preference toggles directly to `ScoreboardPreferenceService`, `TpaService`, and `ChatPreferencesService`.
-     - `PlayerHubIntegrationService`: Central null-safe inter-module bridge querying Homes, Warps, Spawn, TPA, Chat, Ranks, Players, and Vault without data duplication.
-     - `PlayerHubSectionRegistry`: Thread-safe extensible section registry for dynamic category extension.
-   - `net.serveros.modules.playergui.gui`:
-     - `PlayerHubGui`: 45-slot main player hub with profile skull header, feature tiles, and custom section slots.
-     - `PlayerInfoGui`: 27-slot self-facing vitals/stats viewer with 0 administrative leakage.
-     - `PlayerRankInfoGui`: 27-slot read-only rank inspection window.
-     - `PlayerPreferencesGui`: 36-slot preference dashboard for scoreboard, TPA, mention chimes, and channel cycling.
-     - `ServerInfoGui`: 27-slot public server metrics viewer (TPS, JVM RAM, Paper version, module count).
-     - `TpaHubGui`: 27-slot TPA launcher and request inspector.
-   - `net.serveros.modules.playergui.command`:
-     - `/menu` (aliases: `/server`, `/servermenu`, `/playergui`, `/hub`, `/menu debug`, `/menu reload`).
+   - `net.serveros.modules.utilities.model`:
+     - `MaintenanceState`: Immutable state record with schema versioning (`v1`), reason, actor UUID/name, and enabledAt timestamp.
+     - `TypedGameRule<T>`: Generic type-safe descriptor for `GameRule<Boolean>` and `GameRule<Integer>` with category classification.
+     - `CheapDiagnosticsSnapshot`: Lightweight metrics snapshot (TPS 1m/5m/15m, MSPT, JVM RAM MB, CPU cores, player/module counts, LP/Vault hooks).
+     - `ExpensiveDiagnosticsSnapshot`: Heavy metrics snapshot (total loaded chunks, total entities, per-world breakdowns).
+     - `RestartTask`: Active countdown task record.
+     - `ServerUtilityConfig`: Configuration model record for `modules/server-utilities.yml`.
+   - `net.serveros.modules.utilities.service`:
+     - `UtilityAuthorizationService`: Evaluates permissions via UUID or CommandSender, integrates with `StaffAuthorityService` for sensitive actions.
+     - `TimeService`: Handles world time presets (`DAY`, `NOON`, `AFTERNOON`, `SUNSET`, `NIGHT`, `MIDNIGHT`, `SUNRISE`) and tick increments.
+     - `WeatherService`: Handles `CLEAR`, `RAIN`, `STORM` conditions with tick duration.
+     - `DifficultyService`: World difficulty manager.
+     - `GameRuleService`: Dynamic `GameRule` catalog with typed boolean toggling and integer setting.
+     - `BroadcastService`: Sanitized MiniMessage broadcast dispatcher with chime audio playback.
+     - `MaintenanceService`: `AtomicReference<MaintenanceState>` manager with asynchronous `StorageService` persistence (`data/utilities/maintenance.json`).
+     - `ServerLifecycleService`: 1-second countdown task with phased broadcast intervals, action-bar timers, world & player data saving, and fallback to `Server#shutdown()`.
+     - `DiagnosticsService`: Throttled caching separating cheap (5s) and expensive (60s / on-demand) metrics.
+     - `WorldInfoService`: Environment, difficulty, bounds, and seed privacy protection.
+   - `net.serveros.modules.utilities.listener`:
+     - `MaintenancePreLoginListener`: `AsyncPlayerPreLoginEvent` at `EventPriority.HIGH` with `ignoreCancelled = true`, checks UUID bypass and rejects unauthorized logins with Adventure `Component`.
+     - `UtilitiesPostJoinListener`: `PlayerJoinEvent` at `EventPriority.MONITOR`, sends post-join reminder to staff when maintenance is active.
+   - `net.serveros.modules.utilities.gui`:
+     - `ServerUtilsGui`: 45-slot main administrative hub.
+     - `TimeWeatherGui`: 27-slot time & weather controller.
+     - `DifficultyGui`: 27-slot difficulty selector.
+     - `GamerulesGui`: 45-slot paginated typed gamerule manager.
+     - `MaintenanceSettingsGui`: 27-slot maintenance mode controller.
+     - `RestartConfirmGui`: 27-slot restart/shutdown confirmation modal.
+     - `ServerDiagnosticsGui`: 36-slot live diagnostics dashboard with force-refresh.
+     - `WorldInfoGui`: 27-slot world inspector.
+   - `net.serveros.modules.utilities.command`:
+     - `/serverutils`, `/time`, `/weather`, `/difficulty`, `/gamerule`, `/broadcast`, `/maintenance`, `/restartserver`, `/diagnostics`, `/worldinfo`.
 
 2. Key Architectural Decisions & Safeguards
-   - Strict Separation of Concerns: Player Hub is 100% self-facing; no staff mode toggles, ban/freeze/kick tools, or player inventory viewing controls are exposed to ordinary players.
-   - Stateless Facade Architecture: Zero persistent storage models in Player GUI module; all mutations are delegated to domain module services.
-   - Dynamic Degradation: Fully supports servers running a subset of ServerOS modules; missing modules either disappear or render grayed-out with audio/visual feedback.
-   - Exploit-Proof GUI Framework: Shift-clicks, hotbar number swaps, double-clicks, and inventory dragging are strictly cancelled inside all menus.
+   - Pre-Login Precedence: Ban check -> Maintenance check -> Normal login. Banned players are never admitted by having maintenance bypass permissions.
+   - Non-Player Entity Permission Evaluation: Safe UUID permission lookup via LuckPerms cached data or RanksModule without requiring online Player entities during pre-login.
+   - Typed GameRule Safety: Paper 26.2 `GameRule<T>` typed APIs exclusively; zero deprecated string methods used.
+   - Safe Lifecycle Shutdown: Avoids executing OS-level shell commands. Calls `Bukkit.spigot().restart()` with graceful fallback to `Server#shutdown()`.
+   - Tiered Diagnostics Caching: Cheap metrics throttled at 5s, expensive chunk/entity scans throttled at 60s to prevent tick lag during administrative inspection.
 
 3. Automated Verification
-   - 333 / 333 automated unit and integration tests passing (23 new Phase 12 tests).
+   - 366 / 366 automated unit and integration tests passing (16 new Phase 13 tests).
    - Clean compilation on Java 25 targeting Paper 26.2 and Spigot 26.2.
-   - Full regression test pass across all 13 modules (Core, Homes, TPA, Warps, Players, Inventory, Staff, Ranks, Tablist, Scoreboard, Chat, Spawn, Player-GUI).
+   - Full regression test pass across all 14 modules (Core, Homes, TPA, Warps, Players, Inventory, Staff, Ranks, Tablist, Scoreboard, Chat, Spawn, Player-GUI, Server-Utilities).

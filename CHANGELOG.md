@@ -5,6 +5,24 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.0-SNAPSHOT] - 2026-08-17 (Phase 13)
+
+### Added
+- **Server Utilities Module**:
+  - Centralized administrative environment, lifecycle, communication, and diagnostics platform.
+  - **Environment Controls**: Presets (`DAY`, `NOON`, `AFTERNOON`, `SUNSET`, `NIGHT`, `MIDNIGHT`, `SUNRISE`), tick setting, and weather manipulation (`CLEAR`, `RAIN`, `STORM`) with duration support.
+  - **Typed GameRule Engine**: Interactive 45-slot paginated GUI for Paper 26.2 `GameRule<Boolean>` and `GameRule<Integer>` with zero deprecated string methods.
+  - **Asynchronous Pre-Login Maintenance Lockdown**: Strict ban-first precedence hierarchy ($ \text{Ban} \to \text{Maintenance} \to \text{Login} $) and offline UUID permission evaluation without requiring online `Player` entities.
+  - **Safe Lifecycle Countdown**: Phased broadcasts, action-bar timers, world & player saving, and fallback to `Server#shutdown()`.
+  - **Tiered Performance Diagnostics**: Separates lightweight 5-second metrics (TPS, MSPT, JVM RAM, CPU) from expensive 60-second world scans (loaded chunks, entity breakdowns).
+  - **Secure World Inspector**: Inspects environment metadata and dimensions while keeping generation seeds private without explicit permission.
+  - **Exploit-Proof GUIs**: 45-slot `/serverutils` hub, 27-slot `TimeWeatherGui`, 27-slot `DifficultyGui`, 45-slot `GamerulesGui`, 27-slot `MaintenanceSettingsGui`, 27-slot `RestartConfirmGui`, 36-slot `ServerDiagnosticsGui`, and 27-slot `WorldInfoGui`.
+  - **Commands**: `/serverutils`, `/time`, `/weather`, `/difficulty`, `/gamerule`, `/broadcast`, `/maintenance`, `/restartserver`, `/diagnostics`, `/worldinfo`.
+  - 16 new automated unit and integration tests (total 366 tests passing).
+  - Module documentation in `docs/modules/server-utilities.md`.
+
+---
+
 ## [0.13.0-SNAPSHOT] - 2026-08-17 (Phase 12)
 
 ### Added

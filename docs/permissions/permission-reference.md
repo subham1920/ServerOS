@@ -229,3 +229,27 @@
 |---|---|---|
 | `serveros.playergui.use` | `true` | Allows opening the main ServerOS Player Hub menu (`/menu`). |
 | `serveros.playergui.admin` | `op` | Master administration permission for debugging and reloading the Player GUI module (`/menu debug`, `/menu reload`). |
+
+---
+
+## 14. Server Utilities Permissions (Phase 13)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.utilities.use` | `op` | Allows opening the Server Utilities admin GUI hub (`/serverutils`). |
+| `serveros.utilities.time` | `op` | Allows setting or querying world time presets and ticks (`/time`, `/day`, `/night`). |
+| `serveros.utilities.time.admin` | `op` | Allows administrative time modifications across any world. |
+| `serveros.utilities.weather` | `op` | Allows changing or querying world weather conditions (`/weather`, `/sun`, `/rain`, `/storm`). |
+| `serveros.utilities.weather.admin` | `op` | Allows administrative weather modifications across any world. |
+| `serveros.utilities.difficulty` | `op` | Allows changing or querying world difficulty (`/difficulty`). |
+| `serveros.utilities.gamerule` | `op` | Allows inspecting, toggling, or editing typed game rules (`/gamerule`). |
+| `serveros.utilities.broadcast` | `op` | Allows dispatching global broadcast announcements (`/broadcast`). |
+| `serveros.utilities.broadcast.formatting.all` | `op` | Allows interactive click/hover tags in broadcast announcements. |
+| `serveros.utilities.maintenance` | `op` | Allows viewing and toggling server maintenance mode (`/maintenance`). |
+| `serveros.utilities.maintenance.bypass` | `op` | Allows bypassing maintenance mode during pre-login. |
+| `serveros.utilities.restart` | `op` | Allows scheduling, postponing, or cancelling server restarts (`/restartserver`). |
+| `serveros.utilities.shutdown` | `op` | Allows executing direct server shutdowns (`/shutdownserver`). |
+| `serveros.utilities.diagnostics` | `op` | Allows viewing system metrics, memory, and entity counts (`/diagnostics`). |
+| `serveros.utilities.world` | `op` | Allows inspecting world environment and coordinate info (`/worldinfo`). |
+| `serveros.utilities.world.seed` | `op` | Allows viewing the world generation seed in `/worldinfo`. |
+| `serveros.utilities.all` | `op` | Master administration wildcard permission for all Server Utilities features. |

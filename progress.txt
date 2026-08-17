@@ -173,4 +173,15 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
     - 23 New Pure Unit & Integration Tests (Total 333/333 tests passing)
     - Complete documentation under docs/modules/player-gui.md
 
-[ ] Phase 13: Server Utilities Module
+[X] Phase 13: Server Utilities Module
+    - Centralized administrative environment, lifecycle, communication, and diagnostics platform
+    - Environment controls: Presets (DAY, NOON, AFTERNOON, SUNSET, NIGHT, MIDNIGHT, SUNRISE), tick setting, and weather manipulation (CLEAR, RAIN, STORM) with duration support
+    - Typed GameRule engine: Interactive 45-slot paginated GUI for Paper 26.2 GameRule<Boolean> and GameRule<Integer> with zero deprecated string methods
+    - Asynchronous pre-login maintenance lockdown: Strict ban-first precedence hierarchy (Ban -> Maintenance -> Login) and offline UUID permission evaluation without requiring online Player entities
+    - Safe lifecycle countdown: Phased broadcasts, action-bar timers, world & player saving, and fallback to Server#shutdown()
+    - Tiered performance diagnostics: Separates lightweight 5-second metrics (TPS, MSPT, JVM RAM, CPU) from expensive 60-second world scans (loaded chunks, entity breakdowns)
+    - Secure world inspector: Inspects environment metadata and dimensions while keeping generation seeds private without explicit permission
+    - Exploit-Proof GUIs: 45-slot /serverutils hub, 27-slot TimeWeatherGui, 27-slot DifficultyGui, 45-slot GamerulesGui, 27-slot MaintenanceSettingsGui, 27-slot RestartConfirmGui, 36-slot ServerDiagnosticsGui, and 27-slot WorldInfoGui
+    - Commands: /serverutils, /time, /weather, /difficulty, /gamerule, /broadcast, /maintenance, /restartserver, /diagnostics, /worldinfo
+    - 16 New Pure Unit & Integration Tests (Total 366/366 tests passing)
+    - Complete documentation under docs/modules/server-utilities.md

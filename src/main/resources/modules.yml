@@ -30,5 +30,5 @@ modules:
     enabled: true
   player-gui:
     enabled: true
-  utilities:
-    enabled: false
+  server-utilities:
+    enabled: true
