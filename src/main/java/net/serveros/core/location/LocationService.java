@@ -101,12 +101,12 @@ public class LocationService {
         Block ground = world.getBlockAt(blockX, blockY - 1, blockZ);
 
         // Feet and head should not be solid or hazardous
-        if (isHazardousOrSolid(feet.getType()) || isHazardousOrSolid(head.getType())) {
+        if (feet.isSolid() || isHazardous(feet.getType()) || head.isSolid() || isHazardous(head.getType())) {
             return false;
         }
 
         // Ground must be solid and not hazardous
-        return ground.getType().isSolid() && !isHazardous(ground.getType());
+        return ground.isSolid() && !isHazardous(ground.getType());
     }
 
     private boolean isHazardousOrSolid(Material material) {

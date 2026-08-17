@@ -23,8 +23,17 @@ public abstract class ServerOSCommand extends Command {
     private double cooldownSeconds = 0.0;
 
     protected ServerOSCommand(ServerOSPlugin plugin, String name, String description, String usage, List<String> aliases) {
+        this(plugin, name, description, usage, aliases, null, false);
+    }
+
+    @SuppressWarnings("this-escape")
+    protected ServerOSCommand(ServerOSPlugin plugin, String name, String description, String usage, List<String> aliases, String permission, boolean playerOnly) {
         super(name, description, usage, aliases != null ? aliases : Collections.emptyList());
         this.plugin = Objects.requireNonNull(plugin, "plugin cannot be null");
+        if (permission != null && !permission.isBlank()) {
+            setPermission(permission);
+        }
+        this.playerOnly = playerOnly;
     }
 
     public void registerSubcommand(ServerOSCommand subcommand) {

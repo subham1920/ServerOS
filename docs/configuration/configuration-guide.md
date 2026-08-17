@@ -4,7 +4,7 @@ ServerOS uses a modular YAML configuration architecture located in `plugins/Serv
 
 ---
 
-## Configuration Files
+## 1. Core Configuration Files
 
 ### `config.yml`
 Controls global plugin settings, storage engine, and telemetry:
@@ -34,7 +34,7 @@ Allows administrators to toggle any module on or off independently:
 ```yaml
 modules:
   homes:
-    enabled: false
+    enabled: true
   tpa:
     enabled: false
   warps:
@@ -43,6 +43,30 @@ modules:
 
 ---
 
-## Hot Reloading
+## 2. Module Configurations
 
-Run `/serveros reload` to hot-reload configuration files and notify active modules.
+### `modules/homes.yml`
+Controls the Homes module:
+```yaml
+homes:
+  default-limit: 5
+  max-name-length: 32
+  teleport-delay-seconds: 5
+  cancel-on-movement: true
+  movement-threshold: 0.1
+  unsafe-location-check:
+    enabled: true
+    check-lava: true
+    check-fire: true
+    check-suffocation: true
+    check-void: true
+  gui:
+    enabled: true
+    rows: 6
+```
+
+---
+
+## 3. Hot Reloading
+
+Run `/serveros reload` to hot-reload all configuration files and notify active modules.

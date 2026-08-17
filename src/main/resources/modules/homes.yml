@@ -1,0 +1,33 @@
+# ==============================================================================
+# ServerOS - Homes Module Configuration
+# ==============================================================================
+
+homes:
+  # Default home limit for players without specific limit permissions
+  default-limit: 5
+
+  # Maximum character length for home names
+  max-name-length: 32
+
+  # Warmup delay in seconds before teleporting (0 to disable warmup)
+  teleport-delay-seconds: 5
+
+  # Whether to cancel teleportation if the player moves during warmup
+  cancel-on-movement: true
+
+  # Movement threshold in blocks (ignoring yaw/pitch head rotation)
+  movement-threshold: 0.1
+
+  # Safety verification checks prior to teleportation
+  unsafe-location-check:
+    enabled: true
+    check-lava: true
+    check-fire: true
+    check-suffocation: true
+    check-void: true
+
+  # GUI Configuration
+  gui:
+    enabled: true
+    # Rows for the Homes GUI (1 to 6)
+    rows: 6

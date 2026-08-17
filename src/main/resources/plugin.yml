@@ -14,6 +14,29 @@ commands:
     aliases: [sos]
     permission: serveros.admin
     usage: /serveros <help|reload|version|modules|info|debug>
+  home:
+    description: Teleport to a personal home or open the homes menu.
+    permission: serveros.homes.teleport
+    usage: /home [name]
+  sethome:
+    description: Create a new home at your current location.
+    permission: serveros.homes.sethome
+    usage: /sethome [name]
+  delhome:
+    description: Delete a personal home.
+    aliases: [deletehome, remhome]
+    permission: serveros.homes.delete
+    usage: /delhome [name]
+  homes:
+    description: Open the GUI homes menu.
+    aliases: [homelist, listhomes]
+    permission: serveros.homes.list
+    usage: /homes [player]
+  homeinfo:
+    description: Display detailed information about a home.
+    aliases: [hinfo]
+    permission: serveros.homes.info
+    usage: /homeinfo <name> [player]
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -23,6 +46,7 @@ permissions:
       serveros.modules.manage: true
       serveros.debug: true
       serveros.info: true
+      serveros.homes.admin: true
   serveros.reload:
     description: Allows reloading ServerOS configuration.
     default: op
@@ -34,4 +58,54 @@ permissions:
     default: op
   serveros.info:
     description: Allows viewing ServerOS system information.
+    default: op
+  serveros.homes.use:
+    description: Base permission to use the homes system.
+    default: true
+    children:
+      serveros.homes.teleport: true
+      serveros.homes.sethome: true
+      serveros.homes.delete: true
+      serveros.homes.list: true
+      serveros.homes.info: true
+  serveros.homes.teleport:
+    description: Allows teleporting to personal homes.
+    default: true
+  serveros.homes.sethome:
+    description: Allows creating personal homes.
+    default: true
+  serveros.homes.delete:
+    description: Allows deleting personal homes.
+    default: true
+  serveros.homes.list:
+    description: Allows viewing personal homes list and GUI.
+    default: true
+  serveros.homes.info:
+    description: Allows viewing detailed home metadata.
+    default: true
+  serveros.homes.teleport.bypass-warmup:
+    description: Bypasses the teleport warmup countdown.
+    default: false
+  serveros.homes.unlimited:
+    description: Grants unlimited home creation.
+    default: false
+  serveros.homes.admin:
+    description: Administrative permission to manage all players' homes.
+    default: op
+    children:
+      serveros.homes.admin.view: true
+      serveros.homes.admin.teleport: true
+      serveros.homes.admin.set: true
+      serveros.homes.admin.delete: true
+  serveros.homes.admin.view:
+    description: Allows viewing other players' homes.
+    default: op
+  serveros.homes.admin.teleport:
+    description: Allows teleporting to other players' homes.
+    default: op
+  serveros.homes.admin.set:
+    description: Allows creating homes for other players.
+    default: op
+  serveros.homes.admin.delete:
+    description: Allows deleting other players' homes.
     default: op

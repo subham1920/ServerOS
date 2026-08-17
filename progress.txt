@@ -1,44 +1,43 @@
-ServerOS Development Progress Tracker
-======================================
-Current Date: 2026-08-17
-Target: Paper 26.2 / Spigot 26.2 | Java 25 | Adventure 5
+================================================================================
+SERVEROS DEVELOPMENT PROGRESS TRACKER
+================================================================================
 
-PHASES STATUS:
-[x] PHASE 0 — Project/Core Architecture (COMPLETED)
-[ ] PHASE 1 — Homes (PENDING)
-[ ] PHASE 2 — TPA (PENDING)
-[ ] PHASE 3 — Warps (PENDING)
-[ ] PHASE 4 — Player Management (PENDING)
-[ ] PHASE 5 — Inventory Viewer / Offline Inventory (PENDING)
-[ ] PHASE 6 — Staff Mode (PENDING)
-[ ] PHASE 7 — Ranks & Permissions (PENDING)
-[ ] PHASE 8 — Tablist (PENDING)
-[ ] PHASE 9 — Scoreboard (PENDING)
-[ ] PHASE 10 — Chat (PENDING)
-[ ] PHASE 11 — Spawn (PENDING)
-[ ] PHASE 12 — Player GUI (PENDING)
-[ ] PHASE 13 — Server Utilities (PENDING)
-[ ] PHASE 14 — Vault/LuckPerms integrations & cross-module integration (PENDING)
-[ ] PHASE 15 — Comprehensive debugging and adversarial testing (PENDING)
-[ ] PHASE 16 — Performance optimization (PENDING)
-[ ] PHASE 17 — Documentation/release preparation (PENDING)
-[ ] PHASE 18 — Modrinth/GitHub release preparation (PENDING)
+[X] Phase 0: Core Architecture Finalization
+    - Gradle Kotlin DSL build setup (Java 25, Paper 26.2 build.112-stable, Spigot 26.2)
+    - plugin.yml standard manifest
+    - ServerOSAPI gateway & ServerOSPlugin
+    - ModuleManager with topological DAG dependency sorting
+    - ConfigurationService with atomic replacement
+    - MessageService with Adventure 5 / MiniMessage
+    - StorageService with YamlStorageProvider & JsonStorageProvider
+    - PermissionService with LuckPerms 5.5 provider & Internal fallback
+    - IntegrationService (LuckPerms & Vault hooks)
+    - CommandService with ServerOSCommand & /serveros master command
+    - GuiService with Gui, GuiButton, and GuiListener anti-exploit
+    - Telemetry (bStats relocated)
+    - 24 Unit Tests passed
 
-CURRENT STAGE SUMMARY:
-- Completed Phase: Phase 0 (Core Architecture)
-- Next Phase: Phase 1 (Homes)
-- Implemented Infrastructure:
-  * Module Lifecycle Manager with DAG Dependency Sorting
-  * Configuration Service (config.yml, messages.yml, modules.yml, modules/<id>.yml)
-  * Adventure 5 MiniMessage Message Service with Placeholder Registry
-  * Asynchronous Storage Service with YAML and JSON backends (Atomic Saves + Path Traversal Defense)
-  * Permission Service with LuckPerms 5.5 and Internal Bukkit Fallback
-  * Integration Service for LuckPerms and Vault
-  * Command Service with Subcommand Routing and /serveros Master Command
-  * Reusable Inventory GUI Framework with Click/Drag Item Duplication Protection
-  * Scheduler Service, Cooldown Service, Location Service, and Structured Logger
-  * bStats Metrics Service with Custom Charts
-- Automated Tests: 24/24 passing unit tests.
-- Known Limitations:
-  * Database engines (SQLite / MySQL connection pooling) deferred to later phases to keep Phase 0 dependency-light.
-  * Feature modules are not yet implemented per Phase 0 specification.
+[X] Phase 1: Homes Module
+    - Immutable Home domain model with authoritative worldUuid & serialization
+    - HomeStatus enum (SAFE, WORLD_UNAVAILABLE, UNSAFE_LAVA, UNSAFE_FIRE, UNSAFE_SUFFOCATION, UNSAFE_VOID, UNSAFE_LOCATION)
+    - HomeService with per-player sequential asynchronous mutation pipelines
+    - Permission limit resolution (default-limit, serveros.homes.limit.<N>, serveros.homes.unlimited)
+    - HomeTeleportService with warmup countdown, positional-only movement cancellation, and multi-block collision safety validation
+    - HomesGui paginated 54-slot inventory with status icons, delete confirmation modal, and create button
+    - HomeCreationPrompt chat session handler with timeout & cancel
+    - Commands: /home, /sethome, /delhome, /homes, /homeinfo with player and admin modes
+    - 21 New Pure Unit & Integration Tests (Total 45/45 tests passing)
+    - Complete documentation under docs/
+
+[ ] Phase 2: TPA Module
+[ ] Phase 3: Warps Module
+[ ] Phase 4: Player Management Module
+[ ] Phase 5: Inventory Viewer Module
+[ ] Phase 6: Staff Mode Module
+[ ] Phase 7: Ranks Module
+[ ] Phase 8: Tablist Module
+[ ] Phase 9: Scoreboard Module
+[ ] Phase 10: Chat Module
+[ ] Phase 11: Spawn Module
+[ ] Phase 12: Player GUI Module
+[ ] Phase 13: Server Utilities Module

@@ -1,29 +1,38 @@
 # Changelog
 
-All notable changes to the ServerOS project will be documented in this file.
+All notable changes to the **ServerOS** project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [0.1.0-SNAPSHOT] - 2026-08-17
+## [0.2.0-SNAPSHOT] - 2026-08-17 (Phase 1)
 
 ### Added
-- **Phase 0 (Core Architecture)** complete initialization.
-- Gradle Kotlin DSL build system targeting **Java 25** and **Paper 26.2** (`26.2.build.112-stable`).
-- Standard Bukkit/Spigot `plugin.yml` descriptor (`api-version: '26.2'`) ensuring cross-compatibility across Paper and Spigot.
-- Dynamic `ModuleManager` with topological dependency sorting (DAG) and lifecycle states (`UNLOADED`, `LOADED`, `ENABLED`, `DISABLED`, `FAILED`).
-- `ConfigurationService` managing `config.yml`, `messages.yml`, `modules.yml`, and isolated module configurations with atomic save operations.
-- `MessageService` powered by **Adventure 5** and **MiniMessage** with global and contextual tag resolution.
-- Asynchronous non-blocking `StorageService` with pluggable `YamlStorageProvider` and `JsonStorageProvider`, featuring path-traversal security guards and atomic file replacement.
-- Pluggable `PermissionService` with native **LuckPerms 5.5** provider and internal fallback provider.
-- `IntegrationService` with runtime detection and hooking for **LuckPerms** and **Vault** (Economy, Permissions, Chat).
-- `SchedulerService` wrapping asynchronous and synchronous task scheduling across Paper and Spigot.
-- Thread-safe `CooldownService` for high-concurrency player cooldowns.
-- `LocationService` with safety validation (hazardous block and void protection) and map serialization.
-- Reusable `GuiService` inventory GUI framework with click/drag safety and item duplication prevention.
-- Master `/serveros` administrative command (`help`, `reload`, `version`, `modules`, `info`, `debug`).
-- Anonymous aggregate telemetry with **bStats** (shaded and relocated).
-- Automated unit test suite with 24 passing tests across core services.
-- Comprehensive technical documentation and developer guides under `docs/`.
+- **Homes Module**:
+  - Immutable `Home` domain model with authoritative `worldUuid` and portable map serialization.
+  - Comprehensive `HomeStatus` classification (`SAFE`, `WORLD_UNAVAILABLE`, `UNSAFE_LAVA`, `UNSAFE_FIRE`, `UNSAFE_SUFFOCATION`, `UNSAFE_VOID`, `UNSAFE_LOCATION`).
+  - `HomeService` with ordered per-player asynchronous mutation pipelines and granular permission limit resolution (`serveros.homes.limit.<N>`, `serveros.homes.unlimited`).
+  - `HomeTeleportService` with configurable warmup countdown, positional-only movement detection, and multi-block collision safety validation.
+  - Paginated `HomesGui` (54 slots) with dynamic slot masking, live status item rendering, and deletion confirmation modal (`HomeConfirmDeleteGui`).
+  - Interactive chat creation flow (`HomeCreationPrompt`) with timeout and cancellation protection.
+  - Commands: `/home [name] [player]`, `/sethome [name] [player]`, `/delhome [name] [player]`, `/homes [player]`, `/homeinfo <name> [player]`.
+  - 21 new pure unit and integration tests (total 45 tests passing).
+  - Module documentation in `docs/modules/homes.md`.
+
+---
+
+## [0.1.0-SNAPSHOT] - 2026-08-17 (Phase 0)
+
+### Added
+- Core architecture for ServerOS targeting Paper 26.2 and Spigot 26.2 on Java 25.
+- Modular monolith system with `ModuleManager` and topological DAG dependency sorting.
+- Thread-safe `ConfigurationService` with atomic file persistence.
+- Adventure 5 / MiniMessage `MessageService` with `PlaceholderRegistry`.
+- Pluggable `StorageService` with async `YamlStorageProvider` and `JsonStorageProvider`.
+- Pluggable `PermissionService` with native LuckPerms 5.5 provider and Bukkit OP fallback.
+- `IntegrationService` detecting and hooking LuckPerms and Vault.
+- `CommandService` and `/serveros` master command (`help`, `reload`, `version`, `modules`, `info`, `debug`).
+- `GuiService` with anti-duplication `GuiListener`.
+- 24 automated unit tests.

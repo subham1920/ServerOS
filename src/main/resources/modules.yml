@@ -5,9 +5,9 @@
 # ==============================================================================
 
 modules:
-  # Feature modules (strictly Phase 1-13)
+  # Feature modules
   homes:
-    enabled: false
+    enabled: true
   tpa:
     enabled: false
   warps:

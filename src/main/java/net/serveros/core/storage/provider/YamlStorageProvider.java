@@ -84,7 +84,7 @@ public class YamlStorageProvider implements StorageProvider {
                 }
 
                 YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
-                Map<String, Object> values = config.getValues(true);
+                Map<String, Object> values = sectionToMap(config);
                 return Optional.of(values);
             } catch (Exception e) {
                 logger.severe("Error loading YAML data for [" + category + "/" + key + "]: " + e.getMessage(), e);
@@ -163,6 +163,22 @@ public class YamlStorageProvider implements StorageProvider {
                 return false;
             }
         }, ioExecutor);
+    }
+
+    private Map<String, Object> sectionToMap(org.bukkit.configuration.ConfigurationSection section) {
+        Map<String, Object> map = new HashMap<>();
+        if (section == null) {
+            return map;
+        }
+        for (String key : section.getKeys(false)) {
+            Object val = section.get(key);
+            if (val instanceof org.bukkit.configuration.ConfigurationSection subSection) {
+                map.put(key, sectionToMap(subSection));
+            } else {
+                map.put(key, val);
+            }
+        }
+        return map;
     }
 
     @Override

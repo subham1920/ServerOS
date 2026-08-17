@@ -15,9 +15,9 @@ import java.util.List;
  */
 public class ServerOSMasterCommand extends ServerOSCommand {
 
+    @SuppressWarnings("this-escape")
     public ServerOSMasterCommand(ServerOSPlugin plugin) {
-        super(plugin, "serveros", "Main ServerOS administration command", "/serveros <help|reload|version|modules|info|debug>", List.of("sos"));
-        setPermission("serveros.admin");
+        super(plugin, "serveros", "ServerOS master administration command", "/serveros <subcommand>", List.of("sos"), "serveros.admin", false);
 
         registerSubcommand(new HelpSubcommand(plugin));
         registerSubcommand(new ReloadSubcommand(plugin));

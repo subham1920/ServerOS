@@ -1,112 +1,151 @@
-ServerOS Architecture Structure
-================================
-Target: Paper 26.2 (build 112-stable) / Spigot 26.2 | Java 25 | Gradle Kotlin DSL
-
 ServerOS/
-├── .gitignore
-├── build.gradle.kts                     # Gradle build script with Java 25 & ShadowJar
-├── settings.gradle.kts                  # Root project settings
-├── gradle.properties                    # JVM tuning & parallel build flags
-├── README.md                            # Main project overview and setup
-├── LICENSE                              # MIT License
-├── CHANGELOG.md                         # Semantic changelog
-├── CONTRIBUTING.md                      # Contribution guidelines
-├── structure.txt                        # Human-readable architectural layout
-├── progress.txt                         # Development phases & module tracking
-├── report.txt                           # Technical engineering report
-│
-├── docs/                                # Technical Documentation
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── structure.txt
+├── progress.txt
+├── report.txt
+├── docs/
 │   ├── architecture/
-│   │   └── core-architecture.md         # Detailed core subsystems guide
+│   │   └── core-architecture.md
 │   ├── configuration/
-│   │   └── configuration-guide.md       # Configuration management reference
+│   │   └── configuration-guide.md
 │   ├── commands/
-│   │   └── command-reference.md         # Master command reference
+│   │   └── command-reference.md
 │   ├── permissions/
-│   │   └── permission-reference.md       # Permissions reference
+│   │   └── permission-reference.md
 │   ├── modules/
-│   │   └── module-lifecycle.md          # Module lifecycle and DAG resolution
+│   │   ├── module-lifecycle.md
+│   │   └── homes.md
 │   ├── integrations/
-│   │   └── vault-and-luckperms.md       # Third-party integration details
+│   │   └── vault-and-luckperms.md
 │   └── development/
-│       └── developer-guide.md           # Guide for extending ServerOS
-│
-└── src/
-    ├── main/
-    │   ├── java/net/serveros/
-    │   │   ├── ServerOSPlugin.java      # JavaPlugin entrypoint & API implementation
-    │   │   ├── api/
-    │   │   │   ├── ServerOSAPI.java     # Public API gateway singleton
-    │   │   │   └── module/
-    │   │   │       ├── ServerOSModule.java    # Module contract interface
-    │   │   │       ├── ModuleState.java       # Lifecycle state enum
-    │   │   │       ├── ModuleMetadata.java    # Immutable metadata record
-    │   │   │       └── AbstractModule.java    # Base module implementation
-    │   │   └── core/
-    │   │       ├── command/
-    │   │       │   ├── CommandContext.java         # Execution context & argument parsing
-    │   │       │   ├── ServerOSCommand.java        # Base command with subcommands & cooldowns
-    │   │       │   ├── CommandService.java         # Dynamic CommandMap registration
-    │   │       │   └── ServerOSMasterCommand.java  # /serveros master command handler
-    │   │       ├── config/
-    │   │       │   ├── ConfigFile.java             # Thread-safe YAML wrapper with atomic saves
-    │   │       │   └── ConfigurationService.java   # Central config manager & hot-reload
-    │   │       ├── cooldown/
-    │   │       │   └── CooldownService.java        # Thread-safe cooldown manager
-    │   │       ├── gui/
-    │   │       │   ├── Gui.java                    # GUI inventory container
-    │   │       │   ├── GuiButton.java              # Clickable button with context action
-    │   │       │   ├── GuiContext.java             # Inventory click event record
-    │   │       │   ├── GuiListener.java            # Event listener preventing item theft
-    │   │       │   └── GuiService.java             # GUI tracker and session manager
-    │   │       ├── integration/
-    │   │       │   ├── Integration.java            # Integration contract
-    │   │       │   ├── IntegrationService.java     # Integration detector and manager
-    │   │       │   ├── luckperms/LuckPermsIntegration.java
-    │   │       │   └── vault/VaultIntegration.java
-    │   │       ├── location/
-    │   │       │   └── LocationService.java        # Safe location verification & serialization
-    │   │       ├── logging/
-    │   │       │   └── ServerOSLogger.java         # Standardized structured logger
-    │   │       ├── message/
-    │   │       │   ├── MessageKey.java             # Standard message string keys
-    │   │       │   ├── PlaceholderRegistry.java    # Dynamic & global placeholder builder
-    │   │       │   └── MessageService.java         # Adventure 5 MiniMessage engine
-    │   │       ├── metrics/
-    │   │       │   └── MetricsService.java         # bStats aggregate metrics reporter
-    │   │       ├── module/
-    │   │       │   └── ModuleManager.java          # Topological module DAG resolution & lifecycle
-    │   │       ├── permission/
-    │   │       │   ├── PermissionProvider.java     # Permission provider interface
-    │   │       │   ├── InternalPermissionProvider.java
-    │   │       │   ├── LuckPermsPermissionProvider.java
-    │   │       │   └── PermissionService.java      # Active permission provider router
-    │   │       ├── scheduler/
-    │   │       │   └── SchedulerService.java       # Async & Sync task scheduler
-    │   │       ├── storage/
-    │   │       │   ├── StorageType.java            # Backend enum (YAML, JSON, SQLITE, MYSQL)
-    │   │       │   ├── StorageProvider.java        # Asynchronous CRUD interface
-    │   │       │   ├── StorageService.java         # Storage backend router
-    │   │       │   └── provider/
-    │   │       │       ├── YamlStorageProvider.java# Default asynchronous YAML engine
-    │   │       │       └── JsonStorageProvider.java# Lightweight asynchronous JSON engine
-    │   │       └── util/
-    │   │           ├── ValidationUtils.java        # Input sanitization & path traversal check
-    │   │           └── TextUtils.java              # Duration and string formatters
-    │   └── resources/
-    │       ├── plugin.yml                          # Standard plugin manifest (api-version: '26.2')
-    │       ├── config.yml                          # Global configuration
-    │       ├── messages.yml                        # MiniMessage templates
-    │       └── modules.yml                         # Module enable/disable toggles
-    └── test/
-        └── java/net/serveros/
-            ├── config/ConfigurationServiceTest.java
-            ├── cooldown/CooldownServiceTest.java
-            ├── message/MessageServiceTest.java
-            ├── module/ModuleManagerTest.java
-            ├── permission/PermissionServiceTest.java
-            ├── storage/YamlStorageProviderTest.java
-            ├── storage/JsonStorageProviderTest.java
-            └── util/
-                ├── TextUtilsTest.java
-                └── ValidationUtilsTest.java
+│       └── developer-guide.md
+├── src/
+│   ├── main/
+│   │   ├── java/net/serveros/
+│   │   │   ├── ServerOSPlugin.java
+│   │   │   ├── api/
+│   │   │   │   ├── ServerOSAPI.java
+│   │   │   │   └── module/
+│   │   │   │       ├── ServerOSModule.java
+│   │   │   │       ├── ModuleState.java
+│   │   │   │       ├── ModuleMetadata.java
+│   │   │   │       └── AbstractModule.java
+│   │   │   ├── core/
+│   │   │   │   ├── command/
+│   │   │   │   │   ├── CommandContext.java
+│   │   │   │   │   ├── ServerOSCommand.java
+│   │   │   │   │   ├── CommandService.java
+│   │   │   │   │   └── ServerOSMasterCommand.java
+│   │   │   │   ├── config/
+│   │   │   │   │   ├── ConfigFile.java
+│   │   │   │   │   └── ConfigurationService.java
+│   │   │   │   ├── cooldown/
+│   │   │   │   │   └── CooldownService.java
+│   │   │   │   ├── gui/
+│   │   │   │   │   ├── Gui.java
+│   │   │   │   │   ├── GuiButton.java
+│   │   │   │   │   ├── GuiContext.java
+│   │   │   │   │   ├── GuiListener.java
+│   │   │   │   │   └── GuiService.java
+│   │   │   │   ├── integration/
+│   │   │   │   │   ├── Integration.java
+│   │   │   │   │   ├── IntegrationService.java
+│   │   │   │   │   ├── luckperms/
+│   │   │   │   │   │   └── LuckPermsIntegration.java
+│   │   │   │   │   └── vault/
+│   │   │   │   │       └── VaultIntegration.java
+│   │   │   │   ├── location/
+│   │   │   │   │   └── LocationService.java
+│   │   │   │   ├── logging/
+│   │   │   │   │   └── ServerOSLogger.java
+│   │   │   │   ├── message/
+│   │   │   │   │   ├── MessageKey.java
+│   │   │   │   │   ├── MessageService.java
+│   │   │   │   │   └── PlaceholderRegistry.java
+│   │   │   │   ├── metrics/
+│   │   │   │   │   └── MetricsService.java
+│   │   │   │   ├── module/
+│   │   │   │   │   └── ModuleManager.java
+│   │   │   │   ├── permission/
+│   │   │   │   │   ├── PermissionProvider.java
+│   │   │   │   │   ├── InternalPermissionProvider.java
+│   │   │   │   │   ├── LuckPermsPermissionProvider.java
+│   │   │   │   │   └── PermissionService.java
+│   │   │   │   ├── scheduler/
+│   │   │   │   │   └── SchedulerService.java
+│   │   │   │   ├── storage/
+│   │   │   │   │   ├── StorageProvider.java
+│   │   │   │   │   ├── StorageService.java
+│   │   │   │   │   ├── StorageType.java
+│   │   │   │   │   └── provider/
+│   │   │   │   │       ├── JsonStorageProvider.java
+│   │   │   │   │       └── YamlStorageProvider.java
+│   │   │   │   └── util/
+│   │   │   │       ├── TextUtils.java
+│   │   │   │       └── ValidationUtils.java
+│   │   │   └── modules/
+│   │   │       └── homes/
+│   │   │           ├── HomesModule.java
+│   │   │           ├── command/
+│   │   │           │   ├── DelHomeCommand.java
+│   │   │           │   ├── HomeCommand.java
+│   │   │           │   ├── HomeInfoCommand.java
+│   │   │           │   ├── HomesCommand.java
+│   │   │           │   └── SetHomeCommand.java
+│   │   │           ├── gui/
+│   │   │           │   ├── HomeConfirmDeleteGui.java
+│   │   │           │   ├── HomeCreationPrompt.java
+│   │   │           │   └── HomesGui.java
+│   │   │           ├── listener/
+│   │   │           │   └── HomeTeleportListener.java
+│   │   │           ├── model/
+│   │   │           │   ├── Home.java
+│   │   │           │   ├── HomeResult.java
+│   │   │           │   └── HomeStatus.java
+│   │   │           └── service/
+│   │   │               ├── HomeService.java
+│   │   │               └── HomeTeleportService.java
+│   │   └── resources/
+│   │       ├── config.yml
+│   │       ├── messages.yml
+│   │       ├── modules.yml
+│   │       ├── plugin.yml
+│   │       └── modules/
+│   │           └── homes.yml
+│   └── test/
+│       └── java/net/serveros/
+│           ├── config/
+│           │   └── ConfigurationServiceTest.java
+│           ├── cooldown/
+│           │   └── CooldownServiceTest.java
+│           ├── message/
+│           │   └── MessageServiceTest.java
+│           ├── module/
+│           │   └── ModuleManagerTest.java
+│           ├── permission/
+│           │   └── PermissionServiceTest.java
+│           ├── storage/
+│           │   ├── JsonStorageProviderTest.java
+│           │   └── YamlStorageProviderTest.java
+│           ├── util/
+│           │   ├── TextUtilsTest.java
+│           │   └── ValidationUtilsTest.java
+│           └── modules/
+│               └── homes/
+│                   ├── unit/
+│                   │   ├── HomeLimitResolutionTest.java
+│                   │   ├── HomeModelTest.java
+│                   │   ├── HomePaginationTest.java
+│                   │   ├── HomeStatusTest.java
+│                   │   └── HomeValidationTest.java
+│                   └── integration/
+│                       ├── HomeSafetyValidationTest.java
+│                       └── HomeServiceConcurrencyTest.java
