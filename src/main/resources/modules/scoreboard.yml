@@ -1,0 +1,103 @@
+# ================================================================================
+# SERVEROS — SCOREBOARD CONFIGURATION
+# ================================================================================
+
+scoreboard:
+  # Master toggle for the Scoreboard module
+  enabled: true
+
+  ownership:
+    # Ownership mode: serveros (ServerOS manages dedicated scoreboards), disabled
+    mode: "serveros"
+    # Whether to restore the player's previous scoreboard when ServerOS releases control
+    restore-previous: true
+    # Policy when an external plugin alters the player's scoreboard: YIELD, RECLAIM, IGNORE
+    takeover-policy: "YIELD"
+
+  # Default fallback template ID
+  default-template: "default"
+
+  refresh:
+    # Interval in ticks for updating dynamic vitals, coordinates, time, and TPS
+    dynamic-ticks: 20
+    # Interval in ticks for updating network ping and player counts
+    ping-and-counts-ticks: 100
+    # Interval in ticks for querying Vault economy balances
+    balance-ticks: 200
+    # Interval in ticks for advancing animated title frames
+    animation-ticks: 10
+
+  templates:
+    default:
+      display-name: "Default Survival"
+      enabled: true
+      priority: 0
+      title:
+        - "<gradient:#00c6ff:#0072ff><bold>ServerOS Network</bold></gradient>"
+      lines:
+        - "<gray>Player: <white><player>"
+        - "<gray>Rank: <rank_prefix><rank>"
+        - "<gray>Balance: <gold>$<balance></gold>"
+        - ""
+        - "<gray>World: <white><world>"
+        - "<gray>Coords: <white><x>, <y>, <z>"
+        - ""
+        - "<gray>Online: <green><visible_players></green><dark_gray>/</dark_gray><white><max_players></white>"
+        - "<gray>Ping: <yellow><ping>ms</yellow> <dark_gray>•</dark_gray> TPS: <green><server_tps></green>"
+        - ""
+        - "<dark_gray>play.yourserver.net</dark_gray>"
+
+    staff:
+      display-name: "Staff Operating Mode"
+      enabled: true
+      required-permission: "serveros.scoreboard.template.staff"
+      priority: 100
+      title:
+        - "<red><bold>STAFF MODE</bold></red>"
+        - "<gold><bold>STAFF MODE</bold></gold>"
+      lines:
+        - "<gray>Staff: <white><player>"
+        - "<gray>Rank: <rank_prefix><rank>"
+        - "<gray>Vanish: <yellow><vanished></yellow>"
+        - ""
+        - "<gray>TPS: <green><server_tps></green> <dark_gray>•</dark_gray> MSPT: <yellow><server_mspt></yellow>"
+        - "<gray>Online: <white><online_players> (<visible_players> vis)</white>"
+        - "<gray>Coords: <white><world> (<x>,<y>,<z>)</white>"
+        - ""
+        - "<red>serveros.staff.mode</red>"
+
+    nether:
+      display-name: "Nether Survival"
+      enabled: true
+      world-restrictions:
+        - "world_nether"
+      priority: 50
+      title:
+        - "<gradient:#ff416c:#ff4b2b><bold>The Nether</bold></gradient>"
+      lines:
+        - "<gray>Player: <white><player>"
+        - "<gray>Rank: <rank_prefix><rank>"
+        - ""
+        - "<gray>Coords: <red><x>, <y>, <z></red>"
+        - "<gray>Hazard: <red>Beds Explode!</red>"
+        - ""
+        - "<gray>TPS: <green><server_tps></green>"
+        - "<dark_gray>play.yourserver.net</dark_gray>"
+
+    the_end:
+      display-name: "The End Dimension"
+      enabled: true
+      world-restrictions:
+        - "world_the_end"
+      priority: 50
+      title:
+        - "<gradient:#8a2387:#e94057><bold>The End</bold></gradient>"
+      lines:
+        - "<gray>Player: <white><player>"
+        - "<gray>Rank: <rank_prefix><rank>"
+        - ""
+        - "<gray>Coords: <light_purple><x>, <y>, <z></light_purple>"
+        - "<gray>Void Warning: <yellow>Be careful!</yellow>"
+        - ""
+        - "<gray>TPS: <green><server_tps></green>"
+        - "<dark_gray>play.yourserver.net</dark_gray>"

@@ -301,11 +301,47 @@ tablist:
       text: "<gray>[V]</gray> "
 ```
 
+### 2.9 `modules/scoreboard.yml`
+
+```yaml
+scoreboard:
+  enabled: true
+  ownership:
+    mode: "serveros"
+    restore-previous: true
+    takeover-policy: "YIELD"
+  default-template: "default"
+  refresh:
+    dynamic-ticks: 20
+    ping-and-counts-ticks: 100
+    balance-ticks: 200
+    animation-ticks: 10
+  templates:
+    default:
+      display-name: "Default Survival"
+      enabled: true
+      priority: 0
+      title:
+        - "<gradient:#00c6ff:#0072ff><bold>ServerOS Network</bold></gradient>"
+      lines:
+        - "<gray>Player: <white><player>"
+        - "<gray>Rank: <rank_prefix><rank>"
+        - "<gray>Balance: <gold>$<balance></gold>"
+        - ""
+        - "<gray>World: <white><world>"
+        - "<gray>Coords: <white><x>, <y>, <z>"
+        - ""
+        - "<gray>Online: <green><visible_players></green><dark_gray>/</dark_gray><white><max_players></white>"
+        - "<gray>Ping: <yellow><ping>ms</yellow> <dark_gray>•</dark_gray> TPS: <green><server_tps></green>"
+        - ""
+        - "<dark_gray>play.yourserver.net</dark_gray>"
+```
+
 ---
 
 ## 3. Hot Reloading
 
-Run `/serveros reload` to hot-reload all configuration files and notify active modules.
+Run `/serveros reload` or `/scoreboard reload` to hot-reload all configuration files and refresh active modules.
 
 
 

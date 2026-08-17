@@ -129,3 +129,15 @@ Permission: `serveros.admin`
 | `/tablist reload` | | `serveros.tablist.admin` | Hot-reloads `modules/tablist.yml` and refreshes all online players. |
 | `/tablist preview` | | `serveros.tablist.preview` | Pushes a formatted tablist header and footer preview to the caller. |
 | `/tablist debug` | | `serveros.tablist.admin` | Displays internal sorting modes and active tablist metrics. |
+
+---
+
+## 9. Scoreboard Module (`/scoreboard`, `/sb`, `/sidebar`)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/scoreboard` | `sb`, `sidebar` | `serveros.scoreboard.use` | Opens the 36-slot Scoreboard Settings GUI. |
+| `/scoreboard toggle` | `sb toggle` | `serveros.scoreboard.toggle` | Toggles personal sidebar visibility on/off. |
+| `/scoreboard reload` | `sb reload` | `serveros.scoreboard.admin` | Hot-reloads `modules/scoreboard.yml` and refreshes all sessions. |
+| `/scoreboard preview [tpl]` | `sb preview` | `serveros.scoreboard.preview` | Forces a refresh / preview of the sidebar on self. |
+| `/scoreboard debug` | `sb debug` | `serveros.scoreboard.admin` | Dumps session lifecycle states, cached TPS, MSPT, and ownership. |

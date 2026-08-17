@@ -79,6 +79,15 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Strict Phase 6 Vanish integration ensuring vanished staff are completely hidden from ordinary players and accurately omitted from `<visible_players>` counts.
   - Staff indicator badges (`[STAFF]`) and vanity tags (`[V]`) visible only to authorized viewers.
   - 36-slot administrative configuration GUI (`TablistSettingsGui`) and `/tablist` management commands.
+- **Phase 9: Scoreboard Module**:
+  - Modern, GUI-administered sidebar scoreboard engine using native Paper 26.2 Adventure Component and `NumberFormat.blank()` APIs.
+  - Stateful ownership lifecycle (`UNOWNED` $\to$ `ACTIVE` $\to$ `RESTORED`) with safe previous scoreboard instance restoration.
+  - Configurable external plugin takeover policy (`YIELD`, `RECLAIM`, `IGNORE`).
+  - Flicker-free differential line rendering skipping identical components in-place.
+  - Deterministic 6-step template selection (`Permission` $\to$ `World` $\to$ `Priority` $\to$ `ID` $\to$ `Default`).
+  - Multi-frame title animations, dynamic player vitals, coordinates, Vault economy balance (`<balance>`), rolling server TPS/MSPT, and $O(1)$ cached visibility counts.
+  - Decoupled player toggle preferences (`ScoreboardPreferenceService`) persisted via `StorageService` without touching `PlayerProfile`.
+  - 36-slot administrative configuration GUI (`ScoreboardSettingsGui`) and `/scoreboard` (`/sb`) command suite.
 
 ---
 

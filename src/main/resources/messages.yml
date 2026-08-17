@@ -305,3 +305,18 @@ tablist:
     console-not-supported: "<red>Console cannot receive a visual tablist preview.</red>"
   debug:
     info: "<gold>=== ServerOS Tablist Debug ===</gold><newline><gray>Enabled: <yellow><enabled></yellow> | Sort Mode: <yellow><sort_mode></yellow> | TPS: <yellow><tps></yellow> | Online: <yellow><online></yellow></gray>"
+
+# ==============================================================================
+# SCOREBOARD MESSAGES
+# ==============================================================================
+scoreboard:
+  usage: "<yellow>Usage: /scoreboard [toggle|reload|preview|debug|gui]</yellow>"
+  toggle:
+    feedback: "<green>Scoreboard has been <yellow><state></yellow>.</green>"
+  reload:
+    success: "<green>Scoreboard configuration reloaded and refreshed for all online players.</green>"
+  preview:
+    sent: "<green>Scoreboard preview pushed to your sidebar.</green>"
+    console-not-supported: "<red>Console cannot receive a visual scoreboard preview.</red>"
+  debug:
+    info: "<gold>=== ServerOS Scoreboard Debug ===</gold><newline><gray>Enabled: <yellow><enabled></yellow> | Ownership: <yellow><ownership></yellow> | Sessions: <yellow><sessions></yellow> | TPS: <yellow><tps></yellow> | MSPT: <yellow><mspt></yellow></gray>"

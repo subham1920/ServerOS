@@ -5,6 +5,27 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0-SNAPSHOT] - 2026-08-17 (Phase 9)
+
+### Added
+- **Scoreboard Module**:
+  - Production-grade, GUI-first sidebar scoreboard system utilizing Paper 26.2 native Adventure Component and NumberFormat APIs.
+  - Paper 26.2 Component-native line rendering (`Score.customName(Component)`) and header rendering (`Objective.displayName(Component)`).
+  - Red score number elimination via native Minecraft score format packet (`Objective.numberFormat(NumberFormat.blank())`).
+  - Scoreboard ownership and session lifecycle model (`UNOWNED` $\to$ `ACQUIRING` $\to$ `ACTIVE` $\to$ `RELEASING` $\to$ `RESTORED`) with safe previous scoreboard instance restoration.
+  - External scoreboard takeover policies (`YIELD`, `RECLAIM`, `IGNORE`).
+  - Flicker-free differential line rendering skipping unchanged components in-place.
+  - Deterministic 6-step template selection (`Permission` $\to$ `World Restrictions` $\to$ `Priority Descending` $\to$ `Alphabetical ID Tie-Break` $\to$ `Default Fallback`).
+  - Multi-frame title animations with decoupled periodic frame advancement.
+  - Dynamic placeholder resolution: vitals, coordinates, Vault economy balance (`<balance>`), rolling TPS/MSPT, and $O(1)$ cached vanish visibility counts.
+  - Player personal scoreboard preferences (`ScoreboardPreferenceService`) persisted via `StorageService` without modifying `PlayerProfile`.
+  - 36-slot administrative configuration GUI (`ScoreboardSettingsGui`).
+  - Commands: `/scoreboard` (aliases: `/sb`, `/sidebar`) with `toggle`, `reload`, `preview`, `debug`, and `gui` subcommands.
+  - 16 new automated unit and integration tests (total 228 tests passing).
+  - Comprehensive documentation in `docs/modules/scoreboard.md`.
+
+---
+
 ## [0.9.0-SNAPSHOT] - 2026-08-17 (Phase 8)
 
 ### Added

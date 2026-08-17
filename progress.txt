@@ -120,7 +120,21 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
     - 21 New Pure Unit & Integration Tests (Total 206/206 tests passing)
     - Complete documentation under docs/
 
-[ ] Phase 9: Scoreboard Module
+[X] Phase 9: Scoreboard Module
+    - Modern, GUI-administered sidebar scoreboard engine using native Paper 26.2 Adventure Component and NumberFormat.blank() APIs
+    - Component-native header and line rendering (Objective.displayName(Component), Score.customName(Component))
+    - Elimination of red score numbers (15..1) via native Minecraft score format packet (Objective.numberFormat(NumberFormat.blank()))
+    - Stateful scoreboard ownership lifecycle (UNOWNED -> ACQUIRING -> ACTIVE -> RELEASING -> RESTORED) with safe previous scoreboard instance restoration
+    - External plugin takeover policy handling (YIELD, RECLAIM, IGNORE)
+    - Flicker-free differential line updates skipping unchanged components in-place
+    - Deterministic 6-step template selection (Permission -> World Restrictions -> Priority Descending -> Alphabetical ID Tie-Break -> Default Fallback)
+    - Multi-frame title animations with decoupled periodic frame advancement
+    - Dynamic placeholder resolution: vitals, coordinates, Vault economy balance (<balance>), rolling server TPS/MSPT, and O(1) cached vanish visibility counts
+    - Decoupled player toggle preferences (ScoreboardPreferenceService) persisted via StorageService without touching PlayerProfile
+    - 36-slot administrative configuration GUI (ScoreboardSettingsGui) and /scoreboard (/sb) command suite
+    - 22 New Pure Unit & Integration Tests (Total 228/228 tests passing)
+    - Complete documentation under docs/modules/scoreboard.md
+
 [ ] Phase 10: Chat Module
 [ ] Phase 11: Spawn Module
 [ ] Phase 12: Player GUI Modules

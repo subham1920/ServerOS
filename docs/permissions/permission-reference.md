@@ -172,3 +172,16 @@
 | `serveros.tablist.preview` | `op` | Allows previewing Tablist header/footer formatting (`/tablist preview`). |
 | `serveros.tablist.bypass` | `op` | Bypasses Tablist visibility restrictions. |
 | `serveros.tablist.all` | `op` | Master administration wildcard permission for all Tablist features. |
+
+---
+
+## 10. Scoreboard Permissions (Phase 9)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.scoreboard.use` | `true` | Allows viewing the default sidebar scoreboard. |
+| `serveros.scoreboard.toggle` | `true` | Allows toggling personal sidebar scoreboard visibility (`/sb toggle`). |
+| `serveros.scoreboard.admin` | `op` | Master administration permission for the Scoreboard module (`/sb reload`, `/sb debug`). |
+| `serveros.scoreboard.preview` | `op` | Allows previewing Scoreboard templates (`/sb preview`). |
+| `serveros.scoreboard.template.staff` | `op` | Access to the staff sidebar scoreboard template. |
+| `serveros.scoreboard.all` | `op` | Master administration wildcard permission for all Scoreboard features. |

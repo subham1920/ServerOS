@@ -256,6 +256,11 @@ commands:
     aliases: [tab]
     permission: serveros.tablist.use
     usage: /tablist [reload|preview|debug|gui]
+  scoreboard:
+    description: Manages and configures sidebar scoreboards.
+    aliases: [sb, sidebar]
+    permission: serveros.scoreboard.use
+    usage: /scoreboard [toggle|reload|preview|debug|gui]
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -704,3 +709,27 @@ permissions:
       serveros.tablist.admin: true
       serveros.tablist.preview: true
       serveros.tablist.bypass: true
+  serveros.scoreboard.use:
+    description: Allows viewing the sidebar scoreboard.
+    default: true
+  serveros.scoreboard.toggle:
+    description: Allows toggling personal sidebar scoreboard visibility.
+    default: true
+  serveros.scoreboard.admin:
+    description: Master administration permission for the Scoreboard module.
+    default: op
+  serveros.scoreboard.preview:
+    description: Allows previewing Scoreboard templates.
+    default: op
+  serveros.scoreboard.template.staff:
+    description: Access to the staff sidebar scoreboard template.
+    default: op
+  serveros.scoreboard.all:
+    description: Full access to all Scoreboard permissions.
+    default: op
+    children:
+      serveros.scoreboard.use: true
+      serveros.scoreboard.toggle: true
+      serveros.scoreboard.admin: true
+      serveros.scoreboard.preview: true
+      serveros.scoreboard.template.staff: true

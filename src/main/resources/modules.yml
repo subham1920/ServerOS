@@ -23,7 +23,7 @@ modules:
   tablist:
     enabled: true
   scoreboard:
-    enabled: false
+    enabled: true
   chat:
     enabled: false
   spawn:
