@@ -1,0 +1,68 @@
+# ==============================================================================
+# SERVEROS — CHAT MODULE CONFIGURATION
+# ==============================================================================
+
+chat:
+  enabled: true
+
+  # Default public chat formatting using MiniMessage and Adventure Placeholders
+  # Available placeholders: <player>, <display_name>, <rank>, <rank_prefix>, <rank_suffix>, <rank_weight>, <world>, <ping>, <message>
+  format:
+    default: "<rank_prefix><display_name><gray>: <white><message>"
+    ranks:
+      admin: "<red>[Admin]</red> <display_name><gray>: <white><message>"
+      vip: "<gold>[VIP]</gold> <display_name><gray>: <white><message>"
+
+  # Interactive player name hover tooltip
+  hover:
+    enabled: true
+    lines:
+      - "<gold><bold><player></bold></gold>"
+      - "<gray>Rank: <white><rank></white>"
+      - "<gray>World: <white><world></white>"
+      - "<gray>Ping: <yellow><ping>ms</yellow>"
+      - ""
+      - "<dark_gray>Click to send a private message</dark_gray>"
+
+  # Action when clicking a player's name in chat
+  click:
+    suggest-command: "/msg <player> "
+
+  # Player mention engine (@Username)
+  mentions:
+    enabled: true
+    highlight-format: "<yellow>@<player></yellow>"
+    sound:
+      enabled: true
+      name: "BLOCK_NOTE_BLOCK_BELL"
+      volume: 1.0
+      pitch: 1.5
+    action-bar:
+      enabled: true
+      text: "<yellow><sender> mentioned you in chat!</yellow>"
+
+  # Anti-spam flood protection and caps policy
+  anti-spam:
+    enabled: true
+    minimum-interval-ms: 1000
+    block-repeated: true
+    repeated-time-window-seconds: 10
+    caps:
+      enabled: true
+      minimum-length: 6
+      threshold-percent: 70
+      action: "BLOCK" # BLOCK, WARN, ALLOW
+
+  # Maximum allowed length of a chat message
+  message:
+    max-length: 256
+
+  # Proximity / Local chat channel
+  local:
+    enabled: false
+    radius: 100.0
+    format: "<dark_gray>[<yellow>L</yellow>]</dark_gray> <rank_prefix><display_name><gray>: <white><message>"
+
+  # Player ignore system
+  ignore:
+    enabled: true

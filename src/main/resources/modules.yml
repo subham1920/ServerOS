@@ -25,7 +25,7 @@ modules:
   scoreboard:
     enabled: true
   chat:
-    enabled: false
+    enabled: true
   spawn:
     enabled: false
   player-gui:

@@ -185,3 +185,21 @@
 | `serveros.scoreboard.preview` | `op` | Allows previewing Scoreboard templates (`/sb preview`). |
 | `serveros.scoreboard.template.staff` | `op` | Access to the staff sidebar scoreboard template. |
 | `serveros.scoreboard.all` | `op` | Master administration wildcard permission for all Scoreboard features. |
+
+---
+
+## 11. Chat Permissions (Phase 10)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.chat.use` | `true` | Allows chatting in public chat and using `/chat`, `/channel`, `/global`. |
+| `serveros.chat.color` | `op` | Allows using color tags (`<red>`, `<#ffaa00>`, `&a`) in chat messages. |
+| `serveros.chat.format` | `op` | Allows using formatting styles (`<bold>`, `<gradient>`, etc.) in chat messages. |
+| `serveros.chat.format.all` | `op` | Allows full unconstrained MiniMessage tags in chat messages. |
+| `serveros.chat.mentions` | `true` | Allows mentioning online players with `@Username`. |
+| `serveros.chat.ignore` | `true` | Allows ignoring and unignoring players (`/ignore`, `/unignore`, `/ignorelist`). |
+| `serveros.chat.local` | `true` | Allows chatting in Local proximity chat (`/local`). |
+| `serveros.chat.spy` | `op` | Allows spying on local proximity chat with a `[SPY]` prefix. |
+| `serveros.chat.spam.bypass` | `op` | Bypasses anti-spam rate limits, repeated message checks, and caps filters. |
+| `serveros.chat.admin` | `op` | Master administration permission for the Chat module (`/chat reload`, `/chat clear`). |
+| `serveros.chat.all` | `op` | Master administration wildcard permission for all Chat features. |

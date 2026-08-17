@@ -320,3 +320,39 @@ scoreboard:
     console-not-supported: "<red>Console cannot receive a visual scoreboard preview.</red>"
   debug:
     info: "<gold>=== ServerOS Scoreboard Debug ===</gold><newline><gray>Enabled: <yellow><enabled></yellow> | Ownership: <yellow><ownership></yellow> | Sessions: <yellow><sessions></yellow> | TPS: <yellow><tps></yellow> | MSPT: <yellow><mspt></yellow></gray>"
+
+# ==============================================================================
+# CHAT MESSAGES
+# ==============================================================================
+chat:
+  help: "<yellow>Usage: /chat [gui|reload|clear]</yellow>"
+  console:
+    not-allowed: "<red>This command can only be executed by a player in-game.</red>"
+  reload:
+    success: "<green>Chat configuration reloaded successfully.</green>"
+  player-not-found: "<red>Player '<player>' was not found online.</red>"
+  channel:
+    current: "<gray>You are currently in the <yellow><channel></yellow> channel.</gray>"
+    switched: "<green>Switched active chat channel to <yellow><channel></yellow>.</green>"
+    invalid: "<red>Invalid channel. Available channels: GLOBAL, LOCAL</red>"
+    no-permission: "<red>You do not have permission to join this chat channel.</red>"
+  anti-spam:
+    cooldown: "<red>Please wait before sending another message.</red>"
+    repeated: "<red>Please do not send identical repeated messages.</red>"
+    too-long: "<red>Message exceeds maximum allowed length of <max> characters.</red>"
+    caps-blocked: "<red>Your message was blocked because it contained too many capital letters.</red>"
+    caps-warned: "<yellow>Warning: Please avoid typing in all caps.</yellow>"
+  ignore:
+    usage: "<yellow>Usage: /ignore <player></yellow>"
+    self: "<red>You cannot ignore yourself.</red>"
+    staff-blocked: "<red>You cannot ignore server staff members.</red>"
+    success: "<green>You are now ignoring <yellow><player></yellow>.</green>"
+  unignore:
+    usage: "<yellow>Usage: /unignore <player></yellow>"
+    not-ignored: "<red>You are not currently ignoring <yellow><player></yellow>.</red>"
+    success: "<green>You have unignored <yellow><player></yellow>.</green>"
+  ignorelist:
+    empty: "<gray>You are not ignoring any players.</gray>"
+    header: "<gold>=== Ignored Players (<count>) ===</gold><newline><gray><players></gray>"
+  clear:
+    broadcast: "<green>Chat was cleared by <yellow><player></yellow>.</green>"

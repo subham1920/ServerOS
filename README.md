@@ -88,6 +88,15 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Multi-frame title animations, dynamic player vitals, coordinates, Vault economy balance (`<balance>`), rolling server TPS/MSPT, and $O(1)$ cached visibility counts.
   - Decoupled player toggle preferences (`ScoreboardPreferenceService`) persisted via `StorageService` without touching `PlayerProfile`.
   - 36-slot administrative configuration GUI (`ScoreboardSettingsGui`) and `/scoreboard` (`/sb`) command suite.
+- **Phase 10: Chat Module**:
+  - Modern, GUI-aware chat platform built on a deterministic `ChatPipeline` and native Paper 26.2 `AsyncChatEvent` + `ChatRenderer`.
+  - Rich Adventure Component formatting with rank prefixes, suffixes, interactive hover stats, and click-to-message suggestions.
+  - Punctuation-safe mention engine (`@Player`) with audio chimes, action bar notifications, and vanish privacy protection.
+  - Strict MiniMessage tag sanitization and whitelisted color/formatting permissions preventing interactive exploit injection.
+  - Anti-spam rate limiting, repeated message blocking, and configurable caps policy (`BLOCK`, `WARN`, `ALLOW`).
+  - Proximity/local chat channels with squared-distance filtering and staff moderation spy (`[SPY]`).
+  - Player ignore system (`/ignore`, `/unignore`, `/ignorelist`) with staff chat and broadcast immunity.
+  - 36-slot administrative configuration GUI (`ChatSettingsGui`) and `/chat`, `/channel`, `/global`, `/local` commands.
 
 ---
 

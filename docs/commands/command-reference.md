@@ -141,3 +141,19 @@ Permission: `serveros.admin`
 | `/scoreboard reload` | `sb reload` | `serveros.scoreboard.admin` | Hot-reloads `modules/scoreboard.yml` and refreshes all sessions. |
 | `/scoreboard preview [tpl]` | `sb preview` | `serveros.scoreboard.preview` | Forces a refresh / preview of the sidebar on self. |
 | `/scoreboard debug` | `sb debug` | `serveros.scoreboard.admin` | Dumps session lifecycle states, cached TPS, MSPT, and ownership. |
+
+---
+
+## 10. Chat Module (`/chat`, `/channel`, `/global`, `/local`, `/ignore`, `/unignore`, `/ignorelist`)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/chat` | | `serveros.chat.use` | Opens the 36-slot Chat Settings GUI. |
+| `/chat reload` | | `serveros.chat.admin` | Hot-reloads `modules/chat.yml`. |
+| `/chat clear` | | `serveros.chat.admin` | Clears chat history for all non-staff players. |
+| `/channel [channel]` | `ch` | `serveros.chat.use` | Switches or displays your active chat channel. |
+| `/global [message]` | `g` | `serveros.chat.use` | Sends a message directly to Global chat or switches channel. |
+| `/local [message]` | `l` | `serveros.chat.local` | Sends a message directly to Local proximity chat or switches channel. |
+| `/ignore <player>` | | `serveros.chat.ignore` | Ignores public chat messages from a specific player. |
+| `/unignore <player>` | | `serveros.chat.ignore` | Unignores a previously ignored player. |
+| `/ignorelist` | | `serveros.chat.ignore` | Displays your active list of ignored players. |

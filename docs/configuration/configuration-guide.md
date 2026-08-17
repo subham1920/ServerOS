@@ -337,11 +337,63 @@ scoreboard:
         - "<dark_gray>play.yourserver.net</dark_gray>"
 ```
 
+### 2.10 `modules/chat.yml`
+
+```yaml
+chat:
+  enabled: true
+  format:
+    default: "<rank_prefix><display_name><gray>: <white><message>"
+    ranks:
+      admin: "<red>[Admin]</red> <display_name><gray>: <white><message>"
+      vip: "<gold>[VIP]</gold> <display_name><gray>: <white><message>"
+  hover:
+    enabled: true
+    lines:
+      - "<gold><bold><player></bold></gold>"
+      - "<gray>Rank: <white><rank></white>"
+      - "<gray>World: <white><world></white>"
+      - "<gray>Ping: <yellow><ping>ms</yellow>"
+      - ""
+      - "<dark_gray>Click to send a private message</dark_gray>"
+  click:
+    suggest-command: "/msg <player> "
+  mentions:
+    enabled: true
+    highlight-format: "<yellow>@<player></yellow>"
+    sound:
+      enabled: true
+      name: "BLOCK_NOTE_BLOCK_BELL"
+      volume: 1.0
+      pitch: 1.5
+    action-bar:
+      enabled: true
+      text: "<yellow><sender> mentioned you in chat!</yellow>"
+  anti-spam:
+    enabled: true
+    minimum-interval-ms: 1000
+    block-repeated: true
+    repeated-time-window-seconds: 10
+    caps:
+      enabled: true
+      minimum-length: 6
+      threshold-percent: 70
+      action: "BLOCK" # BLOCK, WARN, ALLOW
+  message:
+    max-length: 256
+  local:
+    enabled: false
+    radius: 100.0
+    format: "<dark_gray>[<yellow>L</yellow>]</dark_gray> <rank_prefix><display_name><gray>: <white><message>"
+  ignore:
+    enabled: true
+```
+
 ---
 
 ## 3. Hot Reloading
 
-Run `/serveros reload` or `/scoreboard reload` to hot-reload all configuration files and refresh active modules.
+Run `/serveros reload` or `/chat reload` to hot-reload all configuration files and refresh active modules.
 
 
 

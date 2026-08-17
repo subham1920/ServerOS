@@ -5,6 +5,25 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0-SNAPSHOT] - 2026-08-17 (Phase 10)
+
+### Added
+- **Chat Module**:
+  - Modern, GUI-aware chat platform built on a deterministic `ChatPipeline` and native Paper 26.2 `AsyncChatEvent` + `ChatRenderer`.
+  - Component-native visual decoration preserving signed chat message semantics.
+  - Interactive player display names with hover stats (Rank, World, Ping) and click-to-message suggestions.
+  - Punctuation-safe mention engine (`MentionService`) discovering `@Player` mentions, highlighting them in-place, and dispatching thread-safe audio chimes and action bars.
+  - Strict MiniMessage tag sanitization model escaping plain text for regular players and whitelisting safe colors/formatting while stripping interactive exploit tags.
+  - Anti-spam flood protection (`ChatAntiSpamService`) with rate-limit cooldowns, repeated message blocking, and configurable caps policy (`BLOCK`, `WARN`, `ALLOW`).
+  - Proximity/local chat channels with squared-distance filtering and moderation spy (`[SPY]`).
+  - Player ignore system (`ChatIgnoreService`) with `/ignore`, `/unignore`, and `/ignorelist`.
+  - 36-slot administrative configuration GUI (`ChatSettingsGui`).
+  - Commands: `/chat`, `/channel`, `/global`, `/local`, `/ignore`, `/unignore`, `/ignorelist`.
+  - 16 new automated unit and integration tests (total 244 tests passing).
+  - Module documentation in `docs/modules/chat.md`.
+
+---
+
 ## [0.10.0-SNAPSHOT] - 2026-08-17 (Phase 9)
 
 ### Added

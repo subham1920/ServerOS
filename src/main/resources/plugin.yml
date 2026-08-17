@@ -261,6 +261,37 @@ commands:
     aliases: [sb, sidebar]
     permission: serveros.scoreboard.use
     usage: /scoreboard [toggle|reload|preview|debug|gui]
+  chat:
+    description: Opens the Chat settings GUI or reloads/clears chat.
+    permission: serveros.chat.use
+    usage: /chat [gui|reload|clear]
+  channel:
+    description: Switches or displays active chat channel.
+    aliases: [ch]
+    permission: serveros.chat.use
+    usage: /channel [global|local]
+  global:
+    description: Sends a message directly to Global chat or switches channel.
+    aliases: [g]
+    permission: serveros.chat.use
+    usage: /global [message]
+  local:
+    description: Sends a message directly to Local proximity chat or switches channel.
+    aliases: [l]
+    permission: serveros.chat.local
+    usage: /local [message]
+  ignore:
+    description: Ignores a player's public chat messages.
+    permission: serveros.chat.ignore
+    usage: /ignore <player>
+  unignore:
+    description: Unignores a previously ignored player.
+    permission: serveros.chat.ignore
+    usage: /unignore <player>
+  ignorelist:
+    description: Displays your list of currently ignored players.
+    permission: serveros.chat.ignore
+    usage: /ignorelist
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -733,3 +764,47 @@ permissions:
       serveros.scoreboard.admin: true
       serveros.scoreboard.preview: true
       serveros.scoreboard.template.staff: true
+  serveros.chat.use:
+    description: Allows chatting in public chat.
+    default: true
+  serveros.chat.color:
+    description: Allows using color codes/tags in chat messages.
+    default: op
+  serveros.chat.format:
+    description: Allows using font formatting and gradients in chat messages.
+    default: op
+  serveros.chat.format.all:
+    description: Allows full unconstrained MiniMessage tags in chat messages.
+    default: op
+  serveros.chat.mentions:
+    description: Allows mentioning online players with @Username.
+    default: true
+  serveros.chat.ignore:
+    description: Allows ignoring and unignoring players.
+    default: true
+  serveros.chat.local:
+    description: Allows chatting in Local proximity chat.
+    default: true
+  serveros.chat.spy:
+    description: Allows spying on local proximity and filtered chat.
+    default: op
+  serveros.chat.spam.bypass:
+    description: Bypasses anti-spam rate limits, repeated message checks, and caps filters.
+    default: op
+  serveros.chat.admin:
+    description: Master administration permission for the Chat module.
+    default: op
+  serveros.chat.all:
+    description: Full access to all Chat permissions.
+    default: op
+    children:
+      serveros.chat.use: true
+      serveros.chat.color: true
+      serveros.chat.format: true
+      serveros.chat.format.all: true
+      serveros.chat.mentions: true
+      serveros.chat.ignore: true
+      serveros.chat.local: true
+      serveros.chat.spy: true
+      serveros.chat.spam.bypass: true
+      serveros.chat.admin: true
