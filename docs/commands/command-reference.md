@@ -82,3 +82,13 @@ Permission: `serveros.admin`
 | `/fly [player]` | — | `serveros.players.fly` | Toggles flight capability. |
 | `/god [player]` | `godmode` | `serveros.players.god` | Toggles complete invulnerability. |
 | `/speed [walk\|fly] <1-10> [player]` | — | `serveros.players.speed` | Adjusts walking or flying speed (1..10). |
+
+---
+
+## 6. Inventory Commands (Phase 5)
+
+| Command | Aliases | Permission | Description |
+|---|---|---|---|
+| `/invsee [player]` | `inventory`, `inv` | `serveros.inventory.view` | Opens the 54-slot inventory viewer for target (or player picker GUI). |
+| `/endersee [player]`| `enderchest`, `ecsee`, `echest` | `serveros.inventory.ender.view` | Opens the 36-slot Ender Chest viewer for target (or player picker GUI). |
+| `/offinv [player]` | `offlineinv`, `offsee` | `serveros.inventory.offline.view` | Opens the offline/online inventory viewer for a player. |

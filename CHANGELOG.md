@@ -5,6 +5,23 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0-SNAPSHOT] - 2026-08-17 (Phase 5)
+
+### Added
+- **Inventory Viewer & Offline Inventory Module**:
+  - Authoritative inventory model separating online live `PlayerInventory`/`EnderChest` and offline `playerdata/<uuid>.dat`.
+  - Conflict-safe slot-level offline editing model using `PendingInventoryUpdate` validated against expected byte contents on player join.
+  - `SessionTokenService`: Atomic session token versioning preventing stale offline callback race conditions during player connect/disconnect transitions.
+  - `InventoryService`: Main-thread live inventory mutations and ordered asynchronous offline storage pipelines.
+  - `InventorySyncService`: Live reflection and automatic notification of open viewer GUIs when target inventories change.
+  - `OfflinePlayerDataLoader`: Strictly read-only NBT GZIP fallback parser for offline player data inspection.
+  - `InventoryAuditService`: Detailed change recording with item summarization and persistent audit trail.
+  - GUI interfaces: `InventoryViewerGui` (54-slot comprehensive main/armor/offhand view), `EnderChestViewerGui` (36-slot ender chest viewer), `InventoryPlayerSelectionGui` (54-slot online/offline browser), `ConfirmClearInventoryGui` (modal destructive action confirmation).
+  - Commands: `/invsee [player]`, `/endersee [player]`, `/offinv [player]`.
+  - Event listeners: `InventoryInteractListener` (cancelling shift-clicks, number keys, offhand swap, double clicks, and drag events; ensuring safe cursor drop on close), `InventoryPlayerListener` (best-effort snapshots on quit), `InventoryJoinListener` (applying pending operations and transitioning viewers).
+  - 14 new automated unit and integration tests (total 126 tests passing).
+  - Module documentation in `docs/modules/inventory.md`.
+
 ---
 
 ## [0.5.0-SNAPSHOT] - 2026-08-17 (Phase 4)

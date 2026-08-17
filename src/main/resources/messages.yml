@@ -202,3 +202,10 @@ players:
     invalid-value: "<red>Invalid speed value. Please specify a number between 1 and 10.</red>"
     success-self: "<green>Set your <type> speed to <yellow><speed></yellow>.</green>"
     success-other: "<green>Set <type> speed for <yellow><player></yellow> to <yellow><speed></yellow>.</green>"
+
+inventory:
+  read-only-error: "<red>You do not have permission to modify this inventory (Read-Only mode).</red>"
+  offline-update-queued: "<green>Queued offline inventory update. Will be applied safely on player's next join.</green>"
+  cleared-success: "<green>Successfully cleared <type> for <yellow><player></yellow>.</green>"
+  target-joined-notice: "<yellow>Target player joined the server. Refreshing live inventory...</yellow>"
+  target-quit-notice: "<gray>Target player disconnected. Viewing cached offline snapshot.</gray>"

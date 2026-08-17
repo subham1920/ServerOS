@@ -89,6 +89,10 @@ public class PlayerProfileService {
         return Optional.ofNullable(cache.get(uuid));
     }
 
+    public Collection<PlayerProfile> getCachedProfiles() {
+        return Collections.unmodifiableCollection(cache.values());
+    }
+
     /**
      * Resolves a target string (exact username, known offline username, or UUID) to a player UUID.
      * Returns Optional.empty() if player has never joined and cannot be verified.

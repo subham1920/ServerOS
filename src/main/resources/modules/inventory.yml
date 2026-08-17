@@ -1,0 +1,27 @@
+# ==============================================================================
+# ServerOS Inventory Viewer Module Configuration
+# ==============================================================================
+
+inventory:
+  # Enable or disable the Inventory Viewer module
+  enabled: true
+
+  # Security & Protection
+  security:
+    allow-cursor-pickup: true
+    prevent-shift-click: true
+    prevent-number-keys: true
+    prevent-dragging: true
+    safe-cursor-drop-on-close: true
+
+  # Offline snapshot settings
+  offline:
+    cache-on-quit: true
+    validate-conflict-on-join: true
+    enable-legacy-dat-fallback: true
+
+  # Audit Logging
+  audit:
+    enabled: true
+    max-records-per-player: 100
+    retention-days: 30

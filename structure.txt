@@ -176,6 +176,33 @@ ServerOS/
 │   │   │               ├── FlyCommand.java
 │   │   │               ├── GodCommand.java
 │   │   │               └── SpeedCommand.java
+│   │   │           └── inventory/
+│   │   │               ├── InventoryModule.java
+│   │   │               ├── model/
+│   │   │               │   ├── InventoryType.java
+│   │   │               │   ├── InventoryViewMode.java
+│   │   │               │   ├── InventorySnapshot.java
+│   │   │               │   ├── PendingInventoryUpdate.java
+│   │   │               │   └── InventoryAuditRecord.java
+│   │   │               ├── service/
+│   │   │               │   ├── SessionTokenService.java
+│   │   │               │   ├── InventoryAuditService.java
+│   │   │               │   ├── OfflinePlayerDataLoader.java
+│   │   │               │   ├── InventoryService.java
+│   │   │               │   └── InventorySyncService.java
+│   │   │               ├── gui/
+│   │   │               │   ├── InventoryViewerGui.java
+│   │   │               │   ├── EnderChestViewerGui.java
+│   │   │               │   ├── InventoryPlayerSelectionGui.java
+│   │   │               │   └── ConfirmClearInventoryGui.java
+│   │   │               ├── listener/
+│   │   │               │   ├── InventoryInteractListener.java
+│   │   │               │   ├── InventoryPlayerListener.java
+│   │   │               │   └── InventoryJoinListener.java
+│   │   │               └── command/
+│   │   │                   ├── InvSeeCommand.java
+│   │   │                   ├── EnderSeeCommand.java
+│   │   │                   └── OffInvCommand.java
 │   │   └── resources/
 │   │       ├── plugin.yml
 │   │       ├── config.yml
@@ -185,7 +212,8 @@ ServerOS/
 │   │           ├── homes.yml
 │   │           ├── tpa.yml
 │   │           ├── warps.yml
-│   │           └── player-management.yml
+│   │           ├── player-management.yml
+│   │           └── inventory.yml
 │   └── test/
 │       └── java/net/serveros/
 │           ├── config/
@@ -214,19 +242,23 @@ ServerOS/
 │               ├── warps/
 │               │   ├── unit/
 │               │   └── integration/
-│               └── players/
+│               ├── players/
+│               │   ├── unit/
+│               │   └── integration/
+│               └── inventory/
 │                   ├── unit/
-│                   │   ├── OfflinePlayerResolutionTest.java
-│                   │   ├── PlayerPaginationTest.java
-│                   │   ├── PlayerProfileModelTest.java
-│                   │   ├── PunishmentModelTest.java
-│                   │   ├── PunishmentValidationTest.java
-│                   │   ├── SpeedCalculationTest.java
-│                   │   ├── StaffAuthorityTest.java
-│                   │   └── WarningThresholdTest.java
+│                   │   ├── InventoryModelTest.java
+│                   │   ├── PendingInventoryUpdateTest.java
+│                   │   ├── InventoryAuditRecordTest.java
+│                   │   ├── SessionTokenServiceTest.java
+│                   │   ├── InventoryPermissionTest.java
+│                   │   ├── OfflineInventoryResolutionTest.java
+│                   │   ├── StaleOfflineEditRejectionTest.java
+│                   │   └── ItemSummaryTest.java
 │                   └── integration/
-│                       ├── PlayerChatMuteTest.java
-│                       ├── PlayerFreezeTest.java
-│                       ├── PlayerLoginBanTest.java
-│                       ├── PunishmentServiceConcurrencyTest.java
-│                       └── PunishmentStorageTest.java
+│                       ├── OnlineInventorySyncTest.java
+│                       ├── EnderChestSyncTest.java
+│                       ├── PlayerJoinTransitionTest.java
+│                       ├── PlayerQuitTransitionTest.java
+│                       ├── InventoryGuiSecurityTest.java
+│                       └── CursorItemSafetyTest.java

@@ -49,6 +49,14 @@ ServerOS provides the full suite of functionality server owners would otherwise 
   - Core player utilities (`/heal`, `/feed`, `/fly`, `/god`, `/speed`).
   - Historical audit log browser (`PunishmentHistoryGui`) with right-click pardon/revocation.
   - Automatic non-retriggering warning threshold escalation.
+- **Phase 5: Inventory Viewer & Offline Administration**:
+  - GUI-first inventory inspection and real-time editing (`InventoryViewerGui`, `EnderChestViewerGui`, `InventoryPlayerSelectionGui`).
+  - Online live main-thread bidirectional synchronization.
+  - Conflict-safe slot-level queued offline modifications (`PendingInventoryUpdate`) validated on join.
+  - Session token tracking (`SessionTokenService`) preventing race conditions during connection transitions.
+  - Exploit-proof GUI click isolation with automated safe cursor item resolution on disconnect/close.
+  - Comprehensive historical audit logging (`InventoryAuditService`).
+
 
 ---
 

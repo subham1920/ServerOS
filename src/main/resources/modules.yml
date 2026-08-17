@@ -15,7 +15,7 @@ modules:
   player-management:
     enabled: true
   inventory:
-    enabled: false
+    enabled: true
   staff:
     enabled: false
   ranks:

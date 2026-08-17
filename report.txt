@@ -2,32 +2,32 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-PHASE 4: PLAYER MANAGEMENT MODULE COMPLETED
+PHASE 5: INVENTORY VIEWER & OFFLINE INVENTORY MODULE COMPLETED
 
 1. Subsystem Decomposition & Domain Models
-   - `net.serveros.modules.players.authority`: `StaffAuthorityService` implementing staff hierarchy rule `actorAuthority > targetAuthority` with LuckPerms group weights and numeric permissions fallback (`serveros.authority.<N>`).
-   - `net.serveros.modules.players.profile`: `PlayerProfile` immutable domain record storing UUID, username, last IP, first/last seen timestamps, playtime accumulation, and persistent fly/god flags.
-   - `net.serveros.modules.players.punishment`: `Punishment` record, `PunishmentType` (restrictive vs instantaneous/historical), `ModerationResult`.
-   - `net.serveros.modules.players.freeze`: `PlayerFreezeService` managing in-memory active freezes and interaction locking.
-   - `net.serveros.modules.players.utility`: `PlayerUtilityService` providing safe healing, feeding, flight toggling, godmode toggling, and 1..10 speed adjustment.
+   - `net.serveros.modules.inventory.model`: `InventoryType` (MAIN, ARMOR, OFFHAND, ENDER_CHEST), `InventoryViewMode` (EDIT, READ_ONLY, LEGACY_READ_ONLY), `InventorySnapshot`, `PendingInventoryUpdate`, `InventoryAuditRecord`.
+   - `net.serveros.modules.inventory.service`:
+     - `SessionTokenService`: Atomic session version tracking preventing stale offline callbacks during join/quit transitions.
+     - `InventoryService`: Main-thread live inventory item mutations and ordered asynchronous offline storage pipelines.
+     - `InventorySyncService`: Live reflection and automatic notification of open viewer GUIs when target inventories change.
+     - `OfflinePlayerDataLoader`: Strictly read-only NBT GZIP fallback parser for offline player data inspection without mutating server `.dat` files.
+     - `InventoryAuditService`: Detailed change recording with item summarization and persistent audit trail under `data/inventory-audit/<uuid>.yml`.
 
-2. GUI-First Moderation Workflows
-   - Player Browser (`PlayerListGui`): 54-slot paginated online player browser with heads, gamemode, health, ping, and active flags.
-   - Player Profile Hub (`PlayerProfileGui`): Centralized diagnostic and moderation console displaying player metadata (with masked/unmasked IP depending on permission) and moderation actions.
-   - Moderation Wizard (`PunishModalGui`, `ReasonSelectorGui`, `DurationSelectorGui`, `ConfirmActionGui`): Intuitive multi-step sanctioning wizard supporting preset reasons, custom chat prompts, and preset durations.
-   - History & Pardon Browser (`PunishmentHistoryGui`): Paginated audit trail of all historical actions with right-click instant pardon/revocation for active punishments.
+2. GUI-First Workflows
+   - Inventory Viewer (`InventoryViewerGui`): 54-slot comprehensive GUI presenting 36 main inventory slots, 4 equipped armor slots, 1 offhand slot, Ender Chest shortcut, player vitals/stats, mode indicator, refresh action, clear inventory button, and player head.
+   - Ender Chest Viewer (`EnderChestViewerGui`): 36-slot GUI displaying the 27-slot Ender Chest plus administrative control bar (back, clear ender chest, player head, mode indicator, close).
+   - Player Selection Browser (`InventoryPlayerSelectionGui`): 54-slot paginated online/offline player picker.
+   - Clear Confirmation Modal (`ConfirmClearInventoryGui`): 27-slot modal confirmation preventing accidental inventory destruction.
 
-3. Asynchronous Enforcement & Storage Concurrency
-   - Pre-login Enforcement (`PlayerLoginListener`): Asynchronously checks and evaluates bans during `AsyncPlayerPreLoginEvent` with a fail-open error policy to protect against storage hiccups.
-   - Chat Enforcement (`PlayerChatListener`): Cancels chat for muted and frozen players with remaining duration notices.
-   - Freeze Listener (`PlayerFreezeListener`): Locks positional translation while allowing yaw/pitch head look, blocking block breaks/places, interactions, drops, attacks, and non-whitelisted commands.
-   - Damage Listener (`PlayerDamageListener`): Cancels damage for players with active Godmode or Freeze state.
-   - Storage Concurrency: Sequential per-target-UUID async mutation pipelines in `PunishmentService` and `PlayerProfileService` preventing concurrent write race conditions.
+3. Exploit-Proof Click Isolation & Safety
+   - `InventoryInteractListener`: Explicitly cancels shift-clicking, number-key hotbar swapping, offhand swap keys, double-click gathering, and dragging inside administrative inventory GUIs.
+   - Cursor Safety: Disconnecting or closing the GUI safely returns any held cursor item to the administrator's inventory or drops it naturally at their feet.
 
-4. Warning Threshold Automation & Speed Utilities
-   - Warning Escalation: Automated punishment trigger only when crossing configured thresholds (e.g. crossing 2 -> 3 warnings triggers action 3; crossing 3 -> 4 does not retrigger).
-   - Speed Mapping: Integer `1..10` linearly maps to `0.1f..1.0f` walk/fly speed with strict input validation.
+4. Authoritative Model & Conflict-Safe Offline Edits
+   - Online authority: Live `PlayerInventory` and `Player#getEnderChest()`.
+   - Offline authority: Minecraft server `playerdata/<uuid>.dat`.
+   - Offline edits: Stored as slot-level `PendingInventoryUpdate` records. Upon player join, `InventoryJoinListener` compares current slot contents against expected byte contents. Matched slots are applied and audited; conflicting slots are safely rejected without data loss.
 
 5. Automated Verification
-   - 102/102 automated unit and integration tests passing.
-   - Clean compilation on Java 25 (OpenJDK 25.0.4+7 LTS) targeting Paper 26.2 and Spigot 26.2.
+   - 126/126 automated unit and integration tests passing.
+   - Clean compilation on Java 25 targeting Paper 26.2 and Spigot 26.2.

@@ -96,3 +96,26 @@
 | `serveros.players.bypass.ban` | `op` | Immune to being banned. |
 | `serveros.authority.<N>` | `false` | Fallback numeric staff authority level (1..1000). |
 | `serveros.players.admin` | `op` | Master administration permission for all player operations. |
+
+---
+
+## 6. Inventory Permissions (Phase 5)
+
+| Node | Default | Description |
+|---|---|---|
+| `serveros.inventory.use` | `true` | Allows viewing own inventory diagnostics. |
+| `serveros.inventory.view` | `op` | Allows viewing online player main inventory. |
+| `serveros.inventory.edit` | `op` | Allows modifying online player main inventory. |
+| `serveros.inventory.take` | `op` | Allows taking items from player inventory. |
+| `serveros.inventory.place` | `op` | Allows placing items into player inventory. |
+| `serveros.inventory.clear` | `op` | Allows clearing player inventory via GUI. |
+| `serveros.inventory.armor.view` | `op` | Allows viewing equipped armor. |
+| `serveros.inventory.armor.edit` | `op` | Allows modifying equipped armor. |
+| `serveros.inventory.offhand.view` | `op` | Allows viewing offhand item. |
+| `serveros.inventory.offhand.edit` | `op` | Allows modifying offhand item. |
+| `serveros.inventory.ender.view` | `op` | Allows viewing Ender Chest contents. |
+| `serveros.inventory.ender.edit` | `op` | Allows modifying Ender Chest contents. |
+| `serveros.inventory.offline.view`| `op` | Allows viewing offline player inventory & ender chest. |
+| `serveros.inventory.offline.edit`| `op` | Allows queuing slot-level offline modifications. |
+| `serveros.inventory.history` | `op` | Allows viewing inventory audit logs. |
+| `serveros.inventory.admin` | `op` | Master administration permission for all inventory operations. |

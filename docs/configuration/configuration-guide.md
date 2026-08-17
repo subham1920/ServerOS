@@ -185,6 +185,27 @@ player-management:
         sound: "UI_BUTTON_CLICK"
 ```
 
+### `modules/inventory.yml`
+Controls the Inventory Viewer & Offline Administration module:
+```yaml
+inventory:
+  enabled: true
+  security:
+    allow-cursor-pickup: true
+    prevent-shift-click: true
+    prevent-number-keys: true
+    prevent-dragging: true
+    safe-cursor-drop-on-close: true
+  offline:
+    cache-on-quit: true
+    validate-conflict-on-join: true
+    enable-legacy-dat-fallback: true
+  audit:
+    enabled: true
+    max-records-per-player: 100
+    retention-days: 30
+```
+
 ---
 
 ## 3. Hot Reloading

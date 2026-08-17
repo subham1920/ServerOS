@@ -77,6 +77,22 @@ public class PlayerProfileGui {
 
         boolean canModerate = authorityService.canPunish(viewer, profile.uuid());
 
+        // Slot 18: Inspect Inventory (Optional Integration)
+        var optInv = plugin.getModuleManager().getModule("inventory");
+        if (optInv.isPresent() && optInv.get() instanceof net.serveros.modules.inventory.InventoryModule invMod) {
+            boolean canViewInv = plugin.getPermissionService().hasPermission(viewer, "serveros.inventory.view") || viewer.isOp();
+            gui.setButton(18, createButton(Material.CHEST, "<yellow><bold>Inspect Inventory</bold></yellow>", canViewInv, "View & manage player inventory", ctx -> {
+                new net.serveros.modules.inventory.gui.InventoryViewerGui(
+                        plugin,
+                        invMod.getInventoryService(),
+                        invMod.getSyncService(),
+                        profileService,
+                        profile.uuid(),
+                        profile.username()
+                ).open(viewer);
+            }));
+        }
+
         // Slot 19: Heal & Feed
         boolean canHeal = isOnline && (plugin.getPermissionService().hasPermission(viewer, "serveros.players.heal") || viewer.isOp());
         gui.setButton(19, createButton(Material.GLISTERING_MELON_SLICE, "<green><bold>Heal & Feed</bold></green>", canHeal, "Restore full health and food", ctx -> {

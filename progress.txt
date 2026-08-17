@@ -65,7 +65,20 @@ SERVEROS DEVELOPMENT PROGRESS TRACKER
     - 23 New Pure Unit & Integration Tests (Total 102/102 tests passing)
     - Complete documentation under docs/
 
-[ ] Phase 5: Inventory Viewer Module
+[X] Phase 5: Inventory Viewer Module
+    - Authoritative inventory model separating online live PlayerInventory/EnderChest and offline playerdata/<uuid>.dat
+    - Conflict-safe slot-level offline editing model with PendingInventoryUpdate validated on join
+    - SessionTokenService with atomic session versioning preventing stale callback race conditions
+    - InventoryService with main-thread live item mutations and sequential async offline storage pipelines
+    - InventorySyncService with live reflection and automatic GUI updates when target inventory changes
+    - OfflinePlayerDataLoader with strictly read-only NBT GZIP fallback parser
+    - InventoryAuditService with item summarization and persistent audit trail
+    - GUI platform: InventoryViewerGui, EnderChestViewerGui, InventoryPlayerSelectionGui, ConfirmClearInventoryGui
+    - Commands: /invsee, /endersee, /offinv
+    - Exploit-proof GUI click isolation and automatic safe cursor drop on close
+    - 24 New Pure Unit & Integration Tests (Total 126/126 tests passing)
+    - Complete documentation under docs/
+
 [ ] Phase 6: Staff Mode Module
 [ ] Phase 7: Ranks Module
 [ ] Phase 8: Tablist Module

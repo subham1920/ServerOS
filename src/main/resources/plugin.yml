@@ -183,6 +183,21 @@ commands:
     description: Adjust walking or flying speed (1-10).
     permission: serveros.players.speed
     usage: /speed [walk|fly] <1-10> [player]
+  invsee:
+    description: Opens the inventory viewer for an online or offline player.
+    aliases: [inventory, inv]
+    permission: serveros.inventory.view
+    usage: /invsee [player]
+  endersee:
+    description: Opens the Ender Chest viewer for an online or offline player.
+    aliases: [enderchest, ecsee, echest]
+    permission: serveros.inventory.ender.view
+    usage: /endersee [player]
+  offinv:
+    description: Opens the offline/online inventory viewer for a player.
+    aliases: [offlineinv, offsee]
+    permission: serveros.inventory.offline.view
+    usage: /offinv [player]
 permissions:
   serveros.admin:
     description: Full administrative access to ServerOS.
@@ -437,3 +452,66 @@ permissions:
       serveros.players.fly: true
       serveros.players.god: true
       serveros.players.speed: true
+  serveros.inventory.use:
+    description: Allows viewing own inventory diagnostics.
+    default: true
+  serveros.inventory.view:
+    description: Allows viewing online player main inventory (read-only).
+    default: op
+  serveros.inventory.edit:
+    description: Allows modifying online player main inventory.
+    default: op
+  serveros.inventory.take:
+    description: Allows taking items from player inventory into staff inventory.
+    default: op
+  serveros.inventory.place:
+    description: Allows placing items from staff inventory into player inventory.
+    default: op
+  serveros.inventory.clear:
+    description: Allows clearing a player's inventory via GUI.
+    default: op
+  serveros.inventory.armor.view:
+    description: Allows viewing equipped armor.
+    default: op
+  serveros.inventory.armor.edit:
+    description: Allows modifying equipped armor.
+    default: op
+  serveros.inventory.offhand.view:
+    description: Allows viewing offhand item.
+    default: op
+  serveros.inventory.offhand.edit:
+    description: Allows modifying offhand item.
+    default: op
+  serveros.inventory.ender.view:
+    description: Allows viewing Ender Chest contents.
+    default: op
+  serveros.inventory.ender.edit:
+    description: Allows modifying Ender Chest contents.
+    default: op
+  serveros.inventory.offline.view:
+    description: Allows viewing offline player inventory & ender chest.
+    default: op
+  serveros.inventory.offline.edit:
+    description: Allows queuing slot-level offline modifications.
+    default: op
+  serveros.inventory.history:
+    description: Allows viewing inventory audit logs.
+    default: op
+  serveros.inventory.admin:
+    description: Master administration permission for all inventory operations.
+    default: op
+    children:
+      serveros.inventory.view: true
+      serveros.inventory.edit: true
+      serveros.inventory.take: true
+      serveros.inventory.place: true
+      serveros.inventory.clear: true
+      serveros.inventory.armor.view: true
+      serveros.inventory.armor.edit: true
+      serveros.inventory.offhand.view: true
+      serveros.inventory.offhand.edit: true
+      serveros.inventory.ender.view: true
+      serveros.inventory.ender.edit: true
+      serveros.inventory.offline.view: true
+      serveros.inventory.offline.edit: true
+      serveros.inventory.history: true
