@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+
+# Test server runtime & logs
+run/
+server/
+*.log
+logs/
+crash-reports/
+
+# Temporary / Local data
+*.tmp
+*.bak
+local/
+credentials.yml
+secrets.properties
