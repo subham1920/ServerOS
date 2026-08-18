@@ -20,6 +20,7 @@ import org.bukkit.entity.Player;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * High-performance line renderer evaluating MiniMessage templates and placeholders,
@@ -194,7 +195,14 @@ public class ScoreboardLineRenderer {
     private EffectiveRank resolveEffectiveRank(Player player) {
         if (rankService != null) {
             try {
-                EffectiveRank rank = rankService.getPlayerEffectiveRank(player.getUniqueId()).join();
+                EffectiveRank rank = rankService.getCachedPlayerEffectiveRank(player.getUniqueId());
+                if (rank != null && !rank.primaryGroupId().equals("default")) return rank;
+
+                CompletableFuture<EffectiveRank> future = rankService.getPlayerEffectiveRank(player.getUniqueId());
+                if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
+                    EffectiveRank fRank = future.getNow(null);
+                    if (fRank != null) return fRank;
+                }
                 if (rank != null) return rank;
             } catch (Exception ignored) {}
         }

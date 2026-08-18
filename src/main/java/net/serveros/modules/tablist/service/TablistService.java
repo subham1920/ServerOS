@@ -11,6 +11,7 @@ import net.serveros.modules.tablist.model.TablistConfig;
 import org.bukkit.entity.Player;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -170,7 +171,14 @@ public class TablistService {
     public int resolveRankWeight(Player player) {
         if (rankService != null) {
             try {
-                EffectiveRank rank = rankService.getPlayerEffectiveRank(player.getUniqueId()).join();
+                EffectiveRank rank = rankService.getCachedPlayerEffectiveRank(player.getUniqueId());
+                if (rank != null && !rank.primaryGroupId().equals("default")) return rank.weight();
+
+                CompletableFuture<EffectiveRank> future = rankService.getPlayerEffectiveRank(player.getUniqueId());
+                if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
+                    EffectiveRank fRank = future.getNow(null);
+                    if (fRank != null) return fRank.weight();
+                }
                 if (rank != null) return rank.weight();
             } catch (Exception ignored) {}
         }

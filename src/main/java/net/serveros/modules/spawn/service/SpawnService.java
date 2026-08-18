@@ -301,7 +301,17 @@ public class SpawnService {
             var optRanks = plugin.getModuleManager().getModule("ranks");
             if (optRanks.isPresent() && optRanks.get() instanceof RanksModule rankMod) {
                 try {
-                    EffectiveRank eff = rankMod.getRankService().getPlayerEffectiveRank(player.getUniqueId()).join();
+                    EffectiveRank eff = rankMod.getRankService().getCachedPlayerEffectiveRank(player.getUniqueId());
+                    if (eff != null && eff.primaryGroupId() != null && !eff.primaryGroupId().equals("default")) {
+                        return eff.primaryGroupId();
+                    }
+                    CompletableFuture<EffectiveRank> future = rankMod.getRankService().getPlayerEffectiveRank(player.getUniqueId());
+                    if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
+                        EffectiveRank fRank = future.getNow(null);
+                        if (fRank != null && fRank.primaryGroupId() != null) {
+                            return fRank.primaryGroupId();
+                        }
+                    }
                     if (eff != null && eff.primaryGroupId() != null) {
                         return eff.primaryGroupId();
                     }

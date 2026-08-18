@@ -14,6 +14,7 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -100,13 +101,12 @@ public class DelHomeCommand extends ServerOSCommand {
             String search = context.getArg(0, "").toLowerCase();
             List<String> suggestions = new ArrayList<>();
 
-            homeService.getHomes(player.getUniqueId()).thenAccept(homes -> {
-                for (Home h : homes.values()) {
-                    if (h.name().toLowerCase().startsWith(search)) {
-                        suggestions.add(h.name());
-                    }
+            Map<String, Home> homes = homeService.getCachedHomes(player.getUniqueId());
+            for (Home h : homes.values()) {
+                if (h.name().toLowerCase().startsWith(search)) {
+                    suggestions.add(h.name());
                 }
-            }).join();
+            }
 
             if (context.hasPermission("serveros.homes.admin.delete")) {
                 for (Player p : plugin.getServer().getOnlinePlayers()) {
@@ -127,13 +127,12 @@ public class DelHomeCommand extends ServerOSCommand {
             OfflinePlayer target = plugin.getServer().getOfflinePlayer(targetName);
             List<String> suggestions = new ArrayList<>();
 
-            homeService.getHomes(target.getUniqueId()).thenAccept(homes -> {
-                for (Home h : homes.values()) {
-                    if (h.name().toLowerCase().startsWith(search)) {
-                        suggestions.add(h.name());
-                    }
+            Map<String, Home> homes = homeService.getCachedHomes(target.getUniqueId());
+            for (Home h : homes.values()) {
+                if (h.name().toLowerCase().startsWith(search)) {
+                    suggestions.add(h.name());
                 }
-            }).join();
+            }
 
             return suggestions;
         }

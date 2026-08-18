@@ -13,6 +13,7 @@ import net.serveros.modules.tablist.model.TablistConfig;
 import org.bukkit.entity.Player;
 
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Formats individual player tablist display names incorporating rank prefixes,
@@ -94,7 +95,14 @@ public class PlayerListRenderer {
     private EffectiveRank resolveEffectiveRank(Player player) {
         if (rankService != null) {
             try {
-                EffectiveRank rank = rankService.getPlayerEffectiveRank(player.getUniqueId()).join();
+                EffectiveRank rank = rankService.getCachedPlayerEffectiveRank(player.getUniqueId());
+                if (rank != null && !rank.primaryGroupId().equals("default")) return rank;
+
+                CompletableFuture<EffectiveRank> future = rankService.getPlayerEffectiveRank(player.getUniqueId());
+                if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
+                    EffectiveRank fRank = future.getNow(null);
+                    if (fRank != null) return fRank;
+                }
                 if (rank != null) return rank;
             } catch (Exception ignored) {}
         }

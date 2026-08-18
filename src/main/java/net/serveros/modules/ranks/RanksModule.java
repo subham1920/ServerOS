@@ -11,6 +11,7 @@ import net.serveros.modules.players.authority.StaffAuthorityService;
 import net.serveros.modules.ranks.command.*;
 import net.serveros.modules.ranks.listener.LuckPermsEventListener;
 import net.serveros.modules.ranks.listener.RankPlayerListener;
+import net.serveros.modules.ranks.model.EffectiveRank;
 import net.serveros.modules.ranks.provider.InternalRankProvider;
 import net.serveros.modules.ranks.provider.LuckPermsRankProvider;
 import net.serveros.modules.ranks.provider.RankProvider;
@@ -20,6 +21,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * ServerOS Ranks & Permissions Module (Phase 7).
@@ -91,7 +93,14 @@ public class RanksModule extends AbstractModule {
             public String getPrimaryGroup(Player player) {
                 if (player == null) return "default";
                 try {
-                    return rankService.getPlayerEffectiveRank(player.getUniqueId()).join().primaryGroupId();
+                    EffectiveRank rank = rankService.getCachedPlayerEffectiveRank(player.getUniqueId());
+                    if (rank != null && !rank.primaryGroupId().equals("default")) return rank.primaryGroupId();
+                    CompletableFuture<EffectiveRank> future = rankService.getPlayerEffectiveRank(player.getUniqueId());
+                    if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
+                        EffectiveRank fRank = future.getNow(null);
+                        if (fRank != null) return fRank.primaryGroupId();
+                    }
+                    return rank != null ? rank.primaryGroupId() : "default";
                 } catch (Exception e) {
                     return "default";
                 }
@@ -101,7 +110,14 @@ public class RanksModule extends AbstractModule {
             public String getPrefix(Player player) {
                 if (player == null) return "";
                 try {
-                    return rankService.getPlayerEffectiveRank(player.getUniqueId()).join().prefix();
+                    EffectiveRank rank = rankService.getCachedPlayerEffectiveRank(player.getUniqueId());
+                    if (rank != null && !rank.prefix().isEmpty()) return rank.prefix();
+                    CompletableFuture<EffectiveRank> future = rankService.getPlayerEffectiveRank(player.getUniqueId());
+                    if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
+                        EffectiveRank fRank = future.getNow(null);
+                        if (fRank != null) return fRank.prefix();
+                    }
+                    return rank != null ? rank.prefix() : "";
                 } catch (Exception e) {
                     return "";
                 }
@@ -111,7 +127,14 @@ public class RanksModule extends AbstractModule {
             public String getSuffix(Player player) {
                 if (player == null) return "";
                 try {
-                    return rankService.getPlayerEffectiveRank(player.getUniqueId()).join().suffix();
+                    EffectiveRank rank = rankService.getCachedPlayerEffectiveRank(player.getUniqueId());
+                    if (rank != null && !rank.suffix().isEmpty()) return rank.suffix();
+                    CompletableFuture<EffectiveRank> future = rankService.getPlayerEffectiveRank(player.getUniqueId());
+                    if (future != null && future.isDone() && !future.isCompletedExceptionally()) {
+                        EffectiveRank fRank = future.getNow(null);
+                        if (fRank != null) return fRank.suffix();
+                    }
+                    return rank != null ? rank.suffix() : "";
                 } catch (Exception e) {
                     return "";
                 }

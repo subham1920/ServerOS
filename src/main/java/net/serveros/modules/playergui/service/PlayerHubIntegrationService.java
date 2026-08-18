@@ -56,7 +56,7 @@ public class PlayerHubIntegrationService {
                 .filter(m -> m instanceof HomesModule)
                 .map(m -> {
                     try {
-                        return ((HomesModule) m).getHomeService().getHomes(player.getUniqueId()).join().size();
+                        return ((HomesModule) m).getHomeService().getCachedHomes(player.getUniqueId()).size();
                     } catch (Exception e) {
                         return 0;
                     }

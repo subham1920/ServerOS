@@ -87,6 +87,23 @@ public class HomeService {
     }
 
     /**
+     * Gets a defensive, unmodifiable snapshot of currently cached homes for a player.
+     *
+     * @param playerUuid Player UUID
+     * @return Unmodifiable map of homes or empty map if not cached
+     */
+    public Map<String, Home> getCachedHomes(UUID playerUuid) {
+        if (playerUuid == null) {
+            return Collections.emptyMap();
+        }
+        Map<String, Home> cached = cache.get(playerUuid);
+        if (cached == null) {
+            return Collections.emptyMap();
+        }
+        return Collections.unmodifiableMap(new HashMap<>(cached));
+    }
+
+    /**
      * Loads or retrieves all homes belonging to a player.
      *
      * @param playerUuid Player UUID

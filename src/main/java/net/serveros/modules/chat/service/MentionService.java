@@ -137,6 +137,11 @@ public class MentionService {
         Player exact = plugin.getServer().getPlayerExact(name);
         if (exact != null) return exact;
 
+        Player indexed = plugin.getServer().getPlayer(name);
+        if (indexed != null && indexed.isOnline() && indexed.getName().equalsIgnoreCase(name)) {
+            return indexed;
+        }
+
         for (Player p : plugin.getServer().getOnlinePlayers()) {
             if (p.getName().equalsIgnoreCase(name)) {
                 return p;

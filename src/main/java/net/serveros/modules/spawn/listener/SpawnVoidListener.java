@@ -28,7 +28,14 @@ public class SpawnVoidListener implements Listener {
         Location to = event.getTo();
         if (to == null) return;
 
-        if (to.getY() < protectionService.getVoidThreshold()) {
+        Location from = event.getFrom();
+        double threshold = protectionService.getVoidThreshold();
+
+        if (from.getY() == to.getY() && to.getY() >= threshold) {
+            return;
+        }
+
+        if (to.getY() < threshold) {
             Player player = event.getPlayer();
             protectionService.attemptVoidRescue(player);
         }

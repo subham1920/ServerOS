@@ -29,7 +29,7 @@ public class Gui implements InventoryHolder {
         }
         this.title = Objects.requireNonNull(title, "title cannot be null");
         this.size = rows * 9;
-        this.inventory = Bukkit.createInventory(this, size, title);
+        this.inventory = (Bukkit.getServer() != null) ? Bukkit.createInventory(this, size, title) : null;
     }
 
     public void setButton(int slot, GuiButton button) {
@@ -38,10 +38,14 @@ public class Gui implements InventoryHolder {
         }
         if (button == null) {
             buttons.remove(slot);
-            inventory.setItem(slot, null);
+            if (inventory != null) {
+                inventory.setItem(slot, null);
+            }
         } else {
             buttons.put(slot, button);
-            inventory.setItem(slot, button.getItemStack());
+            if (inventory != null) {
+                inventory.setItem(slot, button.getItemStack());
+            }
         }
     }
 

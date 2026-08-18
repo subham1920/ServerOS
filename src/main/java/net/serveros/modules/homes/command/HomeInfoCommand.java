@@ -104,13 +104,12 @@ public class HomeInfoCommand extends ServerOSCommand {
             String search = context.getArg(0, "").toLowerCase();
             List<String> suggestions = new ArrayList<>();
 
-            homeService.getHomes(context.getPlayer().getUniqueId()).thenAccept(homes -> {
-                for (Home h : homes.values()) {
-                    if (h.name().toLowerCase().startsWith(search)) {
-                        suggestions.add(h.name());
-                    }
+            Map<String, Home> homes = homeService.getCachedHomes(context.getPlayer().getUniqueId());
+            for (Home h : homes.values()) {
+                if (h.name().toLowerCase().startsWith(search)) {
+                    suggestions.add(h.name());
                 }
-            }).join();
+            }
 
             return suggestions;
         }
