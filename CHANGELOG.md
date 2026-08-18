@@ -5,6 +5,35 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.5-SNAPSHOT] - 2026-08-18 (5,000+ Test Expansion & Branch Consolidation)
+
+### Added
+- **5,000+ Comprehensive Test Suite Expansion (`net.serveros.expansion`)**:
+  - `CoreValidationMatrixExpansionTest` (842 tests): Fuzzing player names, UUIDs, 3D coordinate bounds ($\pm 30\text{M}$ blocks, $\pm 2048$ world height), storage key traversal attacks.
+  - `MessageSanitizerFuzzExpansionTest` (640 tests): MiniMessage tag exploit stripping (`<click:run_command:...>`, `<hover:...>`, `<insert:...>`), structural component injection (`<selector:...>`, `<translatable:...>`, `<nbt:...>`), legacy color/formatting code translation, unclosed bracket and Unicode fuzzing.
+  - `AuthorityResolverPrecedenceExpansionTest` (512 tests): Operator overrides, numeric permission node evaluation (`serveros.authority.<N>`), rank weight precedence, and moderation authorization comparisons.
+  - `PlayersAndPunishmentsExpansionTest` (478 tests): PlayerProfile serialization round-trip, punishment permanence vs expiration, and duration string parsing (`1s` to `1y`, `perm`, `forever`).
+  - `CommandExecutionMatrixExpansionTest` (460 tests): Non-player console execution safety, permission denial handling, invalid argument fuzzing across core module commands.
+  - `HomesExhaustiveExpansionTest` (420 tests): Home record serialization round-trip, corrupt map deserialization rejection, case-insensitive normalized name resolution.
+  - `WarpsExhaustiveExpansionTest` (415 tests): Warp access type constraints (`PUBLIC`, `PERMISSION_RESTRICTED`, `ADMIN_ONLY`), coordinate precision preservation, and name normalization.
+  - `RanksAndPermissionsExpansionTest` (412 tests): Rank inheritance hierarchy, cyclic graph protection, effective rank temporary expiration, and permission node encapsulation.
+  - `SpawnAndUtilitiesExpansionTest` (390 tests): Spawn routing modes (`GLOBAL`, `FIRST_JOIN`, `GROUP`, `WORLD`), priority ordering, and corrupt spawn data rejection.
+  - `TabCompletionMatrixExpansionTest` (380 tests): Prefix filtering, case-insensitivity, offline player lookup safety, and excess argument truncation.
+  - `GuiInteractionMatrixExpansionTest` (368 tests): 54-slot grid bounds, 2D row/column indexing, and event dispatch across all Bukkit `ClickType` variants.
+  - `SoundAndTextFormattingExpansionTest` (520 tests): Sound name parsing across standard/dot-notated strings and human-readable duration formatting.
+  - `StorageAndConcurrencyExpansionTest` (320 tests): Asynchronous YAML and JSON save/load/delete round-trips across 20 categories, path traversal defense.
+  - `TpaExhaustiveExpansionTest` (315 tests): Atomic CAS state transitions, 50-thread concurrent race contention, timeout precision.
+  - `VisualsTablistScoreboardExpansionTest` (280 tests): Scoreboard templates, interval clamping to minimum 1 tick, tablist animation ticks.
+  - `CooldownAndCacheExpansionTest` (245 tests): Multi-category cooldown expiry, reset, and concurrent multi-threaded safety.
+- **QA Documentation**:
+  - `docs/qa/5000-test-audit.md`: 5,000+ Test Suite Audit & Branch Consolidation Report.
+
+### Security
+- **Adventure Tag Injection Hardening**: Added `<insert>`, `<translate>`, and `<lang>` to `MessageSanitizer.DANGEROUS_TAGS_PATTERN` to neutralize shorthand Adventure tag exploits.
+- **Storage Key Validation**: Added newline (`\n`), carriage return (`\r`), and tab (`\t`) rejection in `ValidationUtils.isValidStorageKey` to eliminate path control-character vulnerabilities.
+
+---
+
 ## [0.16.2-SNAPSHOT] - 2026-08-18 (Phase 16)
 
 ### Added
