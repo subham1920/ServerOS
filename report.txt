@@ -2,28 +2,31 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-MILESTONE: PHASE 14 (CROSS-MODULE INTEGRATION & POLISH) COMPLETED
+MILESTONE: PHASE 15 (COMPREHENSIVE DEBUGGING, ADVERSARIAL TESTING & SECURITY AUDIT) COMPLETED
 
-1. Subsystem Decomposition & Domain Models
-   - `net.serveros.core.authority`:
-     - `AuthorityResolver`: Single authoritative interface for hierarchy calculations (`getAuthority`, `hasAuthorityOver`, `hasAuthority`).
-     - `DefaultAuthorityResolver`: Core implementation enforcing exact precedence: Console (MAX_VALUE) > OP (1000) > max(`serveros.authority.<N>`) > RankService weight > 0.
-   - `net.serveros.core.util`:
-     - `SoundUtils`: Centralized safe sound parser and dispatcher for Paper 26.2.
-   - `net.serveros.core.message`:
-     - `MessageSanitizer`: Reusable MiniMessage tag sanitizer, legacy color translator, and dangerous tag stripper.
-   - `net.serveros.core.gui`:
-     - `ConfirmModalGui`: Standardized 27-slot confirmation modal helper with custom confirm/cancel handlers.
+1. Subsystem Decomposition & Security Test Suites
+   - `net.serveros.security`:
+     - `PermissionBypassSecurityTest`: Command & GUI authorization checks for unprivileged players.
+     - `AuthorityEscalationSecurityTest`: Hierarchy precedence, staff immunity, rank weight boundaries, malformed authority nodes.
+     - `GuiItemDuplicationSecurityTest`: Top/bottom inventory click cancelation, shift-click, number hotbar swap, offhand swap, double-click collect, drag exploits.
+     - `MiniMessageInjectionSecurityTest`: Exploits stripping (&click, &hover, &insertion, &keybind, &translatable, &nbt, &score, &selector) and 100KB fuzzing.
+     - `PathTraversalSecurityTest`: ValidationUtils regex validation, YAML & JSON storage canonical path escape protection.
+     - `OfflineInventorySecurityTest`: Versioned pending updates, immutable snapshot byte arrays.
+     - `StaffToolSpoofSecurityTest`: Tri-PDC stamp validation, rejection of forged items.
+     - `VanishLeakSecurityTest`: Hierarchy-based visibility checks, zero count/placeholder leaks.
+     - `MaintenanceBypassSecurityTest`: Ban-first precedence, immunity isolation.
+     - `TeleportSafetySecurityTest`: Lava, fire, suffocation, void hazard validation.
+     - `ScoreboardOwnershipSecurityTest`: Session lifecycle, buffer cleanup, zero memory leaks.
+     - `ChatInjectionSecurityTest`: Anti-spam flood/duplicate protection, ignore lists.
+     - `InputFuzzingSecurityTest`: Coordinate boundaries (-30M to +30M, NaN, Inf), player names, duration parsing.
+     - `MemoryLeakAuditTest`: Cooldown cleanup and complete cache clearance.
+     - `ConcurrencyRaceConditionTest`: 100-thread concurrent CAS maintenance state stress tests.
 
-2. Key Architectural Integrations & Hardening
-   - Core Authority Independence: `AuthorityResolver` resides in core platform and operates reliably regardless of whether `PlayerManagementModule` is enabled or disabled.
-   - Deterministic Pre-Login Order: Ban check (`EventPriority.NORMAL`) precedes maintenance check (`EventPriority.HIGH, ignoreCancelled = true`). Active bans cannot be bypassed.
-   - Deterministic Rank Fallback: Documented fallback to `EffectiveRank.defaults("none")` when `RanksModule` is disabled with zero direct LuckPerms queries.
-   - Centralized Teleport Safety: `HomeTeleportService` delegates safety checking to `LocationService.checkSafety(Location)`.
-   - Granular Reload Safety: Scheduler stop/start lifecycle cancels active tasks prior to rescheduling.
-   - Module Degradation Matrix: Fully tested with zero exceptions across all 13 feature modules.
+2. Discovered & Resolved Issues
+   - BUG-P15-001 [MEDIUM]: Fail-safe NamespacedKey initialization in `StaffInventoryService` for headless/test environments.
+   - BUG-P15-002 [LOW]: Concurrency test latch timeout headroom increased to 30s for heavy multithreaded test runs.
 
-3. Automated Verification
-   - 397 / 397 automated unit and integration tests passing (31 new integration & compatibility tests).
+3. Automated & Adversarial Verification
+   - 437 / 437 automated, integration, and security tests passing (40 new adversarial tests).
+   - 100% test pass rate across all 15 security suites and 13 feature modules.
    - Clean compilation on Java 25 targeting Paper 26.2 build.112-stable and Spigot 26.2.
-   - Full regression suite passing across all 13 feature modules and core platform.

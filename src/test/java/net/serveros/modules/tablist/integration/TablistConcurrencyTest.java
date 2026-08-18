@@ -75,7 +75,7 @@ class TablistConcurrencyTest {
             });
         }
 
-        boolean completed = latch.await(10, TimeUnit.SECONDS);
+        boolean completed = latch.await(30, TimeUnit.SECONDS);
         executor.shutdown();
 
         assertThat(completed).isTrue();

@@ -31,9 +31,10 @@ public class StaffInventoryService {
 
     public StaffInventoryService(ServerOSPlugin plugin) {
         this.plugin = Objects.requireNonNull(plugin, "plugin cannot be null");
-        this.toolTypeKey = new NamespacedKey(plugin, "staff_tool_type");
-        this.sessionUuidKey = new NamespacedKey(plugin, "staff_session_uuid");
-        this.staffUuidKey = new NamespacedKey(plugin, "staff_staff_uuid");
+        String namespace = (plugin.getName() != null) ? plugin.getName().toLowerCase(java.util.Locale.ROOT) : "serveros";
+        this.toolTypeKey = new NamespacedKey(namespace, "staff_tool_type");
+        this.sessionUuidKey = new NamespacedKey(namespace, "staff_session_uuid");
+        this.staffUuidKey = new NamespacedKey(namespace, "staff_staff_uuid");
     }
 
     public ItemStack createStaffTool(StaffToolType toolType, UUID staffUuid, UUID sessionUuid) {

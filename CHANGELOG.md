@@ -5,6 +5,27 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.0-SNAPSHOT] - 2026-08-18 (Phase 15)
+
+### Added
+- **Adversarial & Security Test Suite (`net.serveros.security`)**:
+  - 15 dedicated security test suites covering permission bypasses, authority escalation, GUI item duplication, MiniMessage exploit injection, storage path traversal, offline inventory updates, staff tool PDC validation, vanish privacy leakage, maintenance bypass isolation, teleportation hazards, scoreboard session ownership, chat flood/spam/ignore filtering, boundary input fuzzing, memory leaks, and 100-thread concurrent CAS race conditions.
+  - 5-tier verification classification: `AUTOMATED`, `INTEGRATION`, `REAL PAPER SERVER`, `STATIC AUDIT`, and `MANUAL VERIFICATION REQUIRED`.
+  - 40 new automated security tests bringing the total test suite to **437 / 437 passing tests (100% pass rate)**.
+- **QA Documentation**:
+  - `docs/qa/phase15-baseline.md`: Baseline environment, toolchain, and test distribution.
+  - `docs/qa/phase15-security-audit.md`: Threat vectors, protection mechanisms, and verification results.
+  - `docs/qa/phase15-concurrency.md`: High-contention multithreaded stress testing and lock-free concurrency audit.
+  - `docs/qa/phase15-performance.md`: MiniMessage fuzzing, mention token parsing, and async I/O benchmarks.
+  - `docs/qa/phase15-bugs.md`: Discovered and resolved issues log (`BUG-P15-001`, `BUG-P15-002`).
+  - `docs/qa/phase15-test-matrix.md`: Full test matrix and verification classification breakdown.
+
+### Fixed
+- **Staff Tool Namespace Key**: Updated `StaffInventoryService` constructor to safely fall back to string-based namespace `"serveros"` when running in headless or unit test classloaders.
+- **Concurrency Test Headroom**: Adjusted latch wait timeout to 30 seconds for heavy multithreaded integration test runners.
+
+---
+
 ## [0.15.0-SNAPSHOT] - 2026-08-18 (Phase 14)
 
 ### Added
