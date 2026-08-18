@@ -167,12 +167,8 @@ public class PlayerUtilityService {
         boolean enabled = config == null || config.getBoolean("player-management.notifications.sounds." + configKey + ".enabled", true);
         if (!enabled) return;
 
-        try {
-            String soundName = (config != null) ? config.getString("player-management.notifications.sounds." + configKey + ".sound", defaultSoundName) : defaultSoundName;
-            Sound sound = Sound.valueOf(soundName);
-            player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
-        } catch (Throwable ignored) {
-        }
+        String soundName = (config != null) ? config.getString("player-management.notifications.sounds." + configKey + ".sound", defaultSoundName) : defaultSoundName;
+        net.serveros.core.util.SoundUtils.playSound(player, soundName, 1.0f, 1.0f);
     }
 
     public void shutdown() {

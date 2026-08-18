@@ -35,25 +35,17 @@ public class RanksModule extends AbstractModule {
     private LuckPermsEventListener luckPermsEventListener;
 
     public RanksModule(ServerOSPlugin plugin) {
-        super(plugin, new ModuleMetadata(
-                "ranks",
-                "Ranks & Permissions",
-                "GUI-first rank and permission management platform",
-                "1.0.0",
-                List.of(),
-                List.of("player-management")
-        ));
+        super(plugin, ModuleMetadata.builder("ranks", "Ranks & Permissions")
+                .description("GUI-first rank and permission management platform")
+                .version("1.0.0")
+                .dependencies(List.of())
+                .optionalDependencies(List.of("player-management"))
+                .build());
     }
 
     @Override
     public void onEnable() {
-        StaffAuthorityService authorityService = null;
-        var optPlayers = getPlugin().getModuleManager().getModule("player-management");
-        if (optPlayers.isPresent() && optPlayers.get() instanceof PlayerManagementModule playersModule) {
-            authorityService = playersModule.getAuthorityService();
-        }
-
-        this.authorizationService = new RankAuthorizationService(getPlugin(), authorityService);
+        this.authorizationService = new RankAuthorizationService(getPlugin(), getPlugin().getAuthorityResolver());
         this.auditService = new RankAuditService(getPlugin());
         this.expirationService = new RankExpirationService(getPlugin());
         this.userPermissionService = new UserPermissionService(getPlugin());
@@ -163,6 +155,15 @@ public class RanksModule extends AbstractModule {
             rankService.shutdown();
         }
         getLogger().info("RanksModule disabled.");
+    }
+
+    @Override
+    public void onReload() {
+        super.onReload();
+        if (rankService != null) {
+            rankService.invalidateAllCaches();
+        }
+        getLogger().info("RanksModule configuration reloaded and caches invalidated.");
     }
 
     public RankService getRankService() {

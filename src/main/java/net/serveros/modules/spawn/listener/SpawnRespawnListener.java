@@ -60,10 +60,7 @@ public class SpawnRespawnListener implements Listener {
         ConfigFile config = plugin.getConfigurationService().getModuleConfig("spawn");
         boolean playSound = config != null && config.getBoolean("spawn.notifications.sounds.respawn.enabled", false);
         if (playSound) {
-            try {
-                Sound sound = Sound.valueOf("ENTITY_PLAYER_LEVELUP");
-                player.playSound(player.getLocation(), sound, 0.8f, 1.2f);
-            } catch (Throwable ignored) {}
+            net.serveros.core.util.SoundUtils.playSound(player, "ENTITY_PLAYER_LEVELUP", 0.8f, 1.2f);
         }
     }
 }

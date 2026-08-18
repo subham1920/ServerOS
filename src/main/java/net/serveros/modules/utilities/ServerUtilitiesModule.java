@@ -38,6 +38,7 @@ public class ServerUtilitiesModule extends AbstractModule {
                 .description("Comprehensive server administration utilities, environment controls, broadcasts, maintenance, lifecycle, and diagnostics.")
                 .version("1.0.0")
                 .dependencies(List.of())
+                .optionalDependencies(List.of("player-management", "ranks"))
                 .build());
     }
 
@@ -108,6 +109,14 @@ public class ServerUtilitiesModule extends AbstractModule {
             lifecycleService.shutdown();
         }
         getLogger().info("Server Utilities module disabled.");
+    }
+
+    @Override
+    public void onReload() {
+        super.onReload();
+        ConfigFile cfgFile = getPlugin().getConfigurationService().getModuleConfig("server-utilities");
+        this.config = ServerUtilityConfig.loadFrom(cfgFile);
+        getLogger().info("Server Utilities configuration reloaded.");
     }
 
     public ServerUtilityConfig getConfig() {

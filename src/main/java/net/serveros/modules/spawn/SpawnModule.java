@@ -44,23 +44,13 @@ public class SpawnModule extends AbstractModule {
                 .description("GUI-first server spawn management system.")
                 .version("1.0.0")
                 .dependencies(List.of())
+                .optionalDependencies(List.of("player-management", "ranks"))
                 .build());
     }
 
     @Override
     public void onLoad() {
-        StaffAuthorityService staffAuth = null;
-        if (plugin.getModuleManager() != null) {
-            var optPlayerMod = plugin.getModuleManager().getModule("player-management");
-            if (optPlayerMod.isPresent() && optPlayerMod.get() instanceof PlayerManagementModule playerMod) {
-                staffAuth = playerMod.getAuthorityService();
-            }
-        }
-        if (staffAuth == null) {
-            staffAuth = new StaffAuthorityService(plugin);
-        }
-
-        this.authorizationService = new SpawnAuthorizationService(plugin, staffAuth);
+        this.authorizationService = new SpawnAuthorizationService(plugin, plugin.getAuthorityResolver());
         this.spawnService = new SpawnService(plugin, authorizationService);
         this.teleportService = new SpawnTeleportService(plugin, authorizationService);
         this.protectionService = new SpawnProtectionService(plugin, spawnService, authorizationService);

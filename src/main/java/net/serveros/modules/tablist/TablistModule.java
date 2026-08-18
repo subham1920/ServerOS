@@ -30,14 +30,12 @@ public class TablistModule extends AbstractModule {
     private TablistPlatformAdapter platformAdapter;
 
     public TablistModule(ServerOSPlugin plugin) {
-        super(plugin, new ModuleMetadata(
-                "tablist",
-                "Tablist",
-                "GUI-first customizable player list and tab formatting system",
-                "1.0.0",
-                List.of(),
-                List.of("ranks", "staff", "player-management")
-        ));
+        super(plugin, ModuleMetadata.builder("tablist", "Tablist")
+                .description("GUI-first customizable player list and tab formatting system")
+                .version("1.0.0")
+                .dependencies(List.of())
+                .optionalDependencies(List.of("ranks", "staff", "player-management"))
+                .build());
     }
 
     @Override

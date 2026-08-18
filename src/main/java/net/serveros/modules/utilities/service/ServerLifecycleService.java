@@ -132,19 +132,12 @@ public class ServerLifecycleService {
 
         plugin.getServer().getConsoleSender().sendMessage(parsed);
 
-        Sound sound = null;
-        if (config != null && config.restartSound() != null) {
-            try {
-                sound = Sound.valueOf(config.restartSound());
-            } catch (Throwable ignored) {}
-        }
+        String soundName = (config != null) ? config.restartSound() : null;
 
         for (Player p : plugin.getServer().getOnlinePlayers()) {
             p.sendMessage(parsed);
-            if (sound != null) {
-                try {
-                    p.playSound(p.getLocation(), sound, 1.0f, 1.0f);
-                } catch (Throwable ignored) {}
+            if (soundName != null) {
+                net.serveros.core.util.SoundUtils.playSound(p, soundName, 1.0f, 1.0f);
             }
         }
     }

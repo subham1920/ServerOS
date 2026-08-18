@@ -45,6 +45,7 @@ public class PlayerManagementModule extends AbstractModule {
                 .description("Unified player administration, GUI-first moderation, profiles, and core utilities.")
                 .version("1.0.0")
                 .dependencies(List.of())
+                .optionalDependencies(List.of("ranks"))
                 .build());
     }
 
@@ -132,6 +133,12 @@ public class PlayerManagementModule extends AbstractModule {
         }
 
         logger.info("Player Management module disabled cleanly.");
+    }
+
+    @Override
+    public void onReload() {
+        super.onReload();
+        logger.info("Player Management configuration reloaded.");
     }
 
     public StaffAuthorityService getAuthorityService() {

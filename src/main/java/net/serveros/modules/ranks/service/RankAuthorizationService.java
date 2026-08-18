@@ -1,7 +1,7 @@
 package net.serveros.modules.ranks.service;
 
 import net.serveros.ServerOSPlugin;
-import net.serveros.modules.players.authority.StaffAuthorityService;
+import net.serveros.core.authority.AuthorityResolver;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
@@ -15,23 +15,25 @@ import java.util.UUID;
 public class RankAuthorizationService {
 
     private final ServerOSPlugin plugin;
-    private final StaffAuthorityService authorityService;
+    private final AuthorityResolver authorityResolver;
 
-    public RankAuthorizationService(ServerOSPlugin plugin, StaffAuthorityService authorityService) {
+    public RankAuthorizationService(ServerOSPlugin plugin, AuthorityResolver authorityResolver) {
         this.plugin = Objects.requireNonNull(plugin, "plugin cannot be null");
-        this.authorityService = authorityService;
+        this.authorityResolver = authorityResolver != null ? authorityResolver : plugin.getAuthorityResolver();
     }
 
     public int getActorAuthority(CommandSender sender) {
         if (sender == null) return 0;
         if (sender instanceof ConsoleCommandSender) return Integer.MAX_VALUE;
         if (sender instanceof Player p && p.hasPermission("serveros.ranks.bypass-hierarchy")) return Integer.MAX_VALUE;
-        return (authorityService != null) ? authorityService.getAuthority(sender) : 0;
+        AuthorityResolver res = (authorityResolver != null) ? authorityResolver : plugin.getAuthorityResolver();
+        return res != null ? res.getAuthority(sender) : 0;
     }
 
     public int getTargetAuthority(UUID targetUuid) {
         if (targetUuid == null) return 0;
-        return (authorityService != null) ? authorityService.getAuthority(targetUuid) : 0;
+        AuthorityResolver res = (authorityResolver != null) ? authorityResolver : plugin.getAuthorityResolver();
+        return res != null ? res.getAuthority(targetUuid) : 0;
     }
 
     public boolean canCreateRank(CommandSender actor, int rankWeight) {

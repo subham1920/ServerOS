@@ -55,4 +55,6 @@ public interface ServerOSAPI {
     CooldownService getCooldownService();
 
     LocationService getLocationService();
+
+    net.serveros.core.authority.AuthorityResolver getAuthorityResolver();
 }

@@ -243,26 +243,14 @@ public class WarpTeleportService {
         return activeWarmups.containsKey(playerUuid);
     }
 
-    @SuppressWarnings({"deprecation", "removal"})
     public void playSound(Player player, String configKey, Sound defaultSound) {
         if (player == null || !player.isOnline()) return;
         ConfigFile config = plugin.getConfigurationService().getModuleConfig("warps");
         boolean enabled = config == null || config.getBoolean("warps.notifications.sounds." + configKey + ".enabled", true);
         if (!enabled) return;
 
-        Sound sound = defaultSound;
-        if (config != null) {
-            String soundName = config.getString("warps.notifications.sounds." + configKey + ".sound", defaultSound.name());
-            try {
-                sound = Sound.valueOf(soundName.toUpperCase(Locale.ROOT));
-            } catch (Exception ignored) {
-            }
-        }
-
-        try {
-            player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
-        } catch (Exception ignored) {
-        }
+        String soundName = (config != null) ? config.getString("warps.notifications.sounds." + configKey + ".sound", defaultSound.name()) : defaultSound.name();
+        net.serveros.core.util.SoundUtils.playSound(player, soundName, 1.0f, 1.0f);
     }
 
     public void shutdown() {

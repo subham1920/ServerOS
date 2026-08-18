@@ -5,6 +5,25 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0-SNAPSHOT] - 2026-08-18 (Phase 14)
+
+### Added
+- **Core Authority Architecture**:
+  - `AuthorityResolver` interface and `DefaultAuthorityResolver` supporting exact precedence ($\text{Console} > \text{OP} > \text{serveros.authority.<N>} > \text{RankService weight} > 0$).
+  - Operates completely independently of `PlayerManagementModule`.
+- **Reusable Utilities**:
+  - `SoundUtils`: Centralized safe sound parser and dispatcher with enum normalization and registry protection for Paper 26.2.
+  - `MessageSanitizer`: Reusable MiniMessage tag sanitizer, legacy color translator, and exploit tag filter.
+  - `ConfirmModalGui`: Standardized 27-slot confirmation modal helper with customizable confirm/cancel actions.
+- **Cross-Module Integration & Polish**:
+  - Deterministic ban and maintenance pre-login decision pipeline (Ban Check -> Maintenance Check -> Login).
+  - Deterministic `EffectiveRank` fallback for consumers when `RanksModule` is disabled (zero direct LuckPerms queries).
+  - Centralized teleport hazard safety in `HomeTeleportService` using `LocationService.checkSafety`.
+  - Declared optional dependencies across all 13 feature modules and validated zero crashes under all disable matrix combinations.
+  - 31 new dedicated unit and integration tests (total 397 tests passing).
+
+---
+
 ## [0.14.0-SNAPSHOT] - 2026-08-17 (Phase 13)
 
 ### Added

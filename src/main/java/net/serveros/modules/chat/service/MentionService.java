@@ -115,10 +115,7 @@ public class MentionService {
 
                 // 1. Play Sound
                 if (config.mentionSoundEnabled()) {
-                    try {
-                        Sound sound = Sound.valueOf(config.mentionSoundName());
-                        target.playSound(target.getLocation(), sound, config.mentionSoundVolume(), config.mentionSoundPitch());
-                    } catch (Throwable ignored) {}
+                    net.serveros.core.util.SoundUtils.playSound(target, config.mentionSoundName(), config.mentionSoundVolume(), config.mentionSoundPitch());
                 }
 
                 // 2. Send Action Bar

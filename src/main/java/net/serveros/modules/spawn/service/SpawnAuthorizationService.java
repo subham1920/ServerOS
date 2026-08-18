@@ -1,8 +1,8 @@
 package net.serveros.modules.spawn.service;
 
 import net.serveros.ServerOSPlugin;
+import net.serveros.core.authority.AuthorityResolver;
 import net.serveros.core.config.ConfigFile;
-import net.serveros.modules.players.authority.StaffAuthorityService;
 import net.serveros.modules.spawn.model.SpawnType;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
@@ -16,11 +16,11 @@ import java.util.Objects;
 public class SpawnAuthorizationService {
 
     private final ServerOSPlugin plugin;
-    private final StaffAuthorityService staffAuthorityService;
+    private final AuthorityResolver authorityResolver;
 
-    public SpawnAuthorizationService(ServerOSPlugin plugin, StaffAuthorityService staffAuthorityService) {
+    public SpawnAuthorizationService(ServerOSPlugin plugin, AuthorityResolver authorityResolver) {
         this.plugin = Objects.requireNonNull(plugin, "plugin cannot be null");
-        this.staffAuthorityService = staffAuthorityService;
+        this.authorityResolver = authorityResolver != null ? authorityResolver : plugin.getAuthorityResolver();
     }
 
     public int getMinAuthority() {
@@ -92,8 +92,9 @@ public class SpawnAuthorizationService {
         if (sender instanceof ConsoleCommandSender) {
             return true;
         }
-        if (staffAuthorityService != null) {
-            return staffAuthorityService.getAuthority(sender) >= minAuth;
+        AuthorityResolver res = (authorityResolver != null) ? authorityResolver : plugin.getAuthorityResolver();
+        if (res != null) {
+            return res.getAuthority(sender) >= minAuth;
         }
         return true;
     }

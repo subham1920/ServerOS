@@ -265,19 +265,14 @@ public class SpawnTeleportService {
         return activeWarmups.containsKey(playerUuid);
     }
 
-    @SuppressWarnings({"deprecation", "removal"})
     public void playSound(Player player, String configKey, String defaultSoundName) {
         if (player == null || !player.isOnline()) return;
         ConfigFile config = plugin.getConfigurationService().getModuleConfig("spawn");
         boolean enabled = config == null || config.getBoolean("spawn.notifications.sounds." + configKey + ".enabled", true);
         if (!enabled) return;
 
-        try {
-            String soundName = (config != null) ? config.getString("spawn.notifications.sounds." + configKey + ".sound", defaultSoundName) : defaultSoundName;
-            Sound sound = Sound.valueOf(soundName.toUpperCase(Locale.ROOT));
-            player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
-        } catch (Throwable ignored) {
-        }
+        String soundName = (config != null) ? config.getString("spawn.notifications.sounds." + configKey + ".sound", defaultSoundName) : defaultSoundName;
+        net.serveros.core.util.SoundUtils.playSound(player, soundName, 1.0f, 1.0f);
     }
 
     public void shutdown() {

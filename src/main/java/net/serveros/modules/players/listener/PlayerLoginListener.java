@@ -29,7 +29,7 @@ public class PlayerLoginListener implements Listener {
         this.logger = new ServerOSLogger("Players:LoginEnforcement");
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.NORMAL)
     public void onPreLogin(AsyncPlayerPreLoginEvent event) {
         UUID uuid = event.getUniqueId();
 

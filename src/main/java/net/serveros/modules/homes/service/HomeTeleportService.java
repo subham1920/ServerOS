@@ -78,49 +78,19 @@ public class HomeTeleportService {
             return HomeStatus.WORLD_UNAVAILABLE;
         }
 
-        double x = home.x();
-        double y = home.y();
-        double z = home.z();
+        Location dest = new Location(world, home.x(), home.y(), home.z(), home.yaw(), home.pitch());
+        var locService = plugin.getLocationService() != null ? plugin.getLocationService() : new net.serveros.core.location.LocationService(plugin);
+        var coreStatus = locService.checkSafety(dest);
 
-        if (y < world.getMinHeight() || y > world.getMaxHeight() - 1) {
-            return HomeStatus.UNSAFE_VOID;
-        }
-
-        int bx = (int) Math.floor(x);
-        int by = (int) Math.floor(y);
-        int bz = (int) Math.floor(z);
-
-        Block feet = world.getBlockAt(bx, by, bz);
-        Block head = world.getBlockAt(bx, by + 1, bz);
-        Block ground = world.getBlockAt(bx, by - 1, bz);
-
-        // Check for lava
-        if (feet.getType() == Material.LAVA || head.getType() == Material.LAVA) {
-            return HomeStatus.UNSAFE_LAVA;
-        }
-
-        // Check for fire
-        if (feet.getType() == Material.FIRE || feet.getType() == Material.SOUL_FIRE ||
-                head.getType() == Material.FIRE || head.getType() == Material.SOUL_FIRE) {
-            return HomeStatus.UNSAFE_FIRE;
-        }
-
-        // Check for suffocation inside solid blocks
-        if (feet.isSolid() || head.isSolid()) {
-            return HomeStatus.UNSAFE_SUFFOCATION;
-        }
-
-        // Check for hazardous collision blocks
-        if (isHazardous(feet.getType()) || isHazardous(head.getType())) {
-            return HomeStatus.UNSAFE_LOCATION;
-        }
-
-        // Ground must be solid and non-hazardous
-        if (!ground.isSolid() || isHazardous(ground.getType())) {
-            return HomeStatus.UNSAFE_LOCATION;
-        }
-
-        return HomeStatus.SAFE;
+        return switch (coreStatus) {
+            case SAFE -> HomeStatus.SAFE;
+            case WORLD_UNAVAILABLE -> HomeStatus.WORLD_UNAVAILABLE;
+            case UNSAFE_LAVA -> HomeStatus.UNSAFE_LAVA;
+            case UNSAFE_FIRE -> HomeStatus.UNSAFE_FIRE;
+            case UNSAFE_SUFFOCATION -> HomeStatus.UNSAFE_SUFFOCATION;
+            case UNSAFE_VOID -> HomeStatus.UNSAFE_VOID;
+            case UNSAFE_LOCATION -> HomeStatus.UNSAFE_LOCATION;
+        };
     }
 
     private boolean isHazardous(Material material) {

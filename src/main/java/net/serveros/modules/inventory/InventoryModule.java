@@ -37,14 +37,12 @@ public class InventoryModule extends AbstractModule {
     private InventoryJoinListener joinListener;
 
     public InventoryModule(ServerOSPlugin plugin) {
-        super(plugin, new ModuleMetadata(
-                "inventory",
-                "Inventory Viewer",
-                "GUI-first inventory & ender chest administration platform",
-                "1.0.0",
-                List.of(),
-                List.of("player-management")
-        ));
+        super(plugin, ModuleMetadata.builder("inventory", "Inventory Viewer")
+                .description("GUI-first inventory & ender chest administration platform")
+                .version("1.0.0")
+                .dependencies(List.of())
+                .optionalDependencies(List.of("player-management"))
+                .build());
     }
 
     @Override
@@ -96,6 +94,12 @@ public class InventoryModule extends AbstractModule {
         if (sessionTokenService != null) sessionTokenService.shutdown();
 
         getLogger().info("Inventory Viewer Module disabled.");
+    }
+
+    @Override
+    public void onReload() {
+        super.onReload();
+        getLogger().info("Inventory Viewer configuration reloaded.");
     }
 
     public InventoryService getInventoryService() {

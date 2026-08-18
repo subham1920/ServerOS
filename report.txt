@@ -2,50 +2,28 @@
 SERVEROS TECHNICAL ARCHITECTURE & DEVELOPMENT REPORT
 ================================================================================
 
-MILESTONE: PHASE 13 (SERVER UTILITIES MODULE) COMPLETED
+MILESTONE: PHASE 14 (CROSS-MODULE INTEGRATION & POLISH) COMPLETED
 
 1. Subsystem Decomposition & Domain Models
-   - `net.serveros.modules.utilities.model`:
-     - `MaintenanceState`: Immutable state record with schema versioning (`v1`), reason, actor UUID/name, and enabledAt timestamp.
-     - `TypedGameRule<T>`: Generic type-safe descriptor for `GameRule<Boolean>` and `GameRule<Integer>` with category classification.
-     - `CheapDiagnosticsSnapshot`: Lightweight metrics snapshot (TPS 1m/5m/15m, MSPT, JVM RAM MB, CPU cores, player/module counts, LP/Vault hooks).
-     - `ExpensiveDiagnosticsSnapshot`: Heavy metrics snapshot (total loaded chunks, total entities, per-world breakdowns).
-     - `RestartTask`: Active countdown task record.
-     - `ServerUtilityConfig`: Configuration model record for `modules/server-utilities.yml`.
-   - `net.serveros.modules.utilities.service`:
-     - `UtilityAuthorizationService`: Evaluates permissions via UUID or CommandSender, integrates with `StaffAuthorityService` for sensitive actions.
-     - `TimeService`: Handles world time presets (`DAY`, `NOON`, `AFTERNOON`, `SUNSET`, `NIGHT`, `MIDNIGHT`, `SUNRISE`) and tick increments.
-     - `WeatherService`: Handles `CLEAR`, `RAIN`, `STORM` conditions with tick duration.
-     - `DifficultyService`: World difficulty manager.
-     - `GameRuleService`: Dynamic `GameRule` catalog with typed boolean toggling and integer setting.
-     - `BroadcastService`: Sanitized MiniMessage broadcast dispatcher with chime audio playback.
-     - `MaintenanceService`: `AtomicReference<MaintenanceState>` manager with asynchronous `StorageService` persistence (`data/utilities/maintenance.json`).
-     - `ServerLifecycleService`: 1-second countdown task with phased broadcast intervals, action-bar timers, world & player data saving, and fallback to `Server#shutdown()`.
-     - `DiagnosticsService`: Throttled caching separating cheap (5s) and expensive (60s / on-demand) metrics.
-     - `WorldInfoService`: Environment, difficulty, bounds, and seed privacy protection.
-   - `net.serveros.modules.utilities.listener`:
-     - `MaintenancePreLoginListener`: `AsyncPlayerPreLoginEvent` at `EventPriority.HIGH` with `ignoreCancelled = true`, checks UUID bypass and rejects unauthorized logins with Adventure `Component`.
-     - `UtilitiesPostJoinListener`: `PlayerJoinEvent` at `EventPriority.MONITOR`, sends post-join reminder to staff when maintenance is active.
-   - `net.serveros.modules.utilities.gui`:
-     - `ServerUtilsGui`: 45-slot main administrative hub.
-     - `TimeWeatherGui`: 27-slot time & weather controller.
-     - `DifficultyGui`: 27-slot difficulty selector.
-     - `GamerulesGui`: 45-slot paginated typed gamerule manager.
-     - `MaintenanceSettingsGui`: 27-slot maintenance mode controller.
-     - `RestartConfirmGui`: 27-slot restart/shutdown confirmation modal.
-     - `ServerDiagnosticsGui`: 36-slot live diagnostics dashboard with force-refresh.
-     - `WorldInfoGui`: 27-slot world inspector.
-   - `net.serveros.modules.utilities.command`:
-     - `/serverutils`, `/time`, `/weather`, `/difficulty`, `/gamerule`, `/broadcast`, `/maintenance`, `/restartserver`, `/diagnostics`, `/worldinfo`.
+   - `net.serveros.core.authority`:
+     - `AuthorityResolver`: Single authoritative interface for hierarchy calculations (`getAuthority`, `hasAuthorityOver`, `hasAuthority`).
+     - `DefaultAuthorityResolver`: Core implementation enforcing exact precedence: Console (MAX_VALUE) > OP (1000) > max(`serveros.authority.<N>`) > RankService weight > 0.
+   - `net.serveros.core.util`:
+     - `SoundUtils`: Centralized safe sound parser and dispatcher for Paper 26.2.
+   - `net.serveros.core.message`:
+     - `MessageSanitizer`: Reusable MiniMessage tag sanitizer, legacy color translator, and dangerous tag stripper.
+   - `net.serveros.core.gui`:
+     - `ConfirmModalGui`: Standardized 27-slot confirmation modal helper with custom confirm/cancel handlers.
 
-2. Key Architectural Decisions & Safeguards
-   - Pre-Login Precedence: Ban check -> Maintenance check -> Normal login. Banned players are never admitted by having maintenance bypass permissions.
-   - Non-Player Entity Permission Evaluation: Safe UUID permission lookup via LuckPerms cached data or RanksModule without requiring online Player entities during pre-login.
-   - Typed GameRule Safety: Paper 26.2 `GameRule<T>` typed APIs exclusively; zero deprecated string methods used.
-   - Safe Lifecycle Shutdown: Avoids executing OS-level shell commands. Calls `Bukkit.spigot().restart()` with graceful fallback to `Server#shutdown()`.
-   - Tiered Diagnostics Caching: Cheap metrics throttled at 5s, expensive chunk/entity scans throttled at 60s to prevent tick lag during administrative inspection.
+2. Key Architectural Integrations & Hardening
+   - Core Authority Independence: `AuthorityResolver` resides in core platform and operates reliably regardless of whether `PlayerManagementModule` is enabled or disabled.
+   - Deterministic Pre-Login Order: Ban check (`EventPriority.NORMAL`) precedes maintenance check (`EventPriority.HIGH, ignoreCancelled = true`). Active bans cannot be bypassed.
+   - Deterministic Rank Fallback: Documented fallback to `EffectiveRank.defaults("none")` when `RanksModule` is disabled with zero direct LuckPerms queries.
+   - Centralized Teleport Safety: `HomeTeleportService` delegates safety checking to `LocationService.checkSafety(Location)`.
+   - Granular Reload Safety: Scheduler stop/start lifecycle cancels active tasks prior to rescheduling.
+   - Module Degradation Matrix: Fully tested with zero exceptions across all 13 feature modules.
 
 3. Automated Verification
-   - 366 / 366 automated unit and integration tests passing (16 new Phase 13 tests).
-   - Clean compilation on Java 25 targeting Paper 26.2 and Spigot 26.2.
-   - Full regression test pass across all 14 modules (Core, Homes, TPA, Warps, Players, Inventory, Staff, Ranks, Tablist, Scoreboard, Chat, Spawn, Player-GUI, Server-Utilities).
+   - 397 / 397 automated unit and integration tests passing (31 new integration & compatibility tests).
+   - Clean compilation on Java 25 targeting Paper 26.2 build.112-stable and Spigot 26.2.
+   - Full regression suite passing across all 13 feature modules and core platform.

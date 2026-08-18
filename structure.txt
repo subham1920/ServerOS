@@ -35,7 +35,8 @@ ServerOS/
 │   │   ├── scoreboard.md
 │   │   ├── chat.md
 │   │   ├── spawn.md
-│   │   └── player-gui.md
+│   │   ├── player-gui.md
+│   │   └── server-utilities.md
 │   ├── integrations/
 │   │   └── vault-and-luckperms.md
 │   └── development/
@@ -52,6 +53,9 @@ ServerOS/
 │   │   │   │       ├── ModuleState.java
 │   │   │   │       └── ServerOSModule.java
 │   │   │   ├── core/
+│   │   │   │   ├── authority/
+│   │   │   │   │   ├── AuthorityResolver.java
+│   │   │   │   │   └── DefaultAuthorityResolver.java
 │   │   │   │   ├── command/
 │   │   │   │   │   ├── CommandContext.java
 │   │   │   │   │   ├── CommandService.java
@@ -63,6 +67,7 @@ ServerOS/
 │   │   │   │   ├── cooldown/
 │   │   │   │   │   └── CooldownService.java
 │   │   │   │   ├── gui/
+│   │   │   │   │   ├── ConfirmModalGui.java
 │   │   │   │   │   ├── Gui.java
 │   │   │   │   │   ├── GuiButton.java
 │   │   │   │   │   ├── GuiContext.java
@@ -79,6 +84,7 @@ ServerOS/
 │   │   │   │   │   └── ServerOSLogger.java
 │   │   │   │   ├── message/
 │   │   │   │   │   ├── MessageKey.java
+│   │   │   │   │   ├── MessageSanitizer.java
 │   │   │   │   │   ├── MessageService.java
 │   │   │   │   │   └── PlaceholderRegistry.java
 │   │   │   │   ├── metrics/
@@ -96,6 +102,7 @@ ServerOS/
 │   │   │   │   │   ├── StorageService.java
 │   │   │   │   │   └── YamlStorageProvider.java
 │   │   │   │   └── util/
+│   │   │   │       ├── SoundUtils.java
 │   │   │   │       ├── TextUtils.java
 │   │   │   │       └── ValidationUtils.java
 │   │   │   └── modules/

@@ -78,14 +78,9 @@ public class UtilityAuthorizationService {
         if (sender instanceof ConsoleCommandSender) return true;
         if (sender.isOp()) return true;
 
-        if (plugin.getModuleManager() != null) {
-            var optPlayerMgmt = plugin.getModuleManager().getModule("player-management");
-            if (optPlayerMgmt.isPresent() && optPlayerMgmt.get() instanceof PlayerManagementModule pmm) {
-                StaffAuthorityService authService = pmm.getAuthorityService();
-                if (authService != null) {
-                    return authService.getAuthority(sender) >= minimumAuthority;
-                }
-            }
+        var authResolver = plugin.getAuthorityResolver();
+        if (authResolver != null) {
+            return authResolver.hasAuthority(sender, minimumAuthority);
         }
         return false;
     }

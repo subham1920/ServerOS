@@ -185,10 +185,7 @@ public class SpawnProtectionService {
                     ConfigFile config = plugin.getConfigurationService().getModuleConfig("spawn");
                     boolean playSound = config == null || config.getBoolean("spawn.void-protection.play-sound", true);
                     if (playSound) {
-                        try {
-                            Sound sound = Sound.valueOf("ENTITY_ENDERMAN_TELEPORT");
-                            player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
-                        } catch (Throwable ignored) {}
+                        net.serveros.core.util.SoundUtils.playSound(player, "ENTITY_ENDERMAN_TELEPORT", 1.0f, 1.0f);
                     }
 
                     plugin.getMessageService().send(player, "spawn.void-protection.rescued",

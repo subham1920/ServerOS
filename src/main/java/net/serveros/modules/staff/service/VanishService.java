@@ -50,7 +50,8 @@ public class VanishService {
 
     public void applyVisibility(Player vanished) {
         if (vanished == null || plugin.getServer() == null) return;
-        int vanishedAuthority = (authorityService != null) ? authorityService.getAuthority(vanished) : 0;
+        var authResolver = plugin.getAuthorityResolver();
+        int vanishedAuthority = (authResolver != null) ? authResolver.getAuthority(vanished) : ((authorityService != null) ? authorityService.getAuthority(vanished) : 0);
 
         for (Player viewer : plugin.getServer().getOnlinePlayers()) {
             if (viewer.equals(vanished)) continue;
@@ -74,13 +75,14 @@ public class VanishService {
 
     public void updateViewerVisibility(Player viewer) {
         if (viewer == null || plugin.getServer() == null) return;
-        int viewerAuthority = (authorityService != null) ? authorityService.getAuthority(viewer) : 0;
+        var authResolver = plugin.getAuthorityResolver();
+        int viewerAuthority = (authResolver != null) ? authResolver.getAuthority(viewer) : ((authorityService != null) ? authorityService.getAuthority(viewer) : 0);
         boolean hasSeePerm = viewer.hasPermission("serveros.staff.vanish.see");
 
         for (UUID vanishedUuid : vanishedPlayers) {
             Player vanished = plugin.getServer().getPlayer(vanishedUuid);
             if (vanished != null && vanished.isOnline() && !vanished.equals(viewer)) {
-                int targetAuthority = (authorityService != null) ? authorityService.getAuthority(vanished) : 0;
+                int targetAuthority = (authResolver != null) ? authResolver.getAuthority(vanished) : ((authorityService != null) ? authorityService.getAuthority(vanished) : 0);
                 if (hasSeePerm && viewerAuthority >= targetAuthority) {
                     viewer.showPlayer(plugin, vanished);
                 } else {
@@ -95,7 +97,8 @@ public class VanishService {
         if (!viewer.hasPermission("serveros.staff.vanish.see")) {
             return false;
         }
-        int viewerAuthority = (authorityService != null) ? authorityService.getAuthority(viewer) : 0;
+        var authResolver = plugin.getAuthorityResolver();
+        int viewerAuthority = (authResolver != null) ? authResolver.getAuthority(viewer) : ((authorityService != null) ? authorityService.getAuthority(viewer) : 0);
         return viewerAuthority >= vanishedAuthority;
     }
 

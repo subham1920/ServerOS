@@ -38,6 +38,7 @@ public class ServerOSPlugin extends JavaPlugin implements ServerOSAPI {
     private CommandService commandService;
     private ModuleManager moduleManager;
     private MetricsService metricsService;
+    private net.serveros.core.authority.AuthorityResolver authorityResolver;
 
     public ServerOSPlugin() {
         this.isPaper = checkPaper();
@@ -111,6 +112,8 @@ public class ServerOSPlugin extends JavaPlugin implements ServerOSAPI {
 
         this.integrationService = new IntegrationService(this);
         integrationService.init();
+
+        this.authorityResolver = new net.serveros.core.authority.DefaultAuthorityResolver(this);
 
         // 5. Initialize GUI Service
         this.guiService = new GuiService(this);
@@ -249,5 +252,10 @@ public class ServerOSPlugin extends JavaPlugin implements ServerOSAPI {
     @Override
     public LocationService getLocationService() {
         return locationService;
+    }
+
+    @Override
+    public net.serveros.core.authority.AuthorityResolver getAuthorityResolver() {
+        return authorityResolver;
     }
 }

@@ -54,14 +54,12 @@ public class StaffModule extends AbstractModule {
     private StaffSpectateListener spectateListener;
 
     public StaffModule(ServerOSPlugin plugin) {
-        super(plugin, new ModuleMetadata(
-                "staff",
-                "Staff Mode",
-                "GUI-first administrative staff operating environment",
-                "1.0.0",
-                List.of(),
-                List.of("player-management", "inventory")
-        ));
+        super(plugin, ModuleMetadata.builder("staff", "Staff Mode")
+                .description("GUI-first administrative staff operating environment")
+                .version("1.0.0")
+                .dependencies(List.of())
+                .optionalDependencies(List.of("player-management", "inventory"))
+                .build());
     }
 
     @Override
@@ -179,6 +177,12 @@ public class StaffModule extends AbstractModule {
         if (recoveryService != null) recoveryService.shutdown();
 
         getLogger().info("Staff Mode Module disabled.");
+    }
+
+    @Override
+    public void onReload() {
+        super.onReload();
+        getLogger().info("Staff Mode configuration reloaded.");
     }
 
     public StaffModeService getStaffModeService() {

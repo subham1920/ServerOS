@@ -34,14 +34,12 @@ public class ScoreboardModule extends AbstractModule {
     private ScoreboardPreferenceService preferenceService;
 
     public ScoreboardModule(ServerOSPlugin plugin) {
-        super(plugin, new ModuleMetadata(
-                "scoreboard",
-                "Scoreboard",
-                "GUI-first customizable sidebar scoreboard and animation system",
-                "1.0.0",
-                List.of(),
-                List.of("ranks", "staff", "tablist", "player-management")
-        ));
+        super(plugin, ModuleMetadata.builder("scoreboard", "Scoreboard")
+                .description("GUI-first customizable sidebar scoreboard and animation system")
+                .version("1.0.0")
+                .dependencies(List.of())
+                .optionalDependencies(List.of("ranks", "staff", "tablist", "player-management"))
+                .build());
     }
 
     @Override

@@ -2,21 +2,19 @@ package net.serveros.modules.utilities.service;
 
 import net.kyori.adventure.text.Component;
 import net.serveros.ServerOSPlugin;
+import net.serveros.core.message.MessageSanitizer;
+import net.serveros.core.util.SoundUtils;
 import net.serveros.modules.utilities.model.ServerUtilityConfig;
-import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
 
 import java.util.Objects;
-import java.util.regex.Pattern;
 
 /**
  * Service managing global announcements with MiniMessage sanitization and audio cues.
  */
 public class BroadcastService {
-
-    private static final Pattern INTERACTIVE_TAGS = Pattern.compile("(?i)</?(click|hover|insertion)[^>]*>");
 
     private final ServerOSPlugin plugin;
 
@@ -39,19 +37,12 @@ public class BroadcastService {
         plugin.getServer().getConsoleSender().sendMessage(parsed);
 
         // Send to all online players and play sound
-        Sound sound = null;
-        if (config != null && config.broadcastPlaySound() && config.broadcastSound() != null) {
-            try {
-                sound = Sound.valueOf(config.broadcastSound());
-            } catch (Throwable ignored) {}
-        }
+        String soundName = (config != null && config.broadcastPlaySound()) ? config.broadcastSound() : null;
 
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             player.sendMessage(parsed);
-            if (sound != null) {
-                try {
-                    player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
-                } catch (Throwable ignored) {}
+            if (soundName != null) {
+                SoundUtils.playSound(player, soundName, 1.0f, 1.0f);
             }
         }
     }
@@ -59,6 +50,6 @@ public class BroadcastService {
     public String sanitizeMessage(String input, boolean allowInteractive) {
         if (input == null) return "";
         if (allowInteractive) return input;
-        return INTERACTIVE_TAGS.matcher(input).replaceAll("");
+        return MessageSanitizer.stripDangerousTags(input);
     }
 }

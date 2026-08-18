@@ -158,12 +158,6 @@ public class PlayerInfoGui {
     }
 
     private void playSound(Player player, String soundName) {
-        if (player == null || soundName == null || soundName.isBlank()) return;
-        try {
-            org.bukkit.Sound sound = org.bukkit.Sound.valueOf(soundName);
-            player.playSound(player.getLocation(), sound, 1.0f, 1.0f);
-        } catch (Throwable ignored) {
-            // Headless mock test safety
-        }
+        net.serveros.core.util.SoundUtils.playSound(player, soundName, 1.0f, 1.0f);
     }
 }

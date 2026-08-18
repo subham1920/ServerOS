@@ -27,14 +27,12 @@ public class ChatModule extends AbstractModule {
     private ChatService chatService;
 
     public ChatModule(ServerOSPlugin plugin) {
-        super(plugin, new ModuleMetadata(
-                "chat",
-                "Chat",
-                "Modern, configurable, GUI-first chat formatting, mentions, anti-spam, and channels",
-                "1.0.0",
-                List.of(),
-                List.of("ranks", "staff", "player-management")
-        ));
+        super(plugin, ModuleMetadata.builder("chat", "Chat")
+                .description("Modern, configurable, GUI-first chat formatting, mentions, anti-spam, and channels")
+                .version("1.0.0")
+                .dependencies(List.of())
+                .optionalDependencies(List.of("ranks", "staff", "player-management"))
+                .build());
     }
 
     @Override
