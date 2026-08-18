@@ -44,5 +44,7 @@ public interface RankProvider {
 
     boolean hasPermission(CommandSender sender, String permission);
 
+    boolean hasPermission(UUID playerUuid, String permission);
+
     void shutdown();
 }

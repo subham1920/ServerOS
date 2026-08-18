@@ -232,13 +232,25 @@ public class HomeTeleportService {
      * @param notifyPlayer  Whether to send a cancellation notice to the player
      */
     public void cancelTeleport(UUID playerUuid, boolean notifyPlayer) {
+        cancelTeleport(playerUuid, notifyPlayer, "homes.teleport.cancelled-movement");
+    }
+
+    /**
+     * Cancels an active teleport warmup with a specific notification message key.
+     *
+     * @param playerUuid    Player UUID
+     * @param notifyPlayer  Whether to send a cancellation notice to the player
+     * @param messageKey    The translation message key to send upon cancellation
+     */
+    public void cancelTeleport(UUID playerUuid, boolean notifyPlayer, String messageKey) {
         ActiveTeleport active = activeTeleports.remove(playerUuid);
         if (active != null) {
             active.task.cancel();
             if (notifyPlayer) {
                 Player player = plugin.getServer().getPlayer(playerUuid);
                 if (player != null && player.isOnline()) {
-                    plugin.getMessageService().send(player, "homes.teleport.cancelled-movement", PlaceholderRegistry.of("home", active.home.name()));
+                    String key = (messageKey != null) ? messageKey : "homes.teleport.cancelled-movement";
+                    plugin.getMessageService().send(player, key, PlaceholderRegistry.of("home", active.home.name()));
                 }
             }
         }

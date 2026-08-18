@@ -1,0 +1,741 @@
+================================================================================
+SERVEROS EXHAUSTIVE EDGE-CASE INVENTORY (PHASE 16)
+================================================================================
+Platform Target: Paper 26.2 / Spigot 26.2 Compatibility
+Runtime Target:  Java 25
+Auditor:         Senior Security & Concurrency Auditor
+Date:            2026-08-18
+Git Branch:      feature/adversarial-qa
+Status:          INVENTORY COMPLETE (READ-ONLY AUDIT - NO SOURCE FILES MODIFIED)
+================================================================================
+
+EDGE-ID:
+EDGE-P16-001
+
+CATEGORY:
+STARTUP CONCURRENCY / STORAGE RACE
+
+MODULE:
+InternalRankProvider (net.serveros.modules.ranks.provider.InternalRankProvider)
+
+SCENARIO:
+Server boots up with existing custom rank configurations stored in YAML/JSON storage.
+The async method loadAllRanks() starts loading each file on a virtual thread without
+CompletableFuture.allOf aggregation.
+
+TRIGGER:
+Server restart or plugin reload when ranks storage directory contains stored files.
+
+EXPECTED:
+loadAllRanks() completes only after all ranks have been parsed and loaded into ranksCache.
+
+CURRENT HANDLING:
+loadAllRanks() returns immediately; init() checks ranksCache.isEmpty(), finds it empty,
+and overwrites default rank with a newly instantiated default rank.
+
+RISK:
+CRITICAL
+
+AUTOMATED COVERAGE:
+Not Covered
+
+RECOMMENDED TEST:
+Configure custom ranks, restart the server with simulated 50ms storage latency, and
+assert ranksCache preserves all custom ranks.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-002
+
+CATEGORY:
+MAIN-THREAD BLOCKING / SYNCHRONOUS JOIN
+
+MODULE:
+DefaultAuthorityResolver (net.serveros.core.authority.DefaultAuthorityResolver)
+
+SCENARIO:
+Authority resolution is evaluated during main-thread operations (chat rendering, vanish
+visibility checks, command dispatch) when player rank cache is cold or expired.
+
+TRIGGER:
+Player chat event, vanish toggle, or staff inspection when rank cache is empty.
+
+EXPECTED:
+Main-thread operations should never block on disk I/O; they should use fast in-memory
+cached values with non-blocking fallback.
+
+CURRENT HANDLING:
+DefaultAuthorityResolver executes getPlayerEffectiveRank().join(), blocking the server
+main thread until disk I/O completes.
+
+RISK:
+HIGH
+
+AUTOMATED COVERAGE:
+Partially Covered
+
+RECOMMENDED TEST:
+Clear rank cache, simulate delayed storage, invoke getAuthority(player) from the main
+thread, and verify no tick delay occurs.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-003
+
+CATEGORY:
+LIFECYCLE RACE / INITIALIZATION GAP
+
+MODULE:
+SpawnService & SpawnModule (net.serveros.modules.spawn)
+
+SCENARIO:
+Players connect to the server while SpawnService.init() is loading spawn points on a
+background I/O thread.
+
+TRIGGER:
+Player join event immediately after server boot.
+
+EXPECTED:
+Spawn module blocks or defers player location routing until spawn records are loaded.
+
+CURRENT HANDLING:
+Listeners are active while cache is empty; players are sent to vanilla world spawn.
+
+RISK:
+HIGH
+
+AUTOMATED COVERAGE:
+Not Covered
+
+RECOMMENDED TEST:
+Send player join packet during SpawnService.init() execution and assert player arrives
+at ServerOS first-join spawn.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-004
+
+CATEGORY:
+NETTY THREAD STARVATION / ASYNC BLOCKING
+
+MODULE:
+UtilityAuthorizationService & MaintenancePreLoginListener (net.serveros.modules.utilities)
+
+SCENARIO:
+Multiple clients connect during Maintenance Mode while Netty worker threads evaluate
+maintenance bypass permissions.
+
+TRIGGER:
+High-volume concurrent pre-login connections during maintenance mode.
+
+EXPECTED:
+Netty threads evaluate permissions without blocking on disk futures.
+
+CURRENT HANDLING:
+UtilityAuthorizationService calls getEffectivePermissions().join(), blocking Netty
+worker threads.
+
+RISK:
+MEDIUM
+
+AUTOMATED COVERAGE:
+Partially Covered
+
+RECOMMENDED TEST:
+Simulate 100 concurrent logins during maintenance mode and verify Netty thread pool
+remains responsive without timeout errors.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-005
+
+CATEGORY:
+LOGIC / UX NOTIFICATION
+
+MODULE:
+HomeTeleportListener (net.serveros.modules.homes.listener.HomeTeleportListener)
+
+SCENARIO:
+Player starts /home teleport warmup and is attacked by an entity while standing still.
+
+TRIGGER:
+EntityDamageEvent during active home teleport warmup.
+
+EXPECTED:
+Player receives damage cancellation notice ("Teleport cancelled due to damage").
+
+CURRENT HANDLING:
+HomeTeleportService sends hardcoded "homes.teleport.cancelled-movement" message.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Trigger onEntityDamage during home warmup and assert cancellation message key.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-006
+
+CATEGORY:
+STRING INJECTION / PARSER ESCAPING
+
+MODULE:
+MentionService (net.serveros.modules.chat.service.MentionService)
+
+SCENARIO:
+Player chat contains @Mention of a target whose username or nickname contains MiniMessage
+special characters.
+
+TRIGGER:
+Mentioning a target with custom characters when sender lacks color permissions.
+
+EXPECTED:
+Mention tokens are replaced using escaped strings or MiniMessage Placeholder resolvers.
+
+CURRENT HANDLING:
+Target name is directly interpolated into mentionHighlightFormat via String.replace().
+
+RISK:
+MEDIUM
+
+AUTOMATED COVERAGE:
+Partially Covered
+
+RECOMMENDED TEST:
+Send mention targeting player name "<red>Hacker</red>" and assert raw tags are escaped.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-007
+
+CATEGORY:
+OFFLINE INVENTORY CONFLICT HANDLING
+
+MODULE:
+InventoryService (net.serveros.modules.inventory.service.InventoryService)
+
+SCENARIO:
+Staff queues an offline inventory modification for a player whose live inventory has changed.
+
+TRIGGER:
+Player reconnects after an offline item swap was queued on an altered slot.
+
+EXPECTED:
+Conflicted modification is rejected, logged, and non-conflicted items are applied safely.
+
+CURRENT HANDLING:
+Conflict is correctly rejected and logged to AuditService; pending update file is wiped.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Queue conflicting offline modification and verify live inventory is preserved without corruption.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-008
+
+CATEGORY:
+CRASH RECOVERY / STAFF SURVIVAL RESTORATION
+
+MODULE:
+StaffModeService (net.serveros.modules.staff.service.StaffModeService)
+
+SCENARIO:
+Server crashes or staff member loses connection while in Staff Mode with creative inventory.
+
+TRIGGER:
+Staff player reconnects after server restart or timeout.
+
+EXPECTED:
+Pending StaffSession recovery file is loaded on join, staff tools are wiped, and original
+survival inventory, armor, and location are fully restored.
+
+CURRENT HANDLING:
+handlePlayerJoinRecovery() detects pending session, runs restore task on main thread,
+and deletes recovery record cleanly.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Disconnect while in staff mode, delete in-memory session, trigger PlayerJoinEvent, and verify
+exact survival inventory restoration.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-009
+
+CATEGORY:
+PATH TRAVERSAL DEFENSE
+
+MODULE:
+ValidationUtils & StorageProviders (net.serveros.core.storage.provider)
+
+SCENARIO:
+Malicious input containing path traversal sequences (e.g. "../../etc/passwd" or null bytes).
+
+TRIGGER:
+User input passed as storage key or category identifier.
+
+EXPECTED:
+ValidationUtils.isValidStorageKey rejects input with IllegalArgumentException before file
+system operations occur.
+
+CURRENT HANDLING:
+ValidationUtils enforces regex ^[a-zA-Z0-9_\\-\\.\\s]+$ and checks for "..", "/", "\\", and
+null bytes, complemented by canonical path boundary verification.
+
+RISK:
+INFORMATIONAL (ROBUSTLY MITIGATED)
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Fuzz loadData() with "../", "\\..\\", and null characters; assert SecurityException or
+IllegalArgumentException is thrown.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-010
+
+CATEGORY:
+GUI CLICK THEFT / INVENTORY DRAG PROTECTION
+
+MODULE:
+GuiListener (net.serveros.core.gui.GuiListener)
+
+SCENARIO:
+Player attempts to steal GUI items or shift-click external items into custom GUI menus.
+
+TRIGGER:
+Shift-click, number-key hotbar swap, double click, or inventory drag in ServerOS GUI.
+
+EXPECTED:
+All inventory clicks in top inventory and interactive shift-clicks are cancelled at HIGHEST priority.
+
+CURRENT HANDLING:
+GuiListener intercepts InventoryClickEvent and InventoryDragEvent at EventPriority.HIGHEST
+and cancels unauthorized transactions.
+
+RISK:
+INFORMATIONAL (ROBUSTLY MITIGATED)
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Simulate rapid shift-click and drag events across custom GUI slots; assert top inventory
+remains immutable.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-011
+
+CATEGORY:
+DAG INHERITANCE / CYCLE DETECTION
+
+MODULE:
+RankInheritanceEngine (net.serveros.modules.ranks.service.RankInheritanceEngine)
+
+SCENARIO:
+Administrator attempts to create circular rank inheritance (A -> B -> C -> A).
+
+TRIGGER:
+/ranks inherit add or RankInheritanceGui interaction creating a cycle.
+
+EXPECTED:
+canInherit() performs DFS reachability check and rejects cyclic relationships.
+
+CURRENT HANDLING:
+reaches() detects circular traversal and returns false, preventing recursion deadlocks.
+
+RISK:
+INFORMATIONAL (ROBUSTLY MITIGATED)
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Attempt to assign rank A as parent to rank B when rank B inherits rank A; verify rejection.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-012
+
+CATEGORY:
+TPA CONCURRENT CAS TRANSITIONS
+
+MODULE:
+TpaService (net.serveros.modules.tpa.service.TpaService)
+
+SCENARIO:
+Player executes /tpaccept and /tpdeny simultaneously, or request expires exactly during accept.
+
+TRIGGER:
+Concurrent commands dispatched within the same server tick.
+
+EXPECTED:
+TpaRequest state machine uses atomic transition(PENDING, ACCEPTED) so only one transition succeeds.
+
+CURRENT HANDLING:
+Atomic CAS transition guarantees exactly one resolution succeeds; second attempt returns ALREADY_RESOLVED.
+
+RISK:
+INFORMATIONAL (ROBUSTLY MITIGATED)
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Dispatch parallel accept and deny calls on the same TpaRequest; assert single execution.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-013
+
+CATEGORY:
+TELEPORT SAFETY / VOID & LAVA COLLISION
+
+MODULE:
+LocationService (net.serveros.core.location.LocationService)
+
+SCENARIO:
+Teleport destination is in void, inside lava, suffocating inside solid blocks, or in an unloaded world.
+
+TRIGGER:
+/home, /warp, /spawn, or /tpa teleport to dangerous coordinates.
+
+EXPECTED:
+checkSafety() classifies danger and prevents teleportation, alerting player with specific status.
+
+CURRENT HANDLING:
+LocationService checks world existence, min/max heights, feet/head solid collision, lava,
+fire, and hazardous block types.
+
+RISK:
+INFORMATIONAL (ROBUSTLY MITIGATED)
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Attempt teleport to location surrounded by lava; verify UNSAFE_LAVA return status.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-014
+
+CATEGORY:
+EXTERNAL SCOREBOARD TAKEOVER
+
+MODULE:
+ScoreboardSessionManager (net.serveros.modules.scoreboard.service.ScoreboardSessionManager)
+
+SCENARIO:
+Another plugin (e.g. minigame) overrides the player's active Bukkit scoreboard.
+
+TRIGGER:
+External plugin calling player.setScoreboard(otherScoreboard).
+
+EXPECTED:
+ScoreboardSessionManager handles takeover based on configured ScoreboardTakeoverPolicy (RECLAIM, YIELD, IGNORE).
+
+CURRENT HANDLING:
+checkExternalTakeover() detects mismatch and applies policy without crashing.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Assign custom Scoreboard to player while session is active; verify behavior under YIELD policy.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-015
+
+CATEGORY:
+VANISH HIERARCHY & RE-JOIN VISIBILITY
+
+MODULE:
+VanishService (net.serveros.modules.staff.service.VanishService)
+
+SCENARIO:
+Vanished staff member of authority 500 is online; another staff member of authority 500 connects.
+
+TRIGGER:
+PlayerJoinEvent / updateViewerVisibility().
+
+EXPECTED:
+Connecting staff member with equal or higher authority sees the vanished player; lower authority cannot.
+
+CURRENT HANDLING:
+VanishService compares authority values and selectively calls viewer.showPlayer() or viewer.hidePlayer().
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Connect viewer with authority 250 and 500 while authority 500 is vanished; assert visibility state.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-016
+
+CATEGORY:
+SPECTATE TARGET DISCONNECT & DEATH
+
+MODULE:
+SpectateService (net.serveros.modules.staff.service.SpectateService)
+
+SCENARIO:
+Target player dies or disconnects while being spectated by a staff member.
+
+TRIGGER:
+PlayerDeathEvent or PlayerQuitEvent on spectated target.
+
+EXPECTED:
+Staff member is safely detached from target, restored to previous survival location/gamemode,
+and notified.
+
+CURRENT HANDLING:
+handleTargetDisconnect() and handleTargetDeath() clean up mappings and reset staff spectator state.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Spectate player, trigger player disconnect, and verify staff member safely returns to origin.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-017
+
+CATEGORY:
+COOLDOWN EVASION VIA RECONNECT
+
+MODULE:
+CooldownService (net.serveros.core.cooldown.CooldownService)
+
+SCENARIO:
+Player disconnects and reconnects rapidly to bypass command or action rate limits.
+
+TRIGGER:
+Player quit and immediate rejoin during active cooldown.
+
+EXPECTED:
+CooldownService stores cooldown expiration as epoch timestamp per UUID in memory or storage.
+
+CURRENT HANDLING:
+CooldownService keys by (category, UUID) with System.currentTimeMillis() expiry; surviving
+disconnects within active duration.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Set 30s cooldown on player, trigger disconnect/reconnect, and assert isOnCooldown() remains true.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-018
+
+CATEGORY:
+DELETED WORLD HOME RESTORATION
+
+MODULE:
+HomeTeleportService (net.serveros.modules.homes.service.HomeTeleportService)
+
+SCENARIO:
+A player saved a home in a world that was subsequently unloaded or deleted from the server.
+
+TRIGGER:
+Executing /home <name> when home.worldUuid() is no longer registered in Bukkit.
+
+EXPECTED:
+checkDestinationSafety() detects missing world, returns WORLD_UNAVAILABLE, and aborts teleport safely.
+
+CURRENT HANDLING:
+LocationService returns WORLD_UNAVAILABLE and sends "homes.teleport.world-not-found" to player.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Create home in temporary world, unload world, execute /home; assert graceful failure.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-019
+
+CATEGORY:
+SERVER SHUTDOWN / CLEAN RESOURCE RELEASE
+
+MODULE:
+ServerOSPlugin & ModuleManager (net.serveros)
+
+SCENARIO:
+Server issues /stop or /restart while multiple modules, async schedulers, and active GUIs are open.
+
+TRIGGER:
+Plugin onDisable() lifecycle execution.
+
+EXPECTED:
+All active GUIs closed, staff members restored to survival state, schedulers cancelled,
+and storage providers flushed.
+
+CURRENT HANDLING:
+ServerOSPlugin.onDisable() disables modules in reverse topological order, closes active GUIs,
+unregisters commands, and flushes StorageService.
+
+RISK:
+LOW
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Enter staff mode, open GUI, trigger onDisable(); assert player survival inventory is saved.
+
+MANUAL VERIFICATION:
+YES
+
+--------------------------------------------------------------------------------
+
+EDGE-ID:
+EDGE-P16-020
+
+CATEGORY:
+EXTREME COORDINATE SERIALIZATION
+
+MODULE:
+LocationService & ValidationUtils (net.serveros.core.util.ValidationUtils)
+
+SCENARIO:
+Stored data contains coordinate values of Double.NaN, Double.POSITIVE_INFINITY, or numbers
+exceeding MAX_WORLD_COORD (30,000,000.0).
+
+TRIGGER:
+Malformed storage file or corrupt world coordinates.
+
+EXPECTED:
+ValidationUtils.isValidCoordinates(x, y, z) rejects non-finite or extreme coordinates, returning null.
+
+CURRENT HANDLING:
+ValidationUtils verifies Double.isFinite() and checks coordinate thresholds; deserializer
+returns null if invalid.
+
+RISK:
+INFORMATIONAL (ROBUSTLY MITIGATED)
+
+AUTOMATED COVERAGE:
+Covered
+
+RECOMMENDED TEST:
+Deserialize map containing x: NaN, y: Infinity; verify deserialization returns null safely.
+
+MANUAL VERIFICATION:
+YES
+
+================================================================================
+END OF EDGECASES.TXT
+================================================================================

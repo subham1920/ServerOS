@@ -5,6 +5,30 @@ All notable changes to the **ServerOS** project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.1-SNAPSHOT] - 2026-08-18 (Phase 15.5)
+
+### Added
+- **Remediation Test Suite (`net.serveros.remediation`)**:
+  - `InternalRankProviderLoadingTest`: Tests asynchronous rank loading aggregation, restart default rank persistence, and concurrent initialization safety.
+  - `AuthorityResolverNonBlockingTest`: Tests synchronous non-blocking authority evaluation, cached rank queries, module-disabled fallbacks, and numeric permission precedence.
+  - `SpawnStartupReadinessTest`: Tests startup lifecycle readiness, first-join spawn routing, global spawn routing, and vanilla fallbacks.
+  - `MaintenancePreLoginNonBlockingTest`: Tests 100-thread concurrent pre-login permission resolution without blocking Netty threads.
+  - `MentionTagEscapingTest`: Tests MiniMessage tag sanitization and escaping for adversarial player names and punctuation boundaries.
+  - `HomeTeleportDamageCancellationTest`: Tests damage-specific (`homes.teleport.cancelled-damage`) versus movement-specific cancellation messages.
+- **QA Remediation Documentation**:
+  - `docs/qa/phase15-remediation.md`: Complete audit analysis and resolution report for Claude Opus 4.6 and Gemini Phase 15 audit findings.
+
+### Fixed
+- **Internal Rank Provider Initialization Race (BUG-P16-001)**: Refactored `loadAllRanks()` in `InternalRankProvider` to aggregate async file loading futures via `CompletableFuture.allOf(...)`, preventing default rank overwrite during startup.
+- **Authority Resolver Main-Thread Blocking (BUG-P16-002)**: Replaced `.join()` in `DefaultAuthorityResolver` with synchronous in-memory `RankService.getCachedPlayerEffectiveRank(...)`.
+- **Spawn Listener Startup Window (BUG-P16-003)**: Added `initFuture` and timeout-bounded `awaitReady()` to `SpawnService` and `SpawnSpawnLocationListener`.
+- **Pre-Login Async Thread Blocking (BUG-P16-004)**: Added synchronous `hasPermission(UUID, String)` to rank provider and service layers; eliminated blocking joins in `UtilityAuthorizationService`.
+- **Mention MiniMessage Tag Injection (BUG-P16-005)**: Escaped candidate player names with `MiniMessage.miniMessage().escapeTags(...)` before interpolation in `MentionService`.
+- **Home Teleport Damage Messaging (BUG-P16-006)**: Added `homes.teleport.cancelled-damage` key to `messages.yml` and enabled custom message key cancellation in `HomeTeleportService` and `HomeTeleportListener`.
+- **Offline Inventory Pending Queue Retention (BUG-P16-007)**: Safely persisted remaining unapplied updates before deleting storage in `InventoryService`.
+
+---
+
 ## [0.16.0-SNAPSHOT] - 2026-08-18 (Phase 15)
 
 ### Added

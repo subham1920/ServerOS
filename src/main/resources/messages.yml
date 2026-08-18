@@ -63,6 +63,7 @@ homes:
     success: "<green>Teleported to <yellow><home></yellow>!</green>"
     failed: "<red>Teleportation to <yellow><home></yellow> failed.</red>"
     cancelled-movement: "<red>Teleportation cancelled because you moved!</red>"
+    cancelled-damage: "<red>Teleportation cancelled because you took damage!</red>"
     safe: "<green>Destination is safe.</green>"
     world-unavailable: "<red>That home's world (<yellow><world></yellow>) is currently unavailable. The home has been preserved.</red>"
     unsafe-lava: "<red>Teleport cancelled. The destination is inside lava!</red>"

@@ -175,8 +175,22 @@ public class RankService {
         return provider.getEffectivePermissions(playerUuid);
     }
 
+    public EffectiveRank getCachedPlayerEffectiveRank(UUID playerUuid) {
+        if (playerUuid == null) return EffectiveRank.defaults(getProviderName());
+        EffectiveRank cached = effectiveRankCache.get(playerUuid);
+        if (cached != null && !cached.isExpired()) {
+            return cached;
+        }
+        return EffectiveRank.defaults(getProviderName());
+    }
+
     public boolean hasPermission(CommandSender sender, String permission) {
         return provider.hasPermission(sender, permission);
+    }
+
+    public boolean hasPermission(UUID playerUuid, String permission) {
+        if (playerUuid == null || permission == null) return false;
+        return provider.hasPermission(playerUuid, permission);
     }
 
     public void invalidatePlayerCache(UUID playerUuid) {

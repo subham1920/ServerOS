@@ -51,21 +51,27 @@ public class InternalRankProvider implements RankProvider {
         expirationService.setOnExpireCallback(this::handleAssignmentExpired);
     }
 
-    public void init() {
-        loadAllRanks().thenRun(() -> {
+    public CompletableFuture<Void> init() {
+        return loadAllRanks().thenCompose(v -> {
             if (ranksCache.isEmpty()) {
                 Rank def = Rank.createDefault();
                 ranksCache.put(def.id(), def);
-                storageService.saveData("ranks", def.id(), def.serialize());
-                logger.info("Initialized default internal rank: " + def.id());
+                return storageService.saveData("ranks", def.id(), def.serialize())
+                        .thenRun(() -> logger.info("Initialized default internal rank: " + def.id()));
             }
+            return CompletableFuture.completedFuture(null);
         });
     }
 
+    @SuppressWarnings("unchecked")
     private CompletableFuture<Void> loadAllRanks() {
-        return storageService.listKeys("ranks").thenAcceptAsync(keys -> {
+        return storageService.listKeys("ranks").thenComposeAsync(keys -> {
+            if (keys.isEmpty()) {
+                return CompletableFuture.completedFuture(null);
+            }
+            List<CompletableFuture<Void>> futures = new ArrayList<>();
             for (String key : keys) {
-                storageService.loadData("ranks", key).thenAccept(opt -> {
+                CompletableFuture<Void> loadFuture = storageService.loadData("ranks", key).thenAccept(opt -> {
                     opt.ifPresent(map -> {
                         Rank r = Rank.deserialize(map);
                         if (r != null) {
@@ -73,7 +79,9 @@ public class InternalRankProvider implements RankProvider {
                         }
                     });
                 });
+                futures.add(loadFuture);
             }
+            return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
         }, ioExecutor);
     }
 
@@ -299,6 +307,17 @@ public class InternalRankProvider implements RankProvider {
         Map<String, Boolean> userOverrides = userPermissionService.getCachedUserPermissions(uuid);
 
         return permissionEngine.checkPermission(player, permission, userOverrides, primaryRank, defaultRank, ranksCache);
+    }
+
+    @Override
+    public boolean hasPermission(UUID playerUuid, String permission) {
+        if (playerUuid == null || permission == null) return false;
+        RankAssignment assignment = assignmentsCache.get(playerUuid);
+        Rank primaryRank = (assignment != null) ? ranksCache.get(assignment.rankId()) : null;
+        Rank defaultRank = getDefaultRank();
+        Map<String, Boolean> userOverrides = userPermissionService.getCachedUserPermissions(playerUuid);
+
+        return permissionEngine.checkPermission(null, permission, userOverrides, primaryRank, defaultRank, ranksCache);
     }
 
     public Rank getDefaultRank() {

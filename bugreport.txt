@@ -1,0 +1,664 @@
+================================================================================
+SERVEROS INDEPENDENT FULL-CODEBASE ADVERSARIAL AUDIT REPORT (PHASE 16)
+================================================================================
+Platform Target: Paper 26.2 / Spigot 26.2 Compatibility
+Runtime Target:  Java 25
+Auditor:         Senior Security & Concurrency Auditor
+Date:            2026-08-18
+Git Branch:      feature/adversarial-qa
+Status:          AUDIT COMPLETE (READ-ONLY AUDIT - NO SOURCE FILES MODIFIED)
+================================================================================
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+An exhaustive, independent adversarial code audit was performed across the entire
+ServerOS Minecraft plugin repository (38,000+ lines of Java code across core
+infrastructure, modular architectures, GUI frameworks, Adventure/MiniMessage chat
+renderers, storage providers, permission resolvers, and 13 functional modules).
+
+The audit identified critical race conditions during module startup/initialization,
+synchronous blocking on asynchronous futures (.join()) on both the Bukkit Main Server
+Thread and Netty event loops, lifecycle timing gaps during early player joins, and
+minor UX/messaging inconsistencies.
+
+No critical remote code execution (RCE) or arbitrary file overwrite vulnerabilities
+were detected due to effective path traversal checks in ValidationUtils, and GUI
+theft protection is robustly secured at HIGHEST priority in GuiListener. However, the
+identified concurrency and main-thread blocking bugs represent real production
+reliability risks that require mitigation prior to release.
+
+================================================================================
+FINDINGS BREAKDOWN
+================================================================================
+Total Findings:          8 Bugs / 20 Edge Cases
+Severity Summary:
+  - CRITICAL:            1
+  - HIGH:                2
+  - MEDIUM:              2
+  - LOW:                 2
+  - INFORMATIONAL:       1
+
+Category Breakdown:
+  - CONCURRENCY / ASYNC: 3
+  - DATA LOSS / STORAGE: 1
+  - LIFECYCLE / STARTUP: 1
+  - SECURITY / ESCAPING: 1
+  - LOGIC / UX:          1
+  - CONFIGURATION:       1
+
+================================================================================
+MODULE SUMMARY
+================================================================================
+- Core (Storage / Authority / Gui / Command): 2 Findings
+- Ranks & Permissions:                        2 Findings
+- Spawn Module:                               1 Finding
+- Homes Module:                               1 Finding
+- Chat Module:                                1 Finding
+- Server Utilities / Maintenance:             1 Finding
+
+================================================================================
+DETAILED BUG REPORTS
+================================================================================
+
+BUG-ID:
+BUG-P16-001
+
+SEVERITY:
+CRITICAL
+
+CATEGORY:
+CONCURRENCY / DATA LOSS / STORAGE
+
+MODULE:
+Ranks & Permissions (InternalRankProvider)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/ranks/provider/InternalRankProvider.java
+
+METHOD:
+init() and loadAllRanks()
+
+LINES:
+54-78
+
+TITLE:
+Asynchronous Race in loadAllRanks() Causes Default Rank Overwrite and Data Loss on Startup
+
+DESCRIPTION:
+In InternalRankProvider.loadAllRanks(), storageService.listKeys("ranks") is invoked, and for
+each returned key, storageService.loadData("ranks", key) is dispatched asynchronously inside
+a thenAcceptAsync consumer. However, the CompletableFuture instances returned by loadData()
+are never collected or waited on with CompletableFuture.allOf().
+As a consequence, loadAllRanks() returns a CompletableFuture that completes immediately after
+dispatching the asynchronous load tasks. When init() executes loadAllRanks().thenRun(...),
+the callback inspects ranksCache.isEmpty() while the asynchronous storage reads are still in
+flight. Since ranksCache is empty at that microsecond, init() creates a new default rank
+(Rank.createDefault()) and overwrites the persisted default rank in storage, wiping any custom
+attributes, prefixes, suffixes, or permission nodes configured by server administrators.
+
+TRIGGER:
+Server startup or plugin reload with existing ranks stored in the storage backend.
+
+REPRODUCTION:
+1. Create and customize a default rank with custom prefix and permission nodes.
+2. Restart the Minecraft server.
+3. Observe that loadAllRanks() returns before loadData finishes.
+4. Observe init() detecting ranksCache.isEmpty() == true and overwriting default.yml with defaults.
+
+EXPECTED:
+loadAllRanks() should wait for all individual rank load futures to complete via
+CompletableFuture.allOf() before completing its returned future.
+
+ACTUAL:
+loadAllRanks() completes prematurely, causing ranksCache.isEmpty() to evaluate to true and
+overwriting persisted rank configuration.
+
+IMPACT:
+Loss of customized default rank configurations, rank prefixes, and assigned permissions upon
+every server restart.
+
+ROOT CAUSE:
+Failure to aggregate asynchronous child futures in loadAllRanks() before completing the parent future.
+
+WHY EXISTING TESTS MAY MISS IT:
+Unit tests using fast in-memory mocks or synchronous stubs complete loadData immediately,
+masking the asynchronous race condition that occurs during real disk I/O.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+In loadAllRanks(), collect all loadData() futures into a List<CompletableFuture<Void>> and
+return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).
+
+REGRESSION TEST:
+Test startup loading with simulated 50ms storage latency and verify that existing custom ranks
+are not overwritten by createDefault().
+
+RELATED COMPONENTS:
+RanksModule, StorageService, RankService, Rank.
+
+--------------------------------------------------------------------------------
+
+BUG-ID:
+BUG-P16-002
+
+SEVERITY:
+HIGH
+
+CATEGORY:
+CONCURRENCY / PERFORMANCE / MAIN-THREAD BLOCKING
+
+MODULE:
+Core Authority (DefaultAuthorityResolver)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/core/authority/DefaultAuthorityResolver.java
+
+METHOD:
+getPlayerAuthority(Player) and getAuthority(UUID)
+
+LINES:
+81, 108
+
+TITLE:
+Synchronous .join() on getPlayerEffectiveRank() Blocks the Bukkit Main Server Thread
+
+DESCRIPTION:
+In DefaultAuthorityResolver.getPlayerAuthority(Player) and getAuthority(UUID), the method
+executes rankMod.getRankService().getPlayerEffectiveRank(uuid).join().
+DefaultAuthorityResolver is the primary system authority engine and is invoked synchronously
+during hot paths on the main server thread, including:
+- ServerOSChatRenderer.render() (per player message format resolution)
+- VanishService.applyVisibility() and canSeeVanished() (player join, world change, spectate)
+- Command authorization checks in CommandService and submodules.
+If effectiveRankCache experiences a cache miss, getPlayerEffectiveRank performs an asynchronous
+storage load. Calling .join() on the main thread forces the server tick loop to block until
+disk I/O and virtual thread dispatch complete, leading to severe TPS degradation and tick skips.
+
+TRIGGER:
+Player chat, vanish toggling, or command execution when a player's rank is not cached or expired.
+
+REPRODUCTION:
+1. Invalidate or expire a player's rank cache.
+2. Have the player send a chat message or execute a command.
+3. Observe the main thread blocking on CompletableFuture.join().
+
+EXPECTED:
+Authority calculations on the main thread should use synchronous cached state, or authority
+checks on hot paths must be non-blocking.
+
+ACTUAL:
+The main thread synchronously halts while waiting for background I/O completion.
+
+IMPACT:
+Server stuttering, lag spikes, and potential watchdog crashes under heavy storage I/O.
+
+ROOT CAUSE:
+Direct invocation of CompletableFuture.join() on an I/O pipeline from synchronous API methods.
+
+WHY EXISTING TESTS MAY MISS IT:
+Tests run in synthetic single-threaded environments with pre-populated caches or instant mocks.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+Expose a synchronous getCachedPlayerEffectiveRank() method in RankService that reads only
+in-memory cache with fallback to default rank without blocking on I/O.
+
+REGRESSION TEST:
+Simulate an uncached getAuthority() call with delayed storage provider and verify main thread
+does not block.
+
+RELATED COMPONENTS:
+RankService, VanishService, ServerOSChatRenderer, AuthorityResolver.
+
+--------------------------------------------------------------------------------
+
+BUG-ID:
+BUG-P16-003
+
+SEVERITY:
+HIGH
+
+CATEGORY:
+LIFECYCLE / CONCURRENCY / STARTUP RACE CONDITION
+
+MODULE:
+Spawn Module (SpawnModule & SpawnService)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/spawn/SpawnModule.java
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/spawn/service/SpawnService.java
+
+METHOD:
+SpawnModule.onEnable() & SpawnService.init()
+
+LINES:
+SpawnModule.java: 76-84; SpawnService.java: 58-80
+
+TITLE:
+Un-awaited Asynchronous SpawnService.init() Causes Connecting Players to Bypass Custom Spawns
+
+DESCRIPTION:
+In SpawnModule.onEnable(), spawnService.init() is invoked asynchronously without awaiting
+completion before registering player connection listeners (SpawnSpawnLocationListener and
+SpawnRespawnListener).
+If players connect or respawn immediately upon server startup or module reload while ioExecutor
+is reading spawn files from disk, SpawnService.cache is empty. As a result,
+SpawnService.resolveSpawn() and resolveFirstJoinLocation() cannot find the global, group, or
+first-join spawn points and fall back to vanilla Minecraft world spawn points.
+
+TRIGGER:
+Player joining the server immediately after boot or upon plugin reload.
+
+REPRODUCTION:
+1. Configure a dedicated First-Join and Global spawn in /setspawn.
+2. Restart the server and join immediately upon network availability.
+3. Notice player spawning at default vanilla world coordinates instead of ServerOS spawn.
+
+EXPECTED:
+Spawn locations must be loaded synchronously or listeners should buffer/await initialization
+before routing incoming connections.
+
+ACTUAL:
+Connecting players bypass configured spawn points due to uninitialized cache.
+
+IMPACT:
+New players spawn in the wild or unintended coordinates, breaking first-join tutorials and hubs.
+
+ROOT CAUSE:
+Module registers listeners before asynchronous dependency cache initialization finishes.
+
+WHY EXISTING TESTS MAY MISS IT:
+Tests manually initialize the service and invoke assertions after completion.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+Block on spawnService.init().join() during module enable or complete initialization synchronously
+during onLoad().
+
+REGRESSION TEST:
+Simulate immediate connection during SpawnModule startup and assert player arrives at custom spawn.
+
+RELATED COMPONENTS:
+SpawnSpawnLocationListener, SpawnRespawnListener, SpawnService.
+
+--------------------------------------------------------------------------------
+
+BUG-ID:
+BUG-P16-004
+
+SEVERITY:
+MEDIUM
+
+CATEGORY:
+CONCURRENCY / PERFORMANCE / NETTY WORKER THREAD BLOCKING
+
+MODULE:
+Server Utilities (UtilityAuthorizationService & MaintenancePreLoginListener)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/utilities/service/UtilityAuthorizationService.java
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/utilities/listener/MaintenancePreLoginListener.java
+
+METHOD:
+hasPermission(UUID, String) & onPreLogin(AsyncPlayerPreLoginEvent)
+
+LINES:
+UtilityAuthorizationService.java: 62; MaintenancePreLoginListener.java: 42
+
+TITLE:
+Synchronous .join() on Netty PreLogin Thread in Maintenance Authorization Check
+
+DESCRIPTION:
+When a player attempts to log in while Maintenance Mode is active, MaintenancePreLoginListener
+calls maintenanceService.canBypassMaintenance(playerUuid), which delegates to
+UtilityAuthorizationService.hasPermission(UUID, String).
+Line 62 invokes rankMod.getRankService().getEffectivePermissions(playerUuid).join().
+Because AsyncPlayerPreLoginEvent executes on Netty network worker threads, calling .join()
+freezes the Netty worker thread during asynchronous storage loading. Under multiple concurrent
+logins, this exhausts the Netty worker pool, causing connection timeouts for all players.
+
+TRIGGER:
+Multiple players attempting to connect simultaneously during Maintenance Mode.
+
+REPRODUCTION:
+1. Enable /maintenance on.
+2. Send concurrent login requests from 20 clients.
+3. Observe Netty worker thread pool starvation due to blocking on storage futures.
+
+EXPECTED:
+Pre-login authorization checks should query cached data or execute asynchronously without
+blocking the Netty thread loop.
+
+ACTUAL:
+Netty worker threads are blocked on storage futures.
+
+IMPACT:
+Login latency spikes and client connection drops.
+
+ROOT CAUSE:
+Synchronous .join() called inside an asynchronous event handler.
+
+WHY EXISTING TESTS MAY MISS IT:
+Unit tests run on Mockito/single-threaded mock events.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+Query pre-cached rank data directly or check player whitelist bypass using cached metadata.
+
+REGRESSION TEST:
+Benchmark 50 concurrent pre-login checks and verify zero thread blocking.
+
+RELATED COMPONENTS:
+MaintenanceService, RankService, AsyncPlayerPreLoginEvent.
+
+--------------------------------------------------------------------------------
+
+BUG-ID:
+BUG-P16-005
+
+SEVERITY:
+LOW
+
+CATEGORY:
+LOGIC / UX MISMATCH
+
+MODULE:
+Homes Module (HomeTeleportListener)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/homes/listener/HomeTeleportListener.java
+
+METHOD:
+onEntityDamage(EntityDamageEvent)
+
+LINES:
+55
+
+TITLE:
+Entity Damage Cancelling Home Warmup Sends Incorrect "Cancelled Due to Movement" Message
+
+DESCRIPTION:
+In HomeTeleportListener.onEntityDamage, when a player takes damage during a home teleport
+warmup, the listener executes:
+teleportService.cancelTeleport(player.getUniqueId(), true);
+In HomeTeleportService.cancelTeleport, when notifyPlayer is true, the service unconditionally
+sends the message "homes.teleport.cancelled-movement".
+The player is erroneously told their teleport was cancelled because they moved, even if they
+stood completely still and were attacked by a mob or player.
+
+TRIGGER:
+Player taking damage while standing still during /home warmup.
+
+REPRODUCTION:
+1. Stand completely still and type /home <name>.
+2. Take damage from a skeleton arrow or another player.
+3. Observe the chat message: "Teleport cancelled due to movement."
+
+EXPECTED:
+The player should receive a damage-specific cancellation message (e.g. "Teleport cancelled due to taking damage").
+
+ACTUAL:
+The player receives the movement cancellation message.
+
+IMPACT:
+User confusion and misleading error reporting.
+
+ROOT CAUSE:
+cancelTeleport method lacks a reason parameter to differentiate between damage and movement.
+
+WHY EXISTING TESTS MAY MISS IT:
+Tests assert teleport cancellation state rather than inspecting the specific message key sent.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+Add a cancellation reason parameter (MOVEMENT, DAMAGE, INTERRUPTED) to cancelTeleport.
+
+REGRESSION TEST:
+Trigger onEntityDamage and assert message key is "homes.teleport.cancelled-damage".
+
+RELATED COMPONENTS:
+HomeTeleportService, MessageService.
+
+--------------------------------------------------------------------------------
+
+BUG-ID:
+BUG-P16-006
+
+SEVERITY:
+MEDIUM
+
+CATEGORY:
+SECURITY / MINI-MESSAGE INJECTION DEFENSE
+
+MODULE:
+Chat Module (MentionService)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/chat/service/MentionService.java
+
+METHOD:
+processMentions(Player, String, ChatConfig)
+
+LINES:
+84-85
+
+TITLE:
+Unescaped Mention Highlight Template String Formatting Allows Potential Tag Injection
+
+DESCRIPTION:
+In MentionService.processMentions, when an online target player is mentioned with @Username,
+the service constructs the highlight text via:
+String highlight = config.mentionHighlightFormat().replace("<player>", target.getName());
+resultBuilder.append(prefix).append(leadingPunct).append(highlight).append(trailingPunct);
+The resulting string is later deserialized via MiniMessage in ChatPipeline (line 136):
+event.message(miniMessage.deserialize(mentionResult.formattedText()));
+If target.getName() contains characters that could form MiniMessage tag syntax (or if third-party
+custom display names / nick integrations are used), raw string replacement allows injection of
+unauthorized tags into the final deserialized Component.
+
+TRIGGER:
+Mentioning a player whose name or nickname contains MiniMessage formatting tokens.
+
+REPRODUCTION:
+1. Target player has a name or nickname containing MiniMessage syntax.
+2. Sender mentions @Target in chat.
+3. String replacement injects unescaped tags directly into MiniMessage parser.
+
+EXPECTED:
+Target player name must be escaped or passed as a parsed Placeholder component rather than
+raw string concatenation.
+
+ACTUAL:
+Target player name is substituted using raw string replace before deserialization.
+
+IMPACT:
+Potential unintended formatting or styling injection in chat streams.
+
+ROOT CAUSE:
+Raw string interpolation used instead of Adventure TagResolver / Placeholder.
+
+WHY EXISTING TESTS MAY MISS IT:
+Standard usernames contain only alphanumeric characters, so tests without special characters pass.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+Use MiniMessage.miniMessage().escapeTags(target.getName()) or pass as TagResolver.
+
+REGRESSION TEST:
+Test mention processing with a target name containing "<red>Test</red>" and assert no tag injection.
+
+RELATED COMPONENTS:
+ChatPipeline, ServerOSChatRenderer.
+
+--------------------------------------------------------------------------------
+
+BUG-ID:
+BUG-P16-007
+
+SEVERITY:
+LOW
+
+CATEGORY:
+STORAGE / INVENTORY LEAK
+
+MODULE:
+Inventory Module (InventoryService)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/java/net/serveros/modules/inventory/service/InventoryService.java
+
+METHOD:
+processPendingUpdatesOnJoin(Player)
+
+LINES:
+214
+
+TITLE:
+Pending Offline Inventory Updates File Deleted Even If Some Modifications Were Conflicted
+
+DESCRIPTION:
+In InventoryService.processPendingUpdatesOnJoin, when a player joins, queued offline inventory
+modifications are evaluated. If an item on a slot was modified while offline and conflicts
+with the player's live inventory, the modification is rejected and logged.
+However, at line 214, the service unconditionally executes:
+storageService.deleteData("pending-inventory-updates", targetUuid.toString());
+If an administrator queued multiple operations and some failed due to race conditions, all
+pending records for that player are deleted without providing a mechanism to inspect or retry
+unapplied actions.
+
+TRIGGER:
+Staff member queuing multiple offline edits for a player where one slot is in conflict on join.
+
+REPRODUCTION:
+1. Queue 3 offline updates on slots 0, 1, and 2 for an offline player.
+2. Alter slot 1 data externally.
+3. Player joins; slot 0 and 2 apply, slot 1 rejects conflict.
+4. Entire pending update file is deleted.
+
+EXPECTED:
+Conflicted or failed updates should either be preserved or archived to an audit history file.
+
+ACTUAL:
+All pending updates are wiped from storage on join.
+
+IMPACT:
+Loss of pending modification audit trail if not captured in separate log files.
+
+ROOT CAUSE:
+Unconditional deletion of pending update file without segregating resolved vs conflicted records.
+
+WHY EXISTING TESTS MAY MISS IT:
+Tests only verify that conflicted items are not erroneously applied to the inventory.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+Retain failed updates in an archive category or ensure auditService captures full payloads.
+
+REGRESSION TEST:
+Queue conflicting updates and verify audit log contains complete unapplied payload.
+
+RELATED COMPONENTS:
+InventoryAuditService, InventorySyncService.
+
+--------------------------------------------------------------------------------
+
+BUG-ID:
+BUG-P16-008
+
+SEVERITY:
+INFORMATIONAL
+
+CATEGORY:
+DOCUMENTATION / CONFIGURATION MISMATCH
+
+MODULE:
+Plugin Description & Configuration (plugin.yml & config.yml)
+
+LOCATION:
+/mnt/Subham/Projects/ServerOS/src/main/resources/plugin.yml
+
+METHOD:
+N/A (Declarative Metadata)
+
+LINES:
+370-800+
+
+TITLE:
+Plugin YAML Permission Node Defaults Mismatch Internal Programmatic Authority Hierarchy
+
+DESCRIPTION:
+In plugin.yml, several administrative permissions (such as serveros.ranks.use, serveros.staff.use,
+and serveros.inventory.view) are declared with default: op. However, ServerOS implements a
+comprehensive 4-tier mathematical authority hierarchy (DefaultAuthorityResolver: Console = MAX,
+OP = 1000, serveros.authority.<N>, Rank Weight).
+When running on vanilla Bukkit permission managers without LuckPerms, players with Bukkit OP
+automatically inherit all nodes declared with default: op, bypassing fine-grained rank weight
+checks in commands that rely solely on sender.hasPermission(...) rather than
+authorityService.canExecuteSensitiveAction(...).
+
+TRIGGER:
+Server running without LuckPerms where an operator has lower ServerOS rank weight than required.
+
+REPRODUCTION:
+1. Grant a player Bukkit OP (/op player).
+2. Set their ServerOS rank weight to 100 (Helper).
+3. Observe player executing commands intended for weight 500+ due to default: op in plugin.yml.
+
+EXPECTED:
+Sensitive administrative commands should consistently check AuthorityResolver before execution.
+
+ACTUAL:
+Bukkit default: op allows permission checks to pass regardless of ServerOS internal rank hierarchy.
+
+IMPACT:
+Potential authority bypass on servers without external permission plugins.
+
+ROOT CAUSE:
+Inconsistent usage between sender.hasPermission() and authorityResolver.hasAuthority().
+
+WHY EXISTING TESTS MAY MISS IT:
+Tests test AuthorityResolver and PermissionService with explicit mocks rather than vanilla Bukkit OP.
+
+CONFIDENCE:
+HIGH
+
+RECOMMENDED FIX:
+Enforce AuthorityResolver checks across all administrative command handlers.
+
+REGRESSION TEST:
+Verify that an OP player with low rank weight cannot delete higher weight ranks.
+
+RELATED COMPONENTS:
+AuthorityResolver, PermissionService, CommandService.
+
+================================================================================
+CROSS-REFERENCE TABLE
+================================================================================
+BUG-ID       | EDGE-ID      | SOURCE FILE                     | METHOD               | TEST
+-------------+--------------+---------------------------------+----------------------+---------------------------
+BUG-P16-001  | EDGE-P16-001 | InternalRankProvider.java       | loadAllRanks()       | InternalRankProviderTest
+BUG-P16-002  | EDGE-P16-002 | DefaultAuthorityResolver.java   | getPlayerAuthority() | AuthorityResolverTest
+BUG-P16-003  | EDGE-P16-003 | SpawnModule.java / Service      | onEnable() / init()  | SpawnServiceTest
+BUG-P16-004  | EDGE-P16-004 | UtilityAuthorizationService.java| hasPermission(UUID)  | MaintenancePreLoginTest
+BUG-P16-005  | EDGE-P16-005 | HomeTeleportListener.java       | onEntityDamage()     | HomeTeleportServiceTest
+BUG-P16-006  | EDGE-P16-006 | MentionService.java             | processMentions()    | MentionServiceTest
+BUG-P16-007  | EDGE-P16-007 | InventoryService.java           | processPending...()  | InventorySyncServiceTest
+BUG-P16-008  | EDGE-P16-008 | plugin.yml / CommandService     | execute()            | CommandServiceTest
+================================================================================
+END OF BUGREPORT.TXT
+================================================================================

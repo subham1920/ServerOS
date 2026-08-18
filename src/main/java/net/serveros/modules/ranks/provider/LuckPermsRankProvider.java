@@ -299,6 +299,21 @@ public class LuckPermsRankProvider implements RankProvider {
         return sender.hasPermission(permission);
     }
 
+    @Override
+    public boolean hasPermission(UUID playerUuid, String permission) {
+        if (playerUuid == null || permission == null) return false;
+        try {
+            User user = luckPerms.getUserManager().getUser(playerUuid);
+            if (user != null) {
+                Tristate result = user.getCachedData().getPermissionData().checkPermission(permission);
+                if (result != Tristate.UNDEFINED) {
+                    return result.asBoolean();
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
     private Rank convertGroupToRank(Group group) {
         int weight = group.getWeight().isPresent() ? group.getWeight().getAsInt() : 0;
         String displayName = group.getDisplayName() != null ? group.getDisplayName() : group.getName();

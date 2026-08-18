@@ -81,7 +81,8 @@ public class MentionService {
 
                 if (target != null && canSenderMention(sender, target)) {
                     mentioned.add(target);
-                    String highlight = config.mentionHighlightFormat().replace("<player>", target.getName());
+                    String safeName = net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().escapeTags(target.getName());
+                    String highlight = config.mentionHighlightFormat().replace("<player>", safeName);
                     resultBuilder.append(prefix).append(leadingPunct).append(highlight).append(trailingPunct);
                 } else {
                     resultBuilder.append(token);

@@ -51,6 +51,8 @@ public class SpawnService {
         this.ioExecutor = Executors.newVirtualThreadPerTaskExecutor();
     }
 
+    private final CompletableFuture<Void> initFuture = new CompletableFuture<>();
+
     /**
      * Initializes the spawn cache by asynchronously loading all stored spawn records.
      */
@@ -72,11 +74,29 @@ public class SpawnService {
                     }
                 }
                 initialized = true;
+                initFuture.complete(null);
                 logger.info("Spawn service initialized with " + cache.size() + " active spawn points.");
             } catch (Exception ex) {
                 logger.severe("Failed to initialize spawn storage: " + ex.getMessage(), ex);
+                initialized = true;
+                initFuture.complete(null);
             }
         }, ioExecutor);
+    }
+
+    public CompletableFuture<Void> getInitFuture() {
+        return initFuture;
+    }
+
+    public void awaitReady() {
+        awaitReady(2000);
+    }
+
+    public void awaitReady(long timeoutMillis) {
+        if (initialized) return;
+        try {
+            initFuture.get(timeoutMillis, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (Exception ignored) {}
     }
 
     public SpawnRoutingMode getRoutingMode() {

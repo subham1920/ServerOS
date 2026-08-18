@@ -92,6 +92,7 @@ class AuthorityResolverPrecedenceTest {
         EffectiveRank effectiveRank = new EffectiveRank(
                 "Internal", "admin", "Admin", 750, "<red>[Admin]</red>", "", Map.of(), false, 0
         );
+        when(rankService.getCachedPlayerEffectiveRank(uuid)).thenReturn(effectiveRank);
         when(rankService.getPlayerEffectiveRank(uuid)).thenReturn(CompletableFuture.completedFuture(effectiveRank));
 
         assertEquals(750, resolver.getAuthority(player));

@@ -30,3 +30,30 @@ MILESTONE: PHASE 15 (COMPREHENSIVE DEBUGGING, ADVERSARIAL TESTING & SECURITY AUD
    - 437 / 437 automated, integration, and security tests passing (40 new adversarial tests).
    - 100% test pass rate across all 15 security suites and 13 feature modules.
    - Clean compilation on Java 25 targeting Paper 26.2 build.112-stable and Spigot 26.2.
+
+================================================================================
+MILESTONE: PHASE 15.5 (INDEPENDENT AUDIT REMEDIATION) COMPLETED
+================================================================================
+
+1. Independent Audit Findings Remediated
+   - BUG-P16-001 [CRITICAL]: Fixed InternalRankProvider uncollected async loadData futures during init() with CompletableFuture.allOf aggregation preventing default rank overwrite on startup.
+   - BUG-P16-002 [HIGH]: Eliminated main-thread .join() calls in DefaultAuthorityResolver via synchronous O(1) RankService.getCachedPlayerEffectiveRank.
+   - BUG-P16-003 [HIGH]: Fixed SpawnModule startup timing window with initFuture and timeout-bounded awaitReady() in AsyncPlayerSpawnLocationEvent listener.
+   - BUG-P16-004 [MEDIUM]: Eliminated Netty pre-login thread blocking in UtilityAuthorizationService with synchronous RankService.hasPermission(UUID, String).
+   - BUG-P16-005 [MEDIUM]: Hardened MentionService against tag injection attacks by escaping player names with MiniMessage.escapeTags() before interpolation.
+   - BUG-P16-006 [MEDIUM]: Added homes.teleport.cancelled-damage key and damage-specific cancellation support to HomeTeleportService and HomeTeleportListener.
+   - BUG-P16-007 [LOW]: Safely persisted remaining unapplied offline inventory updates before clearing storage.
+   - BUG-P16-008 [INFO]: Documented plugin.yml default vs programmatic AuthorityResolver hierarchy.
+
+2. Dedicated Remediation Test Suites (`net.serveros.remediation`)
+   - `InternalRankProviderLoadingTest`: 4 tests (restart persistence, custom rank loading, empty storage init, concurrent init safety).
+   - `AuthorityResolverNonBlockingTest`: 4 tests (uncached non-blocking, cached sync resolution, ranks disabled fallback, permission precedence).
+   - `SpawnStartupReadinessTest`: 3 tests (startup readiness wait, global spawn routing, vanilla fallback).
+   - `MaintenancePreLoginNonBlockingTest`: 1 test (100-thread concurrent pre-login non-blocking checks).
+   - `MentionTagEscapingTest`: 2 tests (tag injection escaping, punctuation boundaries).
+   - `HomeTeleportDamageCancellationTest`: 2 tests (damage vs movement cancellation message keys).
+
+3. Overall Status
+   - 453 / 453 automated and integration tests passing (16 new regression tests).
+   - 100% test pass rate with 0 failures, 0 regressions, and 0 warnings.
+   - Docs updated under docs/qa/phase15-remediation.md and docs/qa/phase15-bugs.md.

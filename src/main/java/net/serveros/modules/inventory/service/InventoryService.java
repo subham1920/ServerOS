@@ -209,9 +209,20 @@ public class InventoryService {
                     }
                 }
 
-                // Clear resolved updates from storage
-                pendingUpdatesCache.put(targetUuid, remaining);
-                storageService.deleteData("pending-inventory-updates", targetUuid.toString());
+                // Clear resolved updates or persist remaining unapplied updates
+                if (remaining.isEmpty()) {
+                    pendingUpdatesCache.remove(targetUuid);
+                    storageService.deleteData("pending-inventory-updates", targetUuid.toString());
+                } else {
+                    pendingUpdatesCache.put(targetUuid, remaining);
+                    Map<String, Object> map = new HashMap<>();
+                    List<Map<String, Object>> serialized = new ArrayList<>();
+                    for (PendingInventoryUpdate u : remaining) {
+                        serialized.add(u.serialize());
+                    }
+                    map.put("updates", serialized);
+                    storageService.saveData("pending-inventory-updates", targetUuid.toString(), map);
+                }
             });
         });
     }

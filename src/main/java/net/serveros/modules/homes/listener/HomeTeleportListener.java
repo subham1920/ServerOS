@@ -52,7 +52,7 @@ public class HomeTeleportListener implements Listener {
     public void onEntityDamage(EntityDamageEvent event) {
         if (event.getEntity() instanceof Player player) {
             if (teleportService.hasActiveTeleport(player.getUniqueId())) {
-                teleportService.cancelTeleport(player.getUniqueId(), true);
+                teleportService.cancelTeleport(player.getUniqueId(), true, "homes.teleport.cancelled-damage");
             }
         }
     }

@@ -78,7 +78,7 @@ public class DefaultAuthorityResolver implements AuthorityResolver {
             var optRanks = plugin.getModuleManager().getModule("ranks");
             if (optRanks.isPresent() && optRanks.get() instanceof net.serveros.modules.ranks.RanksModule rankMod) {
                 try {
-                    var eff = rankMod.getRankService().getPlayerEffectiveRank(playerUuid).join();
+                    var eff = rankMod.getRankService().getCachedPlayerEffectiveRank(playerUuid);
                     if (eff != null && eff.weight() > 0) {
                         return eff.weight();
                     }
@@ -105,7 +105,7 @@ public class DefaultAuthorityResolver implements AuthorityResolver {
             var optRanks = plugin.getModuleManager().getModule("ranks");
             if (optRanks.isPresent() && optRanks.get() instanceof net.serveros.modules.ranks.RanksModule rankMod) {
                 try {
-                    var eff = rankMod.getRankService().getPlayerEffectiveRank(player.getUniqueId()).join();
+                    var eff = rankMod.getRankService().getCachedPlayerEffectiveRank(player.getUniqueId());
                     if (eff != null && eff.weight() > 0) {
                         return eff.weight();
                     }

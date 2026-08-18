@@ -59,14 +59,7 @@ public class UtilityAuthorizationService {
             var optRanks = plugin.getModuleManager().getModule("ranks");
             if (optRanks.isPresent() && optRanks.get() instanceof net.serveros.modules.ranks.RanksModule rankMod) {
                 try {
-                    var perms = rankMod.getRankService().getEffectivePermissions(playerUuid).join();
-                    if (perms != null) {
-                        for (var ep : perms) {
-                            if (ep.node().equalsIgnoreCase(permission) && ep.value()) {
-                                return true;
-                            }
-                        }
-                    }
+                    return rankMod.getRankService().hasPermission(playerUuid, permission);
                 } catch (Throwable ignored) {}
             }
         }

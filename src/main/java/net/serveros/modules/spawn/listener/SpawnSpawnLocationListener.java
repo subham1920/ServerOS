@@ -32,6 +32,10 @@ public class SpawnSpawnLocationListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onAsyncPlayerSpawnLocation(AsyncPlayerSpawnLocationEvent event) {
+        if (!spawnService.isInitialized()) {
+            spawnService.awaitReady();
+        }
+
         World defaultWorld = event.getSpawnLocation() != null ? event.getSpawnLocation().getWorld() : null;
 
         // 1. First-Join Spawn Handling
