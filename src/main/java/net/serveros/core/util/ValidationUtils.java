@@ -33,7 +33,7 @@ public final class ValidationUtils {
      * @return true if safe
      */
     public static boolean isValidStorageKey(String key) {
-        if (key == null || key.isBlank() || key.contains("..") || key.contains("/") || key.contains("\\") || key.contains("\0")) {
+        if (key == null || key.isBlank() || key.contains("..") || key.contains("/") || key.contains("\\") || key.contains("\0") || key.contains("\n") || key.contains("\r") || key.contains("\t")) {
             return false;
         }
         return SAFE_KEY_PATTERN.matcher(key).matches();

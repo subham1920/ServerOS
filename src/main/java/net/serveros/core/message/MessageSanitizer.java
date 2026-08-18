@@ -14,7 +14,7 @@ public final class MessageSanitizer {
 
     // Regex matching disallowed interactive / exploit MiniMessage tags
     private static final Pattern DANGEROUS_TAGS_PATTERN = Pattern.compile(
-            "<[/]?(?:click|hover|insertion|keybind|translatable|selector|nbt|score)(?::[^>]+)?>",
+            "<[/]?(?:click|hover|insert|insertion|keybind|translate|translatable|lang|selector|nbt|score)(?::[^>]+)?>",
             Pattern.CASE_INSENSITIVE
     );
 
