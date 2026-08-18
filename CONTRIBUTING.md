@@ -17,17 +17,21 @@ Thank you for your interest in contributing to ServerOS!
 
 ---
 
-## Git Workflow
+## Git Workflow & Branch Policy
 
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature/<feature-name>`.
-3. Follow conventional commit messages:
-   - `feat(module): add new capability`
-   - `fix(core): resolve edge case`
-   - `docs(api): update documentation`
-   - `test(storage): add provider test`
-4. Run `./gradlew clean build` to verify tests pass and code compiles without warnings.
-5. Submit a pull request against the `main` branch.
+1. **Canonical Branch**: `main` is the single canonical development and release branch.
+2. **Short-Lived Branches**: All work must be conducted on temporary branches following standard prefixes:
+   - `feature/<name>` for new features or modules
+   - `fix/<name>` for bug fixes and patches
+   - `security/<name>` for vulnerability remediations
+   - `perf/<name>` for optimizations and benchmarks
+3. **Commit Standards**: Follow conventional commits (`feat:`, `fix:`, `chore:`, `test:`, `docs:`, `refactor:`). Direct unverified commits to `main` are prohibited.
+4. **Mandatory Pre-Merge Verification**:
+   ```bash
+   ./gradlew clean test check build
+   git diff --check
+   ```
+5. **Merge Strategy**: Fast-forward or clean squashed PR merges back into `main`. Temporary branches must be deleted upon completion.
 
 ---
 
